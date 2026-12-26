@@ -23,6 +23,7 @@ from f1000_jobs.extractor import (  # noqa: E402
     is_ai_posting,
     strip_html,
 )
+from f1000_jobs.trends import compute_trend_deltas, save_dated_snapshot  # noqa: E402
 
 
 def test_registry_has_all_1000_unique_companies() -> None:
@@ -211,3 +212,131 @@ def test_dashboard_html_integrity_and_zero_cdn() -> None:
 
     for cliche in ("revolutionary", "paradigm shift", "state-of-the-art", "holistic", "unlocks", "seamless"):
         assert cliche not in lower, f"Banned cliche found in dashboard: {cliche}"
+    assert "Longitudinal Enterprise Trend" in html_text
+    assert "Ecosystem Integrity Receipt" in html_text
+
+
+def test_save_dated_snapshot_and_baseline_trend(tmp_path: Path) -> None:
+    sample = {
+        "generated_at_utc": "2026-12-26T18:28:51+00:00",
+        "coverage": {
+            "total_companies_audited": 1000,
+            "companies_with_verified_public_ats": 95,
+            "companies_with_ai_postings": 25,
+            "total_ai_postings": 129,
+            "postings_with_full_jd": 80,
+        },
+        "by_ats_provider": {"workday": 30, "oracle_orc": 34},
+        "by_job_family": {"JF03 · Applied AI, RAG & Data Science": 86},
+        "cloud_ai_stack_mentions": {"Azure / Azure OpenAI": 29, "PyTorch": 23},
+        "legacy_enterprise_mentions": {"Salesforce": 11, "SAP / S4HANA": 4},
+        "compliance_mandate_mentions": {"GDPR / CCPA / Privacy": 14},
+        "salary_summary": {"postings_with_salary": 34, "median_midpoint_usd": 209080},
+    }
+    history_dir = tmp_path / "history"
+    snap_path = save_dated_snapshot(sample, history_dir)
+    assert snap_path == history_dir / "2026-12-26.json"
+    snap = json.loads(snap_path.read_text(encoding="utf-8"))
+    for key in (
+        "date",
+        "coverage",
+        "by_ats_provider",
+        "by_job_family",
+        "cloud_ai_stack_mentions",
+        "legacy_enterprise_mentions",
+        "compliance_mandate_mentions",
+        "salary_summary",
+    ):
+        assert key in snap
+
+    trends = compute_trend_deltas(history_dir)
+    assert trends["mode"] == "baseline_established"
+    assert trends["snapshot_count"] == 1
+    assert trends["latest_date"] == "2026-12-26"
+    assert trends["previous_date"] is None
+    assert len(trends["series"]) == 1
+    assert trends["deltas"] is None
+
+
+def test_compute_trend_deltas_multi_snapshot(tmp_path: Path) -> None:
+    history_dir = tmp_path / "history"
+    week1 = {
+        "generated_at_utc": "2026-12-19T15:00:00+00:00",
+        "coverage": {
+            "total_companies_audited": 1000,
+            "companies_with_verified_public_ats": 90,
+            "companies_with_ai_postings": 22,
+            "total_ai_postings": 115,
+            "postings_with_full_jd": 70,
+        },
+        "by_ats_provider": {"workday": 28},
+        "by_job_family": {"JF03 · Applied AI, RAG & Data Science": 80},
+        "cloud_ai_stack_mentions": {"Azure / Azure OpenAI": 24, "PyTorch": 20, "Databricks": 9},
+        "legacy_enterprise_mentions": {"Salesforce": 9, "SAP / S4HANA": 4},
+        "compliance_mandate_mentions": {"GDPR / CCPA / Privacy": 12, "EU AI Act": 1},
+        "salary_summary": {"postings_with_salary": 30, "median_midpoint_usd": 200000},
+    }
+    week2 = {
+        "generated_at_utc": "2026-12-26T15:00:00+00:00",
+        "coverage": {
+            "total_companies_audited": 1000,
+            "companies_with_verified_public_ats": 95,
+            "companies_with_ai_postings": 25,
+            "total_ai_postings": 129,
+            "postings_with_full_jd": 80,
+        },
+        "by_ats_provider": {"workday": 30},
+        "by_job_family": {"JF03 · Applied AI, RAG & Data Science": 86},
+        "cloud_ai_stack_mentions": {"Azure / Azure OpenAI": 29, "PyTorch": 23, "Databricks": 9},
+        "legacy_enterprise_mentions": {"Salesforce": 11, "SAP / S4HANA": 6},
+        "compliance_mandate_mentions": {"GDPR / CCPA / Privacy": 14, "EU AI Act": 4},
+        "salary_summary": {"postings_with_salary": 34, "median_midpoint_usd": 209080},
+    }
+    save_dated_snapshot(week1, history_dir)
+    save_dated_snapshot(week2, history_dir)
+
+    trends = compute_trend_deltas(history_dir)
+    assert trends["mode"] == "week_over_week"
+    assert trends["snapshot_count"] == 2
+    assert trends["previous_date"] == "2026-12-19"
+    assert trends["latest_date"] == "2026-12-26"
+    assert len(trends["series"]) == 2
+
+    deltas = trends["deltas"]
+    assert deltas["postings_delta"] == 14
+    assert deltas["indexed_companies_delta"] == 3
+    assert deltas["median_usd_delta"] == 9080
+    assert deltas["rising_stacks"][0] == {"name": "Azure / Azure OpenAI", "previous": 24, "current": 29, "delta": 5}
+    assert deltas["rising_stacks"][1] == {"name": "PyTorch", "previous": 20, "current": 23, "delta": 3}
+    assert {r["name"]: r["delta"] for r in deltas["rising_legacy_systems"]} == {"SAP / S4HANA": 2, "Salesforce": 2}
+    assert deltas["rising_compliance"][0] == {"name": "EU AI Act", "previous": 1, "current": 4, "delta": 3}
+
+
+def test_ecosystem_audit_and_trend_artifacts_integrity() -> None:
+    snap_path = REPO_ROOT / "data" / "history" / "2026-12-26.json"
+    trends_path = REPO_ROOT / "data" / "trend_deltas.json"
+    audit_path = REPO_ROOT / "data" / "ecosystem_audit.json"
+
+    assert snap_path.is_file(), "Dated snapshot data/history/2026-12-26.json must exist"
+    assert trends_path.is_file(), "Trend deltas data/trend_deltas.json must exist"
+    assert audit_path.is_file(), "Ecosystem audit data/ecosystem_audit.json must exist"
+
+    trends = json.loads(trends_path.read_text(encoding="utf-8"))
+    assert trends["schema"] == "fortune1000.trends.v1"
+    assert trends["snapshot_count"] >= 1
+    assert trends["mode"] in ("baseline_established", "week_over_week")
+
+    audit = json.loads(audit_path.read_text(encoding="utf-8"))
+    assert audit["schema"] == "fortune1000.ecosystem_audit.v1"
+    assert audit["overall_status"] == "pass"
+    assert audit["failed_checks"] == 0
+    check_ids = {c["id"] for c in audit["checks"]}
+    for required_id in (
+        "registry_1000_rows",
+        "analytics_1000_audited",
+        "sqlite_corpus_receipts",
+        "trend_deltas_valid",
+        "dashboard_zero_cdn",
+        "expansion_sqlite_integrity",
+    ):
+        assert required_id in check_ids

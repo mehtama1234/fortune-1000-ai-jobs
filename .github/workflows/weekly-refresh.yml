@@ -26,6 +26,12 @@ jobs:
       - name: Recompute deterministic analytics
         run: python scripts/analyze_corpus.py
 
+      - name: Record dated longitudinal snapshot and trend deltas
+        run: python scripts/record_snapshot.py
+
+      - name: Run offline ecosystem integrity audit
+        run: python scripts/verify_ecosystem.py --local-only
+
       - name: Rebuild static dashboard
         run: python scripts/build_dashboard.py
 
@@ -33,7 +39,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fortune1000_jobs.sqlite data/fortune1000_analytics.json STATE.json docs/index.html
+          git add data/fortune1000_jobs.sqlite data/fortune1000_analytics.json data/history/ data/trend_deltas.json data/ecosystem_audit.json STATE.json docs/index.html
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

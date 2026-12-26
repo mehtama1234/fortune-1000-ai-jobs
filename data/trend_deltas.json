@@ -1,0 +1,21 @@
+{
+  "schema": "fortune1000.trends.v1",
+  "generated_at_utc": "2026-12-26T20:56:51.767846+00:00",
+  "mode": "baseline_established",
+  "snapshot_count": 1,
+  "latest_date": "2026-12-26",
+  "previous_date": null,
+  "series": [
+    {
+      "date": "2026-12-26",
+      "total_companies_audited": 1000,
+      "companies_with_verified_public_ats": 95,
+      "companies_with_ai_postings": 25,
+      "total_ai_postings": 129,
+      "postings_with_full_jd": 80,
+      "median_midpoint_usd": 209080,
+      "postings_with_salary": 34
+    }
+  ],
+  "deltas": null
+}

@@ -11,6 +11,8 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ANALYTICS_PATH = REPO_ROOT / "data" / "fortune1000_analytics.json"
 DB_PATH = REPO_ROOT / "data" / "fortune1000_jobs.sqlite"
+TRENDS_PATH = REPO_ROOT / "data" / "trend_deltas.json"
+AUDIT_PATH = REPO_ROOT / "data" / "ecosystem_audit.json"
 OUT_PATH = REPO_ROOT / "docs" / "index.html"
 
 ATS_LABELS: dict[str, tuple[str, str]] = {
@@ -54,6 +56,186 @@ def _fmt_usd(n: int | None) -> str:
     if n is None:
         return "—"
     return f"${int(n):,}"
+
+
+def _fmt_delta(n: int | None, *, usd: bool = False) -> str:
+    if n is None:
+        return "—"
+    val = int(n)
+    sign = "+" if val > 0 else ("-" if val < 0 else "")
+    body = f"${abs(val):,}" if usd else f"{abs(val):,}"
+    return f"{sign}{body}"
+
+
+def _render_trend_and_integrity_section(
+    trends: dict[str, Any] | None,
+    audit: dict[str, Any] | None,
+) -> str:
+    # Left panel: Longitudinal Hiring Trend
+    if not trends or not trends.get("series"):
+        trend_body = '<p class="empty-note">No longitudinal snapshots recorded yet. Run <code>python scripts/record_snapshot.py</code>.</p>'
+        trend_kicker = "Awaiting First Snapshot"
+    else:
+        mode = str(trends.get("mode") or "baseline_established")
+        snap_count = int(trends.get("snapshot_count") or len(trends.get("series") or []))
+        latest_date = str(trends.get("latest_date") or "")
+        prev_date = trends.get("previous_date")
+        series = trends.get("series") or []
+        deltas = trends.get("deltas")
+
+        if mode == "week_over_week" and isinstance(deltas, dict):
+            trend_kicker = f"WoW Delta · {prev_date} → {latest_date} ({snap_count} Snapshots)"
+            p_delta = deltas.get("postings_delta")
+            c_delta = deltas.get("indexed_companies_delta")
+            m_delta = deltas.get("median_usd_delta")
+
+            def _delta_cls(v: int | None) -> str:
+                if v is None or v == 0:
+                    return ""
+                return "delta-pos" if v > 0 else "delta-neg"
+
+            movers_html_parts: list[str] = []
+            for label, key in (
+                ("Rising Stacks", "rising_stacks"),
+                ("Rising Legacy Systems", "rising_legacy_systems"),
+                ("Rising Compliance", "rising_compliance"),
+            ):
+                items = (deltas.get(key) or [])[:4]
+                if items:
+                    pills = " ".join(
+                        f'<span class="badge">{_esc(it["name"])} (+{int(it["delta"])})</span>'
+                        for it in items
+                    )
+                    movers_html_parts.append(f'<div class="mover-row"><strong>{label}:</strong> {pills}</div>')
+            movers_block = "".join(movers_html_parts) or '<p class="empty-note">No upward tag shifts between latest two snapshots.</p>'
+
+            delta_summary_html = f"""
+            <div class="delta-grid">
+              <div class="delta-card">
+                <div class="kpi-label">Postings Delta</div>
+                <div class="delta-val {_delta_cls(p_delta)}">{_esc(_fmt_delta(p_delta))}</div>
+              </div>
+              <div class="delta-card">
+                <div class="kpi-label">Hiring Companies Delta</div>
+                <div class="delta-val {_delta_cls(c_delta)}">{_esc(_fmt_delta(c_delta))}</div>
+              </div>
+              <div class="delta-card">
+                <div class="kpi-label">Median USD Delta</div>
+                <div class="delta-val {_delta_cls(m_delta)}">{_esc(_fmt_delta(m_delta, usd=True))}</div>
+              </div>
+            </div>
+            {movers_block}
+            """
+        else:
+            latest = series[-1]
+            trend_kicker = f"Baseline Established · {latest_date} ({snap_count} Snapshot)"
+            delta_summary_html = f"""
+            <div class="delta-grid">
+              <div class="delta-card">
+                <div class="kpi-label">Baseline AI Postings</div>
+                <div class="delta-val">{_fmt_int(latest.get("total_ai_postings"))}</div>
+              </div>
+              <div class="delta-card">
+                <div class="kpi-label">Hiring Enterprises</div>
+                <div class="delta-val">{_fmt_int(latest.get("companies_with_ai_postings"))}</div>
+              </div>
+              <div class="delta-card">
+                <div class="kpi-label">Baseline Median USD</div>
+                <div class="delta-val">{_fmt_usd(latest.get("median_midpoint_usd"))}</div>
+              </div>
+            </div>
+            <p class="empty-note">
+              Longitudinal baseline locked on <strong>{_esc(latest_date)}</strong>. Week-over-week posting, salary, stack,
+              and compliance deltas populate automatically on the next weekly scheduled sweep.
+            </p>
+            """
+
+        series_rows = "".join(
+            f"<tr>"
+            f'<td class="num">{_esc(pt.get("date"))}</td>'
+            f'<td class="num">{_fmt_int(pt.get("total_companies_audited"))}</td>'
+            f'<td class="num">{_fmt_int(pt.get("companies_with_verified_public_ats"))}</td>'
+            f'<td class="num">{_fmt_int(pt.get("companies_with_ai_postings"))}</td>'
+            f'<td class="num">{_fmt_int(pt.get("total_ai_postings"))}</td>'
+            f'<td class="num">{_fmt_usd(pt.get("median_midpoint_usd"))}</td>'
+            f"</tr>"
+            for pt in series[-8:]
+        )
+        trend_body = f"""
+        {delta_summary_html}
+        <div class="table-wrap" style="margin-top:12px;">
+          <table class="mini-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Audited</th>
+                <th>Verified ATS</th>
+                <th>Hiring AI</th>
+                <th>Postings</th>
+                <th>Median USD</th>
+              </tr>
+            </thead>
+            <tbody>{series_rows}</tbody>
+          </table>
+        </div>
+        """
+
+    # Right panel: Ecosystem Integrity Receipt
+    if not audit or not audit.get("checks"):
+        audit_kicker = "Not Yet Audited"
+        audit_body = '<p class="empty-note">No ecosystem audit receipt found. Run <code>python scripts/verify_ecosystem.py --local-only</code>.</p>'
+    else:
+        overall = str(audit.get("overall_status") or "fail").upper()
+        overall_cls = "status-pass" if overall == "PASS" else "status-fail"
+        mode_label = str(audit.get("mode") or "local_only")
+        passed = int(audit.get("passed_checks") or 0)
+        failed = int(audit.get("failed_checks") or 0)
+        skipped = int(audit.get("skipped_checks") or 0)
+        audit_date = str(audit.get("generated_at_utc") or "")[:19].replace("T", " ") + " UTC"
+        audit_kicker = f"{mode_label} · {passed} pass / {failed} fail / {skipped} skip"
+
+        check_items: list[str] = []
+        for chk in audit.get("checks") or []:
+            st = str(chk.get("status") or "fail").lower()
+            st_cls = "status-pass" if st == "pass" else ("status-skip" if st == "skipped" else "status-fail")
+            check_items.append(
+                f"""
+                <li class="audit-item">
+                  <div class="audit-item-head">
+                    <span class="bar-label">{_esc(chk.get("label") or chk.get("id"))}</span>
+                    <span class="status-pill {st_cls}">{_esc(st.upper())}</span>
+                  </div>
+                  <div class="audit-item-detail">{_esc(chk.get("detail") or "")}</div>
+                </li>
+                """
+            )
+        audit_body = f"""
+        <div class="audit-summary-row">
+          <span class="status-pill {overall_cls}">INTEGRITY {overall}</span>
+          <span class="bar-meta">Audited {_esc(audit_date)}</span>
+        </div>
+        <ul class="audit-list">{"".join(check_items)}</ul>
+        """
+
+    return f"""
+    <div class="grid-2" aria-label="Longitudinal Enterprise Trend and Integrity Receipt">
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Longitudinal Enterprise Trend</h2>
+          <span class="panel-kicker">{_esc(trend_kicker)}</span>
+        </div>
+        {trend_body}
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Ecosystem Integrity Receipt</h2>
+          <span class="panel-kicker">{_esc(audit_kicker)}</span>
+        </div>
+        {audit_body}
+      </section>
+    </div>
+    """
 
 
 def _safe_json_for_script(obj: Any) -> str:
@@ -264,9 +446,13 @@ def build_dashboard(
     analytics_path: Path = ANALYTICS_PATH,
     db_path: Path = DB_PATH,
     out_path: Path = OUT_PATH,
+    trends_path: Path = TRENDS_PATH,
+    audit_path: Path = AUDIT_PATH,
 ) -> Path:
     analytics = json.loads(analytics_path.read_text(encoding="utf-8"))
     postings, receipt_statuses = _load_sqlite_payload(db_path)
+    trends = json.loads(trends_path.read_text(encoding="utf-8")) if trends_path.is_file() else None
+    audit = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.is_file() else None
 
     cov = analytics["coverage"]
     total_audited = int(cov["total_companies_audited"])
@@ -881,6 +1067,106 @@ def build_dashboard(
     margin: 8px 0;
   }}
 
+  /* Longitudinal Trend & Ecosystem Integrity */
+  .delta-grid {{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }}
+
+  @media (max-width: 600px) {{
+    .delta-grid {{ grid-template-columns: 1fr; }}
+  }}
+
+  .delta-card {{
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }}
+
+  .delta-val {{
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }}
+
+  .delta-pos {{ color: var(--accent); }}
+  .delta-neg {{ color: var(--danger); }}
+
+  .mover-row {{
+    font-size: 12.5px;
+    margin: 6px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }}
+
+  .mini-table th, .mini-table td {{
+    padding: 7px 10px;
+    font-size: 12px;
+  }}
+
+  .mini-table thead th {{
+    cursor: default;
+  }}
+
+  .audit-summary-row {{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }}
+
+  .audit-list {{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }}
+
+  .audit-item {{
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 12px;
+  }}
+
+  .audit-item-head {{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }}
+
+  .audit-item-detail {{
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-top: 3px;
+  }}
+
+  .status-pill {{
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }}
+
+  .status-pass {{ background: var(--accent-soft); color: var(--accent); }}
+  .status-fail {{ background: rgba(185, 28, 28, 0.14); color: var(--danger); }}
+  .status-skip {{ background: var(--surface); color: var(--ink-muted); border: 1px solid var(--border-strong); }}
+
   .footer {{
     margin-top: 32px;
     padding-top: 16px;
@@ -1039,6 +1325,8 @@ def build_dashboard(
         verbatim in <code>data/fortune1000_jobs.sqlite</code> (statuses: {_esc(", ".join(f"{k}={v}" for k, v in sorted(receipt_statuses.items())))}).
       </p>
     </section>
+
+    {_render_trend_and_integrity_section(trends, audit)}
 
     <section class="panel" aria-label="Live Fortune 1000 AI Job Postings Explorer">
       <div class="panel-header">
