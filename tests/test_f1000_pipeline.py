@@ -23,6 +23,12 @@ from f1000_jobs.extractor import (  # noqa: E402
     is_ai_posting,
     strip_html,
 )
+from f1000_jobs.scorecard import (  # noqa: E402
+    FLAGSHIP_PROOFS,
+    OPPORTUNITY_TIERS,
+    SCORECARD_SCHEMA,
+    build_sector_scorecard,
+)
 from f1000_jobs.trends import compute_trend_deltas, save_dated_snapshot  # noqa: E402
 
 
@@ -214,6 +220,12 @@ def test_dashboard_html_integrity_and_zero_cdn() -> None:
         assert cliche not in lower, f"Banned cliche found in dashboard: {cliche}"
     assert "Longitudinal Enterprise Trend" in html_text
     assert "Ecosystem Integrity Receipt" in html_text
+    assert "21-Sector Enterprise Opportunity Scorecard" in html_text
+    assert "scorecardTable" in html_text
+    for proof in FLAGSHIP_PROOFS:
+        assert proof in html_text, f"Flagship proof {proof} missing from dashboard scorecard"
+    for tier in OPPORTUNITY_TIERS:
+        assert tier in html_text, f"Opportunity tier {tier} missing from dashboard scorecard"
 
 
 def test_save_dated_snapshot_and_baseline_trend(tmp_path: Path) -> None:
@@ -340,3 +352,60 @@ def test_ecosystem_audit_and_trend_artifacts_integrity() -> None:
         "expansion_sqlite_integrity",
     ):
         assert required_id in check_ids
+
+
+def test_build_sector_scorecard_covers_all_21_sectors() -> None:
+    analytics = json.loads((REPO_ROOT / "data" / "fortune1000_analytics.json").read_text(encoding="utf-8"))
+    scorecard = build_sector_scorecard(analytics)
+
+    assert scorecard["schema"] == SCORECARD_SCHEMA
+    assert scorecard["total_sectors"] == 21
+    sectors = scorecard["sectors"]
+    assert len(sectors) == 21
+    assert sum(s["total_f1000_companies"] for s in sectors) == 1000
+
+    # Verify sort order: ai_postings desc, then ats_openness_pct desc
+    sort_keys = [(-s["ai_postings"], -s["ats_openness_pct"], s["sector"]) for s in sectors]
+    assert sort_keys == sorted(sort_keys)
+
+    required_fields = (
+        "sector",
+        "total_f1000_companies",
+        "public_ats_verified_companies",
+        "ats_openness_pct",
+        "ai_postings",
+        "postings_per_verified_company",
+        "top_job_family",
+        "top_cloud_stacks",
+        "top_legacy_systems",
+        "top_compliance",
+        "recommended_flagship_proof",
+        "opportunity_tier",
+    )
+    for row in sectors:
+        for field in required_fields:
+            assert field in row
+        assert len(row["top_cloud_stacks"]) <= 3
+        assert len(row["top_legacy_systems"]) <= 3
+        assert len(row["top_compliance"]) <= 3
+        assert row["recommended_flagship_proof"] in FLAGSHIP_PROOFS
+        assert row["opportunity_tier"] in OPPORTUNITY_TIERS
+
+    by_sector = {s["sector"]: s for s in sectors}
+    assert by_sector["Financials"]["recommended_flagship_proof"] == "trustplane-firewall"
+    assert by_sector["Health Care"]["recommended_flagship_proof"] == "clinical-audit-workbench"
+    assert by_sector["Household Products"]["recommended_flagship_proof"] == "inferlens-bench"
+    assert by_sector["Technology"]["recommended_flagship_proof"] == "dataforge-align"
+    assert by_sector["Industrials"]["recommended_flagship_proof"] == "vericite-rag"
+    assert by_sector["Wholesalers"]["recommended_flagship_proof"] == "ai-platform-mesh"
+
+
+def test_sector_scorecard_json_artifact_valid() -> None:
+    sc_path = REPO_ROOT / "data" / "sector_scorecard.json"
+    assert sc_path.is_file(), "data/sector_scorecard.json must exist"
+    data = json.loads(sc_path.read_text(encoding="utf-8"))
+    assert data["schema"] == "fortune1000.sector_scorecard.v1"
+    assert data["total_sectors"] == 21
+    assert len(data["sectors"]) == 21
+    assert sum(data["tier_counts"].values()) == 21
+    assert sum(data["flagship_proof_counts"].values()) == 21

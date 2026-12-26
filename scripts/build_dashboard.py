@@ -13,6 +13,7 @@ ANALYTICS_PATH = REPO_ROOT / "data" / "fortune1000_analytics.json"
 DB_PATH = REPO_ROOT / "data" / "fortune1000_jobs.sqlite"
 TRENDS_PATH = REPO_ROOT / "data" / "trend_deltas.json"
 AUDIT_PATH = REPO_ROOT / "data" / "ecosystem_audit.json"
+SCORECARD_PATH = REPO_ROOT / "data" / "sector_scorecard.json"
 OUT_PATH = REPO_ROOT / "docs" / "index.html"
 
 ATS_LABELS: dict[str, tuple[str, str]] = {
@@ -442,17 +443,124 @@ def _render_salary_range_svg(salary_summary: dict[str, Any]) -> str:
     """
 
 
+def _tier_badge_class(tier: str) -> str:
+    if tier == "High Signal":
+        return "tier-high"
+    if tier == "Emerging":
+        return "tier-emerging"
+    return "tier-opaque"
+
+
+def _render_scorecard_section(scorecard: dict[str, Any] | None) -> tuple[str, str]:
+    if not scorecard or not scorecard.get("sectors"):
+        empty_html = """
+        <section class="panel" aria-label="21-Sector Enterprise Opportunity Scorecard">
+          <div class="panel-header">
+            <h2 class="panel-title">21-Sector Enterprise Opportunity Scorecard</h2>
+            <span class="panel-kicker">Awaiting Scorecard</span>
+          </div>
+          <p class="empty-note">No sector scorecard found. Run <code>python scripts/build_scorecard.py</code>.</p>
+        </section>
+        """
+        return empty_html, "[]"
+
+    rows = scorecard["sectors"]
+    tiers = ["High Signal", "Emerging", "Opaque / Low Public ATS"]
+    proofs = sorted({str(r.get("recommended_flagship_proof") or "") for r in rows if r.get("recommended_flagship_proof")})
+    tier_opts = "".join(f'<option value="{_esc(t)}">{_esc(t)}</option>' for t in tiers)
+    proof_opts = "".join(f'<option value="{_esc(p)}">{_esc(p)}</option>' for p in proofs)
+
+    tier_counts = scorecard.get("tier_counts") or {}
+    kicker = (
+        f"{len(rows)} Sectors · "
+        f"{int(tier_counts.get('High Signal', 0))} High Signal · "
+        f"{int(tier_counts.get('Emerging', 0))} Emerging · "
+        f"{int(tier_counts.get('Opaque / Low Public ATS', 0))} Opaque"
+    )
+
+    static_trs: list[str] = []
+    for r in rows:
+        stacks = ", ".join(r.get("top_cloud_stacks") or []) or "—"
+        legacy = ", ".join(r.get("top_legacy_systems") or []) or "—"
+        comp = ", ".join(r.get("top_compliance") or []) or "—"
+        fam = str(r.get("top_job_family") or "—")
+        tier = str(r.get("opportunity_tier") or "Opaque / Low Public ATS")
+        proof = str(r.get("recommended_flagship_proof") or "vericite-rag")
+        static_trs.append(
+            "<tr>"
+            f"<td><strong>{_esc(r.get('sector'))}</strong>"
+            f'<span class="subline">{_esc(fam)}</span></td>'
+            f'<td class="num">{_fmt_int(r.get("total_f1000_companies"))}</td>'
+            f'<td class="num">{float(r.get("ats_openness_pct") or 0.0):.1f}%'
+            f'<span class="subline">{_fmt_int(r.get("public_ats_verified_companies"))} verified</span></td>'
+            f'<td class="num">{_fmt_int(r.get("ai_postings"))}'
+            f'<span class="subline">{float(r.get("postings_per_verified_company") or 0.0):.2f} / co</span></td>'
+            f'<td><div><strong>Stack:</strong> {_esc(stacks)}</div>'
+            f'<span class="subline"><strong>Legacy:</strong> {_esc(legacy)} · <strong>Compliance:</strong> {_esc(comp)}</span></td>'
+            f'<td><span class="tier-badge {_tier_badge_class(tier)}">{_esc(tier)}</span></td>'
+            f'<td><span class="badge proof-badge">{_esc(proof)}</span></td>'
+            "</tr>"
+        )
+
+    section_html = f"""
+    <section class="panel" id="sectorScorecardPanel" aria-label="21-Sector Enterprise Opportunity Scorecard">
+      <div class="panel-header">
+        <h2 class="panel-title">21-Sector Enterprise Opportunity Scorecard</h2>
+        <span class="panel-kicker" id="scorecardCounter">{_esc(kicker)}</span>
+      </div>
+
+      <div class="scorecard-controls">
+        <input class="input" id="scSearchInput" type="search" placeholder="Search sector, stack, legacy ERP, compliance, or flagship proof..." aria-label="Search sector scorecard" />
+        <select class="select" id="scTierFilter" aria-label="Filter by opportunity tier">
+          <option value="">All Opportunity Tiers</option>
+          {tier_opts}
+        </select>
+        <select class="select" id="scProofFilter" aria-label="Filter by recommended flagship proof">
+          <option value="">All Flagship Proofs</option>
+          {proof_opts}
+        </select>
+        <button class="btn" id="scResetBtn" type="button">Reset</button>
+      </div>
+
+      <div class="table-meta">
+        <span>Deterministic mapping from Fortune 1000 sector ATS openness, live AI hiring density, and stack/compliance surface to flagship proof systems.</span>
+        <span>Click any column header to sort</span>
+      </div>
+
+      <div class="table-wrap">
+        <table id="scorecardTable">
+          <thead>
+            <tr>
+              <th data-sc-sort="sector">Sector &amp; Dominant Family</th>
+              <th data-sc-sort="total_f1000_companies">F1000</th>
+              <th data-sc-sort="ats_openness_pct">ATS Openness</th>
+              <th data-sc-sort="ai_postings">Live AI Postings</th>
+              <th data-sc-sort="top_cloud_stacks">Dominant Stack / Legacy / Compliance</th>
+              <th data-sc-sort="opportunity_tier">Opportunity Tier</th>
+              <th data-sc-sort="recommended_flagship_proof">Recommended Proof</th>
+            </tr>
+          </thead>
+          <tbody id="scorecardBody">{"".join(static_trs)}</tbody>
+        </table>
+      </div>
+    </section>
+    """
+    return section_html, _safe_json_for_script(rows)
+
+
 def build_dashboard(
     analytics_path: Path = ANALYTICS_PATH,
     db_path: Path = DB_PATH,
     out_path: Path = OUT_PATH,
     trends_path: Path = TRENDS_PATH,
     audit_path: Path = AUDIT_PATH,
+    scorecard_path: Path = SCORECARD_PATH,
 ) -> Path:
     analytics = json.loads(analytics_path.read_text(encoding="utf-8"))
     postings, receipt_statuses = _load_sqlite_payload(db_path)
     trends = json.loads(trends_path.read_text(encoding="utf-8")) if trends_path.is_file() else None
     audit = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.is_file() else None
+    scorecard = json.loads(scorecard_path.read_text(encoding="utf-8")) if scorecard_path.is_file() else None
 
     cov = analytics["coverage"]
     total_audited = int(cov["total_companies_audited"])
@@ -547,6 +655,7 @@ def build_dashboard(
 
     postings_json = _safe_json_for_script(postings)
     ats_labels_json = _safe_json_for_script({k: v[0] for k, v in ATS_LABELS.items()})
+    scorecard_html, scorecard_json = _render_scorecard_section(scorecard)
 
     html_doc = f"""<!DOCTYPE html>
 <html lang="en">
@@ -1167,6 +1276,52 @@ def build_dashboard(
   .status-fail {{ background: rgba(185, 28, 28, 0.14); color: var(--danger); }}
   .status-skip {{ background: var(--surface); color: var(--ink-muted); border: 1px solid var(--border-strong); }}
 
+  /* 21-Sector Enterprise Opportunity Scorecard */
+  .scorecard-controls {{
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: center;
+  }}
+
+  @media (max-width: 920px) {{
+    .scorecard-controls {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+  }}
+  @media (max-width: 560px) {{
+    .scorecard-controls {{ grid-template-columns: 1fr; }}
+  }}
+
+  .tier-badge {{
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }}
+
+  .tier-high {{
+    background: var(--accent-soft);
+    color: var(--accent);
+  }}
+
+  .tier-emerging {{
+    background: var(--signal-soft);
+    color: var(--signal);
+  }}
+
+  .tier-opaque {{
+    background: var(--surface-alt);
+    color: var(--ink-muted);
+    border: 1px solid var(--border-strong);
+  }}
+
+  .proof-badge {{
+    font-weight: 600;
+  }}
+
   .footer {{
     margin-top: 32px;
     padding-top: 16px;
@@ -1328,6 +1483,8 @@ def build_dashboard(
 
     {_render_trend_and_integrity_section(trends, audit)}
 
+    {scorecard_html}
+
     <section class="panel" aria-label="Live Fortune 1000 AI Job Postings Explorer">
       <div class="panel-header">
         <h2 class="panel-title">Live Fortune 1000 AI Postings Explorer</h2>
@@ -1364,7 +1521,7 @@ def build_dashboard(
       </div>
 
       <div class="table-wrap">
-        <table>
+        <table id="postingsTable">
           <thead>
             <tr>
               <th data-sort="rank">Rank</th>
@@ -1393,6 +1550,7 @@ def build_dashboard(
 (function () {{
   const POSTINGS = {postings_json};
   const ATS_LABELS = {ats_labels_json};
+  const SCORECARD = {scorecard_json};
 
   const root = document.documentElement;
   const themeBtn = document.getElementById("themeToggle");
@@ -1539,7 +1697,7 @@ def build_dashboard(
     render();
   }});
 
-  document.querySelectorAll("thead th[data-sort]").forEach(function (th) {{
+  document.querySelectorAll("#postingsTable thead th[data-sort]").forEach(function (th) {{
     th.addEventListener("click", function () {{
       const key = th.getAttribute("data-sort");
       if (sortKey === key) {{
@@ -1553,6 +1711,117 @@ def build_dashboard(
   }});
 
   render();
+
+  /* 21-Sector Enterprise Opportunity Scorecard interactions */
+  const scSearch = document.getElementById("scSearchInput");
+  const scTier = document.getElementById("scTierFilter");
+  const scProof = document.getElementById("scProofFilter");
+  const scReset = document.getElementById("scResetBtn");
+  const scBody = document.getElementById("scorecardBody");
+  const scCounter = document.getElementById("scorecardCounter");
+
+  if (scBody && SCORECARD.length) {{
+    let scSortKey = "ai_postings";
+    let scSortAsc = false;
+
+    function tierClass(tier) {{
+      if (tier === "High Signal") return "tier-high";
+      if (tier === "Emerging") return "tier-emerging";
+      return "tier-opaque";
+    }}
+
+    function renderScorecard() {{
+      const q = scSearch.value.trim().toLowerCase();
+      const tier = scTier.value;
+      const proof = scProof.value;
+
+      const filtered = SCORECARD.filter(function (r) {{
+        if (tier && r.opportunity_tier !== tier) return false;
+        if (proof && r.recommended_flagship_proof !== proof) return false;
+        if (q) {{
+          const hay = [
+            r.sector,
+            r.top_job_family || "",
+            (r.top_cloud_stacks || []).join(" "),
+            (r.top_legacy_systems || []).join(" "),
+            (r.top_compliance || []).join(" "),
+            r.opportunity_tier || "",
+            r.recommended_flagship_proof || ""
+          ].join(" ").toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }}
+        return true;
+      }});
+
+      filtered.sort(function (a, b) {{
+        let va = a[scSortKey];
+        let vb = b[scSortKey];
+        if (Array.isArray(va)) va = va.join(", ");
+        if (Array.isArray(vb)) vb = vb.join(", ");
+        if (typeof va === "number" && typeof vb === "number") {{
+          if (va !== vb) return scSortAsc ? va - vb : vb - va;
+          return (b.ats_openness_pct || 0) - (a.ats_openness_pct || 0);
+        }}
+        return scSortAsc
+          ? String(va || "").localeCompare(String(vb || ""))
+          : String(vb || "").localeCompare(String(va || ""));
+      }});
+
+      scCounter.textContent = "Showing " + filtered.length + " of " + SCORECARD.length + " sectors";
+
+      if (!filtered.length) {{
+        scBody.innerHTML = '<tr><td colspan="7" class="empty-note">No sectors match the active filters.</td></tr>';
+        return;
+      }}
+
+      scBody.innerHTML = filtered.map(function (r) {{
+        const stacks = (r.top_cloud_stacks || []).length ? r.top_cloud_stacks.join(", ") : "—";
+        const legacy = (r.top_legacy_systems || []).length ? r.top_legacy_systems.join(", ") : "—";
+        const comp = (r.top_compliance || []).length ? r.top_compliance.join(", ") : "—";
+        const fam = r.top_job_family || "—";
+        const openPct = Number(r.ats_openness_pct || 0).toFixed(1) + "%";
+        const perCo = Number(r.postings_per_verified_company || 0).toFixed(2) + " / co";
+        return (
+          "<tr>" +
+            "<td><strong>" + esc(r.sector) + '</strong><span class="subline">' + esc(fam) + "</span></td>" +
+            '<td class="num">' + Number(r.total_f1000_companies || 0).toLocaleString() + "</td>" +
+            '<td class="num">' + esc(openPct) + '<span class="subline">' + Number(r.public_ats_verified_companies || 0).toLocaleString() + " verified</span></td>" +
+            '<td class="num">' + Number(r.ai_postings || 0).toLocaleString() + '<span class="subline">' + esc(perCo) + "</span></td>" +
+            "<td><div><strong>Stack:</strong> " + esc(stacks) + '</div><span class="subline"><strong>Legacy:</strong> ' + esc(legacy) + " · <strong>Compliance:</strong> " + esc(comp) + "</span></td>" +
+            '<td><span class="tier-badge ' + tierClass(r.opportunity_tier) + '">' + esc(r.opportunity_tier) + "</span></td>" +
+            '<td><span class="badge proof-badge">' + esc(r.recommended_flagship_proof) + "</span></td>" +
+          "</tr>"
+        );
+      }}).join("");
+    }}
+
+    [scSearch, scTier, scProof].forEach(function (el) {{
+      el.addEventListener("input", renderScorecard);
+      el.addEventListener("change", renderScorecard);
+    }});
+
+    scReset.addEventListener("click", function () {{
+      scSearch.value = "";
+      scTier.value = "";
+      scProof.value = "";
+      scSortKey = "ai_postings";
+      scSortAsc = false;
+      renderScorecard();
+    }});
+
+    document.querySelectorAll("#scorecardTable thead th[data-sc-sort]").forEach(function (th) {{
+      th.addEventListener("click", function () {{
+        const key = th.getAttribute("data-sc-sort");
+        if (scSortKey === key) {{
+          scSortAsc = !scSortAsc;
+        }} else {{
+          scSortKey = key;
+          scSortAsc = key === "sector" || key === "opportunity_tier" || key === "recommended_flagship_proof";
+        }}
+        renderScorecard();
+      }});
+    }});
+  }}
 }})();
 </script>
 </body>
