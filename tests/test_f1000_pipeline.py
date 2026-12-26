@@ -1,6 +1,8 @@
 """Unit and integrity tests for the Fortune 1000 AI Jobs pipeline."""
 from __future__ import annotations
 
+import csv
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -227,6 +229,19 @@ def test_dashboard_html_integrity_and_zero_cdn() -> None:
     for tier in OPPORTUNITY_TIERS:
         assert tier in html_text, f"Opportunity tier {tier} missing from dashboard scorecard"
 
+    # 1,000-company ATS lookup & Open Data Downloads links
+    assert "All 1,000 Fortune 1000 Companies ATS Lookup" in html_text
+    assert "atsLookupTable" in html_text
+    assert "const RECEIPTS = [" in html_text
+    assert "Open Data Downloads (CSV / JSON / SHA-256 Manifest)" in html_text
+    for export_href in (
+        "exports/fortune1000_receipts.csv",
+        "exports/fortune1000_ai_postings.csv",
+        "exports/fortune1000_summary.json",
+        "exports/feed_manifest.json",
+    ):
+        assert export_href in html_text, f"Export link {export_href} missing from docs/index.html"
+
 
 def test_save_dated_snapshot_and_baseline_trend(tmp_path: Path) -> None:
     sample = {
@@ -409,3 +424,83 @@ def test_sector_scorecard_json_artifact_valid() -> None:
     assert len(data["sectors"]) == 21
     assert sum(data["tier_counts"].values()) == 21
     assert sum(data["flagship_proof_counts"].values()) == 21
+
+
+def test_public_feeds_csv_json_and_manifest_checksums() -> None:
+    exports_dir = REPO_ROOT / "docs" / "exports"
+    receipts_csv = exports_dir / "fortune1000_receipts.csv"
+    postings_csv = exports_dir / "fortune1000_ai_postings.csv"
+    summary_json = exports_dir / "fortune1000_summary.json"
+    manifest_json = exports_dir / "feed_manifest.json"
+
+    for path in (receipts_csv, postings_csv, summary_json, manifest_json):
+        assert path.is_file(), f"Expected exported feed file missing: {path}"
+
+    analytics = json.loads((REPO_ROOT / "data" / "fortune1000_analytics.json").read_text(encoding="utf-8"))
+    expected_postings = int(analytics["coverage"]["total_ai_postings"])
+
+    with receipts_csv.open("r", encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        assert reader.fieldnames == [
+            "rank",
+            "company_name",
+            "sector",
+            "industry",
+            "domain",
+            "ats_provider",
+            "status",
+            "http_status",
+            "ai_jobs_found",
+            "jds_fetched",
+            "checked_at_utc",
+        ]
+        receipt_rows = list(reader)
+    assert len(receipt_rows) == 1000
+    assert receipt_rows[0]["rank"] == "1"
+    assert receipt_rows[-1]["rank"] == "1000"
+
+    with postings_csv.open("r", encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        assert reader.fieldnames == [
+            "rank",
+            "company_name",
+            "sector",
+            "ats_provider",
+            "title",
+            "job_family",
+            "seniority",
+            "work_mode",
+            "location",
+            "salary_min",
+            "salary_max",
+            "url",
+        ]
+        posting_rows = list(reader)
+    assert len(posting_rows) == expected_postings
+
+    summary = json.loads(summary_json.read_text(encoding="utf-8"))
+    assert summary["schema"] == "fortune1000.summary.v1"
+    assert summary["coverage"]["total_companies_audited"] == 1000
+    assert summary["coverage"]["total_ai_postings"] == expected_postings
+    assert summary["sector_scorecard"]["total_sectors"] == 21
+
+    manifest = json.loads(manifest_json.read_text(encoding="utf-8"))
+    assert manifest["schema"] == "fortune1000.feeds.v1"
+    assert manifest.get("generated_at_utc")
+    files = manifest["files"]
+    assert {entry["filename"] for entry in files} == {
+        "fortune1000_receipts.csv",
+        "fortune1000_ai_postings.csv",
+        "fortune1000_summary.json",
+    }
+
+    for entry in files:
+        disk_path = exports_dir / entry["filename"]
+        assert disk_path.is_file()
+        raw = disk_path.read_bytes()
+        assert entry["bytes"] == len(raw)
+        assert entry["sha256"] == hashlib.sha256(raw).hexdigest()
+        if entry["filename"] == "fortune1000_receipts.csv":
+            assert entry["row_count"] == 1000
+        elif entry["filename"] == "fortune1000_ai_postings.csv":
+            assert entry["row_count"] == expected_postings

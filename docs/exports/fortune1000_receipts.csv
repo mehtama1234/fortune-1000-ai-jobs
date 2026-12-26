@@ -1,0 +1,1001 @@
+rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs_found,jds_fetched,checked_at_utc
+1,Walmart,Retailing,General Merchandisers,walmart.com,unknown,no_public_ats_found,412,0,0,2026-12-26T08:34:09.463296+00:00
+2,Exxon Mobil,Energy,Petroleum Refining,exxonmobil.com,successfactors,unsupported_ats,403,0,0,2026-12-26T08:34:09.467740+00:00
+3,Chevron,Energy,Petroleum Refining,chevron.com,workday,blocked_antibot,429,0,0,2026-12-26T18:24:03.854917+00:00
+4,Berkshire Hathaway,Financials,Insurance: Property and Casualty (Stock),berkshirehathaway.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:34:09.468331+00:00
+5,Apple,Technology,"Computers, Office Equipment",apple.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:09.468885+00:00
+6,General Motors,Motor Vehicles & Parts,Motor Vehicles and Parts,gm.com,unknown,blocked_antibot,403,0,0,2026-12-26T18:24:03.856046+00:00
+7,Phillips 66,Energy,Petroleum Refining,phillips66.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:34:09.469641+00:00
+8,General Electric,Financials,Diversified Financials,ge.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:09.470170+00:00
+9,Ford Motor,Motor Vehicles & Parts,Motor Vehicles and Parts,ford.com,oracle_orc,indexed,200,9,8,2026-12-26T08:34:09.470719+00:00
+10,CVS Health,Food & Drug Stores,Food and Drug Stores,cvshealth.com,phenom,unsupported_ats,200,0,0,2026-12-26T18:24:03.857169+00:00
+11,McKesson,Wholesalers,Wholesalers: Health Care,mckesson.com,workday,indexed,200,15,10,2026-12-26T08:34:09.471258+00:00
+12,AT&T,Telecommunications,Telecommunications,att.com,unknown,blocked_antibot,403,0,0,2026-12-26T18:24:03.857742+00:00
+13,Valero Energy,Energy,Petroleum Refining,valero.com,taleo,unsupported_ats,200,0,0,2026-12-26T08:34:09.471985+00:00
+14,UnitedHealth Group,Health Care,Health Care: Insurance and Managed Care,unitedhealthgroup.com,taleo,unsupported_ats,200,0,0,2026-12-26T08:34:09.472660+00:00
+15,Verizon,Telecommunications,Telecommunications,verizon.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:34:12.847785+00:00
+16,AmerisourceBergen,Wholesalers,Wholesalers: Health Care,amerisourcebergen.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:34:13.153931+00:00
+17,Fannie Mae,Financials,Diversified Financials,fanniemae.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:34:13.343902+00:00
+18,Costco,Retailing,Specialty Retailers: Other,costco.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:13.878698+00:00
+19,HP,Technology,"Computers, Office Equipment",hp.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:34:14.682281+00:00
+20,Kroger,Food & Drug Stores,Food and Drug Stores,thekrogerco.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:15.781919+00:00
+21,JP Morgan Chase,Financials,Commercial Banks,jpmorganchase.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:15.793762+00:00
+22,Express Scripts Holding,Health Care,Health Care: Pharmacy and Other Services,express-scripts.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:18.340902+00:00
+23,Bank of America Corp.,Financials,Commercial Banks,bankofamerica.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:03.858343+00:00
+24,IBM,Technology,Information Technology Services,ibm.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:19.693839+00:00
+25,Marathon Petroleum,Energy,Petroleum Refining,marathonpetroleum.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:34:20.522049+00:00
+26,Cardinal Health,Wholesalers,Wholesalers: Health Care,cardinal.com,unknown,no_public_ats_found,0,0,0,2026-12-26T18:24:03.858343+00:00
+27,Boeing,Aerospace & Defense,Aerospace and Defense,boeing.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:21.737557+00:00
+28,Citigroup,Financials,Commercial Banks,citigroup.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:21.831447+00:00
+29,Amazon.com,Technology,Internet Services and Retailing,amazon.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:22.818441+00:00
+30,Wells Fargo,Financials,Commercial Banks,wellsfargo.com,unknown,blocked_antibot,403,0,0,2026-12-26T18:24:03.859057+00:00
+31,Microsoft,Technology,Computer Software,microsoft.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:24.185252+00:00
+32,Procter & Gamble,Household Products,Household and Personal Products,pg.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:34:25.457419+00:00
+33,Home Depot,Retailing,Specialty Retailers: Other,homedepot.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:27.283046+00:00
+34,Archer Daniels Midland,"Food, Beverages & Tobacco",Food Production,adm.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:27.812397+00:00
+35,Walgreens,Food & Drug Stores,Food and Drug Stores,walgreensbootsalliance.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:31.191154+00:00
+36,Target,Retailing,General Merchandisers,target.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:31.345416+00:00
+37,Johnson & Johnson,Health Care,Pharmaceuticals,jnj.com,unknown,blocked_antibot,200,0,0,2026-12-26T08:34:31.718816+00:00
+38,Anthem,Health Care,Health Care: Insurance and Managed Care,antheminc.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:34:34.074556+00:00
+39,MetLife,Financials,"Insurance: Life, Health (stock)",metlife.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:34:35.092814+00:00
+40,Alphabet,Technology,Internet Services and Retailing,google.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:35.835874+00:00
+41,State Farm Insurance Cos.,Financials,Insurance: Property and Casualty (Mutual),statefarm.com,icims,unsupported_ats,200,0,0,2026-12-26T08:34:37.476401+00:00
+42,Freddie Mac,Financials,Diversified Financials,freddiemac.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:34:37.773340+00:00
+43,Comcast,Telecommunications,Telecommunications,comcastcorporation.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:34:37.943664+00:00
+44,PepsiCo,"Food, Beverages & Tobacco",Food Consumer Products,pepsico.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:40.408304+00:00
+45,United Technologies,Aerospace & Defense,Aerospace and Defense,utc.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:34:42.194993+00:00
+46,AIG,Financials,Insurance: Property and Casualty (Stock),aig.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:43.141808+00:00
+47,UPS,Transportation,"Mail, Package, and Freight Delivery",ups.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:43.824253+00:00
+48,Dow Chemical,Chemicals,Chemicals,dow.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:34:43.825274+00:00
+49,Aetna,Health Care,Health Care: Insurance and Managed Care,aetna.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:34:46.288609+00:00
+50,Lowe's,Retailing,Specialty Retailers: Other,lowes.com,phenom,unsupported_ats,403,0,0,2026-12-26T08:34:46.738144+00:00
+51,ConocoPhillips,Energy,"Mining, Crude-Oil Production",conocophillips.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:47.318546+00:00
+52,Intel,Technology,Semiconductors and Other Electronic Components,intel.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:34:52.964369+00:00
+53,Energy Transfer Equity,Energy,Pipelines,energytransfer.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:53.047149+00:00
+54,Caterpillar,Industrials,Construction and Farm Machinery,caterpillar.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:34:53.047716+00:00
+55,Prudential Financial,Financials,"Insurance: Life, Health (stock)",prudential.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:53.816335+00:00
+56,Pfizer,Health Care,Pharmaceuticals,pfizer.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:34:55.961738+00:00
+57,Walt Disney,Media,Entertainment,disney.com,phenom,unsupported_ats,404,0,0,2026-12-26T08:34:57.266208+00:00
+58,Humana,Health Care,Health Care: Insurance and Managed Care,humana.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:34:58.708613+00:00
+59,Enterprise Products Partners,Energy,Pipelines,enterpriseproducts.com,taleo,unsupported_ats,200,0,0,2026-12-26T08:34:58.815451+00:00
+60,Cisco Systems,Technology,Network and Other Communications Equipment,cisco.com,phenom,unsupported_ats,403,0,0,2026-12-26T08:34:59.350106+00:00
+61,Sysco,Wholesalers,Wholesalers: Food and Grocery,sysco.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:34:59.833834+00:00
+62,Ingram Micro,Wholesalers,Wholesalers: Electronics and Office Equipment,ingrammicro.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:35:01.412341+00:00
+63,Coca-Cola,"Food, Beverages & Tobacco",Beverages,coca-colacompany.com,unknown,blocked_antibot,200,0,0,2026-12-26T08:35:02.218429+00:00
+64,Lockheed Martin,Aerospace & Defense,Aerospace and Defense,lockheedmartin.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:03.821273+00:00
+65,FedEx,Transportation,"Mail, Package, and Freight Delivery",fedex.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:03.951480+00:00
+66,Johnson Controls,Motor Vehicles & Parts,Motor Vehicles and Parts,johnsoncontrols.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:04.224508+00:00
+67,Plains GP Holdings,Energy,Pipelines,plainsallamerican.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:04.507310+00:00
+68,World Fuel Services,Wholesalers,Wholesalers: Diversified,wfscorp.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:04.640774+00:00
+69,CHS,"Food, Beverages & Tobacco",Food Production,chsinc.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:35:05.638873+00:00
+70,American Airlines Group,Transportation,Airlines,aa.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:35:07.076418+00:00
+71,Merck,Health Care,Pharmaceuticals,merck.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:03.860303+00:00
+72,Best Buy,Retailing,Specialty Retailers: Other,bestbuy.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:08.294479+00:00
+73,Delta Air Lines,Transportation,Airlines,delta.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:08.628642+00:00
+74,Honeywell International,Industrials,"Electronics, Electrical Equip.",honeywell.com,oracle_orc,indexed,200,9,6,2026-12-26T08:35:11.740667+00:00
+75,HCA Holdings,Health Care,Health Care: Medical Facilities,hcahealthcare.com,unknown,blocked_antibot,429,0,0,2026-12-26T08:35:12.130177+00:00
+76,Goldman Sachs Group,Financials,Commercial Banks,gs.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:13.412749+00:00
+77,Tesoro,Energy,Petroleum Refining,tsocorp.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:35:13.818946+00:00
+78,Liberty Mutual Insurance Group,Financials,Insurance: Property and Casualty (Stock),libertymutual.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:16.424388+00:00
+79,United Continental Holdings,Transportation,Airlines,unitedcontinentalholdings.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:35:17.475806+00:00
+80,New York Life Insurance,Financials,"Insurance: Life, Health (Mutual)",newyorklife.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:35:18.817742+00:00
+81,Oracle,Technology,Computer Software,oracle.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:19.926540+00:00
+82,Morgan Stanley,Financials,Commercial Banks,morganstanley.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:19.927540+00:00
+83,Tyson Foods,"Food, Beverages & Tobacco",Food Production,tysonfoods.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:21.150957+00:00
+84,Safeway,Food & Drug Stores,Food and Drug Stores,safeway.com,oracle_orc,zero_ai_roles,200,0,0,2026-12-26T08:35:21.473042+00:00
+85,Nationwide,Financials,Insurance: Property and Casualty (Mutual),nationwide.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:03.860863+00:00
+86,Deere,Industrials,Construction and Farm Machinery,johndeere.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:23.061804+00:00
+87,DuPont,Chemicals,Chemicals,dupont.com,phenom,unsupported_ats,403,0,0,2026-12-26T08:35:24.224171+00:00
+88,American Express,Financials,Commercial Banks,americanexpress.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:24.366743+00:00
+89,Allstate,Financials,Insurance: Property and Casualty (Stock),allstate.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:26.232293+00:00
+90,Cigna,Health Care,Health Care: Insurance and Managed Care,cigna.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:27.035428+00:00
+91,Mondelez International,"Food, Beverages & Tobacco",Food Consumer Products,mondelezinternational.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:27.925310+00:00
+92,TIAA-CREF,Financials,"Insurance: Life, Health (Mutual)",tiaa-cref.org,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:03.881614+00:00
+93,INTL FCStone,Financials,Diversified Financials,intlfcstone.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:35:29.395076+00:00
+94,Massachusetts Mutual Life Insurance,Financials,"Insurance: Life, Health (Mutual)",massmutual.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:35:30.995803+00:00
+95,DirecTV,Telecommunications,Telecommunications,directv.com,unknown,blocked_antibot,403,0,0,2026-12-26T18:24:12.476731+00:00
+96,Halliburton,Energy,"Oil and Gas Equipment, Services",halliburton.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:35:32.543838+00:00
+97,Twenty-First Century Fox,Media,Entertainment,21cf.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:35:34.574469+00:00
+98,3M,Household Products,zMiscellaneous,3m.com,unknown,blocked_antibot,403,0,0,2026-12-26T18:24:14.265045+00:00
+99,Sears Holdings,Retailing,General Merchandisers,searsholdings.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:35:36.668341+00:00
+100,General Dynamics,Aerospace & Defense,Aerospace and Defense,generaldynamics.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:37.329511+00:00
+101,Publix Super Markets,Food & Drug Stores,Food and Drug Stores,publix.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:37.757079+00:00
+102,Philip Morris International,"Food, Beverages & Tobacco",Tobacco,pmi.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:35:37.839182+00:00
+103,TJX,Retailing,Specialty Retailers: Apparel,tjx.com,phenom,unsupported_ats,403,0,0,2026-12-26T08:35:38.543115+00:00
+104,Time Warner,Media,Entertainment,timewarner.com,unknown,no_public_ats_found,503,0,0,2026-12-26T08:35:39.704540+00:00
+105,Macy's,Retailing,General Merchandisers,macysinc.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:35:39.880212+00:00
+106,Nike,Apparel,Apparel,nike.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:15.371959+00:00
+107,Tech Data,Wholesalers,Wholesalers: Electronics and Office Equipment,techdata.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:35:41.543215+00:00
+108,Avnet,Wholesalers,Wholesalers: Electronics and Office Equipment,avnet.com,unknown,no_public_ats_found,400,0,0,2026-12-26T08:35:41.788509+00:00
+109,Northwestern Mutual,Financials,"Insurance: Life, Health (Mutual)",northwesternmutual.com,icims,unsupported_ats,200,0,0,2026-12-26T08:35:41.943538+00:00
+110,McDonald's,"Hotels, Resturants & Leisure",Food Services,aboutmcdonalds.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:35:42.020051+00:00
+111,Exelon,Energy,Utilities: Gas and Electric,exeloncorp.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:35:42.035333+00:00
+112,Travelers Cos.,Financials,Insurance: Property and Casualty (Stock),travelers.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:43.946467+00:00
+113,Qualcomm,Technology,Network and Other Communications Equipment,qualcomm.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:45.541537+00:00
+114,International Paper,Materials,"Packaging, Containers",internationalpaper.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:45.648268+00:00
+115,Occidental Petroleum,Energy,"Mining, Crude-Oil Production",oxy.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:45.988921+00:00
+116,Duke Energy,Energy,Utilities: Gas and Electric,duke-energy.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:47.760026+00:00
+117,Rite Aid,Food & Drug Stores,Food and Drug Stores,riteaid.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:48.762034+00:00
+118,Gilead Sciences,Health Care,Pharmaceuticals,gilead.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:15.657080+00:00
+119,Baker Hughes,Energy,"Oil and Gas Equipment, Services",bakerhughes.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:49.861604+00:00
+120,Emerson Electric,Industrials,"Electronics, Electrical Equip.",emerson.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:50.582020+00:00
+121,EMC,Technology,Computer Peripherals,emc.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:35:52.945574+00:00
+122,USAA,Financials,Insurance: Property and Casualty (Stock),usaa.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:53.523374+00:00
+123,Union Pacific,Transportation,Railroads,up.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:54.810384+00:00
+124,Northrop Grumman,Aerospace & Defense,Aerospace and Defense,northropgrumman.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:16.169149+00:00
+125,Alcoa,Materials,Metals,alcoa.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:35:55.940177+00:00
+126,Capital One Financial,Financials,Commercial Banks,capitalone.com,workday,indexed,200,16,12,2026-12-26T08:35:56.913002+00:00
+127,National Oilwell Varco,Energy,"Oil and Gas Equipment, Services",nov.com,oracle_orc,indexed,200,3,3,2026-12-26T08:35:57.145215+00:00
+128,US Foods,Wholesalers,Wholesalers: Food and Grocery,usfoods.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:35:57.422091+00:00
+129,Raytheon,Aerospace & Defense,Aerospace and Defense,raytheon.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:35:58.645721+00:00
+130,Time Warner Cable,Telecommunications,Telecommunications,twc.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:35:59.494498+00:00
+131,Arrow Electronics,Wholesalers,Wholesalers: Electronics and Office Equipment,arrow.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:21.595654+00:00
+132,Aflac,Financials,"Insurance: Life, Health (stock)",aflac.com,successfactors,unsupported_ats,403,0,0,2026-12-26T08:36:02.471615+00:00
+133,Staples,Retailing,Specialty Retailers: Other,staples.com,oracle_orc,indexed,200,1,0,2026-12-26T08:36:02.801003+00:00
+134,Abbott Laboratories,Health Care,Medical Products and Equipment,abbott.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:36:03.074604+00:00
+135,Community Health Systems,Health Care,Health Care: Medical Facilities,chs.net,oracle_orc,zero_ai_roles,200,0,0,2026-12-26T08:36:03.282660+00:00
+136,Fluor,Engineering & Construction,"Engineering, Construction",fluor.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:36:03.934863+00:00
+137,Freeport-McMoRan,Energy,"Mining, Crude-Oil Production",fcx.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:36:04.607825+00:00
+138,U.S. Bancorp,Financials,Commercial Banks,usbank.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:36:05.526646+00:00
+139,Nucor,Materials,Metals,nucor.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:36:06.264303+00:00
+140,Kimberly-Clark,Household Products,Household and Personal Products,kimberly-clark.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:36:07.193821+00:00
+141,Hess,Energy,Petroleum Refining,hess.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:36:07.619890+00:00
+142,Chesapeake Energy,Energy,"Mining, Crude-Oil Production",chk.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:36:08.366203+00:00
+143,Xerox,Technology,Information Technology Services,xerox.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:36:08.442600+00:00
+144,ManpowerGroup,Business Services,Temporary Help,manpowergroup.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:36:08.999552+00:00
+145,Amgen,Health Care,Pharmaceuticals,amgen.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:23.662795+00:00
+146,AbbVie,Health Care,Pharmaceuticals,abbvie.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:36:10.449494+00:00
+147,Danaher,Technology,"Scientific,Photographic and Control Equipment",danaher.com,phenom,unsupported_ats,403,0,0,2026-12-26T08:36:10.510529+00:00
+148,Whirlpool,Industrials,"Electronics, Electrical Equip.",whirlpoolcorp.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:36:11.311426+00:00
+149,PBF Energy,Energy,Petroleum Refining,pbfenergy.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:24.158424+00:00
+150,HollyFrontier,Energy,Petroleum Refining,hollyfrontier.com,successfactors,unsupported_ats,403,0,0,2026-12-26T08:36:11.580811+00:00
+151,Eli Lilly,Health Care,Pharmaceuticals,lilly.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:36:13.336051+00:00
+152,Devon Energy,Energy,"Mining, Crude-Oil Production",devonenergy.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:36:13.555039+00:00
+153,Progressive,Financials,Insurance: Property and Casualty (Stock),progressive.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:36:13.779064+00:00
+154,Cummins,Industrials,Construction and Farm Machinery,cummins.com,oracle_orc,indexed,200,6,6,2026-12-26T08:36:14.571147+00:00
+155,Icahn Enterprises,Energy,Petroleum Refining,ielp.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:36:16.400045+00:00
+156,AutoNation,Retailing,"Automotive Retailing, Services",autonation.com,phenom,unsupported_ats,403,0,0,2026-12-26T08:36:18.328401+00:00
+157,Kohl's,Retailing,General Merchandisers,kohlscorporation.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:36:18.626357+00:00
+158,Paccar,Motor Vehicles & Parts,Motor Vehicles and Parts,paccar.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:36:18.640709+00:00
+159,Dollar General,Retailing,General Merchandisers,dollargeneral.com,oracle_orc,indexed,200,2,2,2026-12-26T08:36:20.513315+00:00
+160,Hartford Financial Services Group,Financials,Insurance: Property and Casualty (Stock),thehartford.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:36:21.153120+00:00
+161,Southwest Airlines,Transportation,Airlines,southwest.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:36:22.488025+00:00
+162,Anadarko Petroleum,Energy,"Mining, Crude-Oil Production",anadarko.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:36:23.199898+00:00
+163,Southern,Energy,Utilities: Gas and Electric,southerncompany.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:36:24.194813+00:00
+164,Supervalu,Food & Drug Stores,Food and Drug Stores,supervalu.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:36:24.388088+00:00
+165,Kraft Foods Group,"Food, Beverages & Tobacco",Food Consumer Products,kraftfoodsgroup.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:36:24.602195+00:00
+166,Goodyear Tire & Rubber,Motor Vehicles & Parts,Motor Vehicles and Parts,goodyear.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:36:25.848855+00:00
+167,EOG Resources,Energy,"Mining, Crude-Oil Production",eogresources.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:36:26.475198+00:00
+168,CenturyLink,Telecommunications,Telecommunications,centurylink.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:36:26.788620+00:00
+169,Altria Group,"Food, Beverages & Tobacco",Tobacco,altria.com,successfactors,unsupported_ats,404,0,0,2026-12-26T08:36:26.894253+00:00
+170,Tenet Healthcare,Health Care,Health Care: Medical Facilities,tenethealth.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:36:27.209123+00:00
+171,General Mills,"Food, Beverages & Tobacco",Food Consumer Products,generalmills.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:36:27.922627+00:00
+172,eBay,Technology,Internet Services and Retailing,ebay.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:36:28.280427+00:00
+173,ConAgra Foods,"Food, Beverages & Tobacco",Food Consumer Products,conagrafoods.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:36:28.632737+00:00
+174,Lear,Motor Vehicles & Parts,Motor Vehicles and Parts,lear.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:36:29.427422+00:00
+175,TRW Automotive Holdings,Motor Vehicles & Parts,Motor Vehicles and Parts,trw.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:36:31.606150+00:00
+176,United States Steel,Materials,Metals,ussteel.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:36:31.765495+00:00
+177,Penske Automotive Group,Retailing,"Automotive Retailing, Services",penskeautomotive.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:36:33.180218+00:00
+178,AES,Energy,Utilities: Gas and Electric,aes.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:36:34.904497+00:00
+179,Colgate-Palmolive,Household Products,Household and Personal Products,colgatepalmolive.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:36:35.106911+00:00
+180,Global Partners,Wholesalers,Wholesalers: Diversified,globalp.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:36:35.393647+00:00
+181,Thermo Fisher Scientific,Technology,"Scientific,Photographic and Control Equipment",thermofisher.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:36:35.564262+00:00
+182,PG&E Corp.,Energy,Utilities: Gas and Electric,pge.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:36:36.842516+00:00
+183,NextEra Energy,Energy,Utilities: Gas and Electric,nexteraenergy.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:36:38.883065+00:00
+184,American Electric Power,Energy,Utilities: Gas and Electric,aep.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:36:39.913419+00:00
+185,Baxter International,Health Care,Medical Products and Equipment,baxter.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:36:41.995549+00:00
+186,Centene,Health Care,Health Care: Insurance and Managed Care,centene.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:36:42.124411+00:00
+187,Starbucks,"Hotels, Resturants & Leisure",Food Services,starbucks.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:36:42.712038+00:00
+188,Gap,Retailing,Specialty Retailers: Apparel,gapinc.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:36:43.015062+00:00
+189,Bank of New York Mellon Corp.,Financials,Commercial Banks,bnymellon.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:36:43.136228+00:00
+190,Micron Technology,Technology,Semiconductors and Other Electronic Components,micron.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:36:43.393932+00:00
+191,Jabil Circuit,Technology,Semiconductors and Other Electronic Components,jabil.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:36:44.346226+00:00
+192,PNC Financial Services Group,Financials,Commercial Banks,pnc.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:36:46.050441+00:00
+193,Kinder Morgan,Energy,Pipelines,kindermorgan.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:36:46.348879+00:00
+194,Office Depot,Retailing,Specialty Retailers: Other,officedepot.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:36:47.397212+00:00
+195,Bristol-Myers Squibb,Health Care,Pharmaceuticals,bms.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:36:49.474432+00:00
+196,NRG Energy,Energy,Energy,nrgenergy.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:36:50.673293+00:00
+197,Monsanto,Chemicals,Chemicals,monsanto.com,workday,blocked_antibot,429,10,4,2026-12-26T08:36:50.810260+00:00
+198,PPG Industries,Chemicals,Chemicals,ppg.com,phenom,unsupported_ats,404,0,0,2026-12-26T08:36:53.410884+00:00
+199,Genuine Parts,Wholesalers,Wholesalers: Diversified,genpt.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:36:53.441403+00:00
+200,Omnicom Group,Business Services,"Advertising, marketing",omnicomgroup.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:36:54.298438+00:00
+201,Illinois Tool Works,Industrials,Industrial Machinery,itw.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:36:54.968025+00:00
+202,Murphy USA,Retailing,Specialty Retailers: Other,corporate.murphyusa.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:36:55.654884+00:00
+203,Land O'Lakes,"Food, Beverages & Tobacco",Food Consumer Products,landolakesinc.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:24.997856+00:00
+204,Western Refining,Energy,Petroleum Refining,wnr.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:36:57.268689+00:00
+205,Western Digital,Technology,Computer Peripherals,westerndigital.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:36:59.630567+00:00
+206,FirstEnergy,Energy,Utilities: Gas and Electric,firstenergycorp.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:00.675418+00:00
+207,Aramark,Business Services,Diversified Outsourcing Services,aramark.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:02.510175+00:00
+208,DISH Network,Telecommunications,Telecommunications,dish.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:04.256998+00:00
+209,Las Vegas Sands,"Hotels, Resturants & Leisure","Hotels, Casinos, Resorts",sands.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:37:04.461318+00:00
+210,Kellogg,"Food, Beverages & Tobacco",Food Consumer Products,kelloggcompany.com,unknown,no_public_ats_found,405,0,0,2026-12-26T08:37:04.844519+00:00
+211,Loews,Financials,Insurance: Property and Casualty (Stock),loews.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:37:06.026168+00:00
+212,CBS,Media,Entertainment,cbscorporation.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:37:06.670228+00:00
+213,Ecolab,Chemicals,Chemicals,ecolab.com,phenom,unsupported_ats,403,0,0,2026-12-26T08:37:07.175621+00:00
+214,Whole Foods Market,Food & Drug Stores,Food and Drug Stores,wholefoodsmarket.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:10.635205+00:00
+215,Chubb,Financials,Insurance: Property and Casualty (Stock),chubb.com,oracle_orc,indexed,200,11,0,2026-12-26T08:37:11.624789+00:00
+216,Health Net,Health Care,Health Care: Insurance and Managed Care,healthnet.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:37:12.899542+00:00
+217,Waste Management,Business Services,Waste Management,wm.com,oracle_orc,zero_ai_roles,200,0,0,2026-12-26T08:37:13.399122+00:00
+218,Apache,Energy,"Mining, Crude-Oil Production",apachecorp.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:37:16.784104+00:00
+219,Textron,Aerospace & Defense,Aerospace and Defense,textron.com,taleo,unsupported_ats,200,0,0,2026-12-26T08:37:18.923207+00:00
+220,Synnex,Wholesalers,Wholesalers: Electronics and Office Equipment,synnex.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:37:19.077952+00:00
+221,Marriott International,"Hotels, Resturants & Leisure","Hotels, Casinos, Resorts",marriott.com,oracle_orc,indexed,200,1,0,2026-12-26T08:37:19.123816+00:00
+222,Viacom,Media,Entertainment,viacom.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:37:19.185616+00:00
+223,Lincoln National,Financials,"Insurance: Life, Health (stock)",lfg.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:21.655937+00:00
+224,Nordstrom,Retailing,General Merchandisers,nordstrom.com,workday,indexed,200,2,2,2026-12-26T08:37:22.563895+00:00
+225,C.H. Robinson Worldwide,Transportation,Transportation and Logistics,chrobinson.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:22.664989+00:00
+226,Edison International,Energy,Utilities: Gas and Electric,edisoninvestor.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:22.885264+00:00
+227,Marathon Oil,Energy,"Mining, Crude-Oil Production",marathonoil.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:25.498478+00:00
+228,Yum Brands,"Hotels, Resturants & Leisure",Food Services,yum.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:24.657206+00:00
+229,Computer Sciences,Technology,Information Technology Services,csc.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:24.923446+00:00
+230,Parker-Hannifin,Industrials,Industrial Machinery,parker.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:37:25.059335+00:00
+231,DaVita HealthCare Partners,Health Care,Health Care: Medical Facilities,davita.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:37:25.181892+00:00
+232,CarMax,Retailing,"Automotive Retailing, Services",carmax.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:37:26.870314+00:00
+233,Texas Instruments,Technology,Semiconductors and Other Electronic Components,ti.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:27.381342+00:00
+234,WellCare Health Plans,Health Care,Health Care: Insurance and Managed Care,wellcare.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:37:29.490736+00:00
+235,Marsh & McLennan,Financials,Diversified Financials,mmc.com,phenom,unsupported_ats,404,0,0,2026-12-26T08:37:29.720961+00:00
+236,Consolidated Edison,Energy,Utilities: Gas and Electric,conedison.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:37:30.061536+00:00
+237,Oneok,Energy,Pipelines,oneok.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:30.366289+00:00
+238,Visa,Business Services,Financial Data Services,visa.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:31.362100+00:00
+239,Jacobs Engineering Group,Engineering & Construction,"Engineering, Construction",jacobs.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:33.567665+00:00
+240,CSX,Transportation,Railroads,csx.com,oracle_orc,zero_ai_roles,200,0,0,2026-12-26T08:37:33.828081+00:00
+241,Entergy,Energy,Utilities: Gas and Electric,entergy.com,successfactors,unsupported_ats,403,0,0,2026-12-26T08:37:34.502701+00:00
+242,Facebook,Technology,Internet Services and Retailing,facebook.com,unknown,no_public_ats_found,400,0,0,2026-12-26T08:37:35.996243+00:00
+243,Dominion Resources,Energy,Utilities: Gas and Electric,dom.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:37:36.740686+00:00
+244,Leucadia National,"Food, Beverages & Tobacco",Food Production,leucadia.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:37.198016+00:00
+245,"Toys ""R"" Us",Retailing,Specialty Retailers: Other,toysrusinc.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:37:38.540489+00:00
+246,DTE Energy,Energy,Utilities: Gas and Electric,dteenergy.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:37:40.346178+00:00
+247,Ameriprise Financial,Financials,Diversified Financials,ameriprise.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:41.302042+00:00
+248,VF,Apparel,Apparel,vfc.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:41.303115+00:00
+249,Praxair,Chemicals,Chemicals,praxair.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:41.744678+00:00
+250,J.C. Penney,Retailing,General Merchandisers,jcpenney.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:37:43.154694+00:00
+251,Automatic Data Processing,Business Services,Diversified Outsourcing Services,adp.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:37:44.110328+00:00
+252,L-3 Communications,Aerospace & Defense,Aerospace and Defense,l-3com.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:44.250298+00:00
+253,CDW,Technology,Information Technology Services,cdw.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:37:45.046515+00:00
+254,Guardian Life Ins. Co. of America,Financials,"Insurance: Life, Health (Mutual)",guardianlife.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:45.442947+00:00
+255,Xcel Energy,Energy,Utilities: Gas and Electric,xcelenergy.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:45.627944+00:00
+256,Norfolk Southern,Transportation,Railroads,nscorp.com,successfactors,unsupported_ats,404,0,0,2026-12-26T08:37:46.792879+00:00
+257,PPL,Energy,Utilities: Gas and Electric,pplweb.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:37:48.373827+00:00
+258,R.R. Donnelley & Sons,Media,"Publishing, Printing",rrdonnelley.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:49.433852+00:00
+259,Huntsman,Chemicals,Chemicals,huntsman.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:49.503983+00:00
+260,Bed Bath & Beyond,Retailing,Specialty Retailers: Other,bedbathandbeyond.com,smartrecruiters,indexed,200,1,1,2026-12-26T08:37:49.520288+00:00
+261,Stanley Black & Decker,Household Products,"Home Equipment, Furnishings",stanleyblackanddecker.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:37:52.268623+00:00
+262,L Brands,Retailing,Specialty Retailers: Apparel,lb.com,taleo,unsupported_ats,200,0,0,2026-12-26T08:37:53.613707+00:00
+263,Liberty Interactive,Technology,Internet Services and Retailing,libertyinteractive.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:37:54.137636+00:00
+264,Farmers Insurance Exchange,Financials,Insurance: Property and Casualty (Mutual),farmers.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:37:56.699699+00:00
+265,First Data,Business Services,Financial Data Services,firstdata.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:37:58.571375+00:00
+266,Sherwin-Williams,Chemicals,Chemicals,sherwin.com,oracle_orc,zero_ai_roles,200,0,0,2026-12-26T08:37:59.131854+00:00
+267,BlackRock,Financials,Securities,blackrock.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:37:59.921571+00:00
+268,Voya Financial,Financials,"Insurance: Life, Health (stock)",voya.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:38:00.029154+00:00
+269,Ross Stores,Retailing,Specialty Retailers: Apparel,rossstores.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:38:00.922729+00:00
+270,Sempra Energy,Energy,Utilities: Gas and Electric,sempra.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:38:01.434802+00:00
+271,Estee Lauder,Household Products,Household and Personal Products,elcompanies.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:38:01.948844+00:00
+272,H.J. Heinz,"Food, Beverages & Tobacco",Food Consumer Products,heinz.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:38:02.764093+00:00
+273,Reinsurance Group of America,Financials,"Insurance: Life, Health (stock)",rgare.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:38:03.584907+00:00
+274,Public Service Enterprise Group,Energy,Utilities: Gas and Electric,pseg.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:38:04.492188+00:00
+275,Cameron International,Energy,"Oil and Gas Equipment, Services",c-a-m.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:38:05.534645+00:00
+276,Navistar International,Motor Vehicles & Parts,Motor Vehicles and Parts,navistar.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:38:05.711843+00:00
+277,CST Brands,Retailing,Specialty Retailers: Other,cstbrands.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:38:06.594163+00:00
+278,State Street Corp.,Financials,Commercial Banks,statestreet.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:38:06.792974+00:00
+279,Unum Group,Financials,"Insurance: Life, Health (stock)",unum.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:38:07.115491+00:00
+280,Hilton Worldwide Holdings,"Hotels, Resturants & Leisure","Hotels, Casinos, Resorts",hiltonworldwide.com,oracle_orc,indexed,200,1,1,2026-12-26T08:38:07.900338+00:00
+281,Family Dollar Stores,Retailing,General Merchandisers,familydollar.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:38:08.564060+00:00
+282,Principal Financial,Financials,"Insurance: Life, Health (stock)",principal.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:38:09.187052+00:00
+283,Reliance Steel & Aluminum,Materials,Metals,rsac.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:38:09.268582+00:00
+284,Air Products & Chemicals,Chemicals,Chemicals,airproducts.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:38:09.894515+00:00
+285,Assurant,Financials,Insurance: Property and Casualty (Stock),assurant.com,unknown,blocked_antibot,404,0,0,2026-12-26T08:38:11.926283+00:00
+286,Peter Kiewit Sons',Engineering & Construction,"Engineering, Construction",kiewit.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:38:12.882721+00:00
+287,Henry Schein,Wholesalers,Wholesalers: Health Care,henryschein.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:38:14.159265+00:00
+288,Cognizant Technology Solutions,Technology,Information Technology Services,cognizant.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:38:14.843143+00:00
+289,MGM Resorts International,"Hotels, Resturants & Leisure","Hotels, Casinos, Resorts",mgmresorts.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:38:15.484972+00:00
+290,W.W. Grainger,Wholesalers,Wholesalers: Diversified,grainger.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:38:15.861772+00:00
+291,Group 1 Automotive,Retailing,"Automotive Retailing, Services",group1auto.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:38:17.647863+00:00
+292,BB&T Corp.,Financials,Commercial Banks,bbt.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:38:18.085082+00:00
+293,WestRock,Materials,"Packaging, Containers",westrock.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:38:18.812766+00:00
+294,Advance Auto Parts,Retailing,Specialty Retailers: Other,advanceautoparts.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:38:18.937850+00:00
+295,Ally Financial,Financials,Commercial Banks,ally.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:25.669724+00:00
+296,AGCO,Industrials,Construction and Farm Machinery,agcocorp.com,successfactors,unsupported_ats,404,0,0,2026-12-26T08:38:21.110952+00:00
+297,Corning,Technology,Network and Other Communications Equipment,corning.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:38:22.008107+00:00
+298,Biogen,Health Care,Pharmaceuticals,biogen.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:38:22.258607+00:00
+299,NGL Energy Partners,Wholesalers,Wholesalers: Diversified,nglenergypartners.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:38:23.246597+00:00
+300,Stryker,Health Care,Medical Products and Equipment,stryker.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:38:24.416156+00:00
+301,Molina Healthcare,Health Care,Health Care: Insurance and Managed Care,molinahealthcare.com,oracle_orc,indexed,200,2,0,2026-12-26T08:38:25.177571+00:00
+302,Precision Castparts,Aerospace & Defense,Aerospace and Defense,precast.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:38:25.750598+00:00
+303,Discover Financial Services,Financials,Commercial Banks,discoverfinancial.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:38:26.830813+00:00
+304,Genworth Financial,Financials,"Insurance: Life, Health (stock)",genworth.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:28.142765+00:00
+305,Eastman Chemical,Chemicals,Chemicals,eastman.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:38:27.124923+00:00
+306,Dean Foods,"Food, Beverages & Tobacco",Food Consumer Products,deanfoods.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:38:27.662735+00:00
+307,AutoZone,Retailing,Specialty Retailers: Other,autozone.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:38:28.297168+00:00
+308,MasterCard,Business Services,Financial Data Services,mastercard.com,unknown,blocked_antibot,403,0,0,2026-12-26T18:24:32.553711+00:00
+309,Owens & Minor,Wholesalers,Wholesalers: Health Care,owens-minor.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:38:31.100729+00:00
+310,Hormel Foods,"Food, Beverages & Tobacco",Food Consumer Products,hormelfoods.com,oracle_orc,indexed,200,2,0,2026-12-26T08:38:31.229551+00:00
+311,GameStop,Retailing,Specialty Retailers: Other,gamestopcorp.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:38:32.091152+00:00
+312,Autoliv,Motor Vehicles & Parts,Motor Vehicles and Parts,autoliv.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:38:32.388105+00:00
+313,CenterPoint Energy,Energy,Utilities: Gas and Electric,centerpointenergy.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:38:32.606116+00:00
+314,Fidelity National Financial,Financials,Insurance: Property and Casualty (Stock),fnf.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:34.041618+00:00
+315,Sonic Automotive,Retailing,"Automotive Retailing, Services",sonicautomotive.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:38:35.104720+00:00
+316,HD Supply Holdings,Wholesalers,Wholesalers: Diversified,hdsupply.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:38:35.317128+00:00
+317,Charter Communications,Telecommunications,Telecommunications,charter.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:38:57.364116+00:00
+318,Crown Holdings,Materials,"Packaging, Containers",crowncork.com,workday,zero_ai_roles,200,0,0,2026-12-26T08:38:59.056308+00:00
+319,Applied Materials,Technology,Semiconductors and Other Electronic Components,appliedmaterials.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:39:00.073146+00:00
+320,Mosaic,Chemicals,Chemicals,mosaicco.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:00.301346+00:00
+321,CBRE Group,Financials,Real estate,cbre.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:39:00.747734+00:00
+322,Avon Products,Household Products,Household and Personal Products,avoncompany.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:39:00.775646+00:00
+323,Republic Services,Business Services,Waste Management,republicservices.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:39:01.847942+00:00
+324,Universal Health Services,Health Care,Health Care: Medical Facilities,uhsinc.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:39:02.796937+00:00
+325,Darden Restaurants,"Hotels, Resturants & Leisure",Food Services,darden.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:03.909922+00:00
+326,Steel Dynamics,Materials,Metals,steeldynamics.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:03.910938+00:00
+327,SunTrust Banks,Financials,Commercial Banks,suntrust.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:39:04.095278+00:00
+328,Caesars Entertainment,"Hotels, Resturants & Leisure","Hotels, Casinos, Resorts",caesars.com,oracle_orc,indexed,200,1,0,2026-12-26T08:39:04.226822+00:00
+329,Targa Resources,Energy,Pipelines,targaresources.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:39:06.149305+00:00
+330,Dollar Tree,Retailing,Specialty Retailers: Other,dollartree.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:39:08.578798+00:00
+331,News Corp.,Media,"Publishing, Printing",newscorp.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:39:08.857270+00:00
+332,Ball,Materials,"Packaging, Containers",ball.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:39:08.857270+00:00
+333,Thrivent Financial for Lutherans,Financials,"Insurance: Life, Health (Mutual)",thrivent.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:39:09.168314+00:00
+334,Masco,Household Products,"Home Equipment, Furnishings",masco.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:39:09.649958+00:00
+335,Franklin Resources,Financials,Securities,franklinresources.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:11.384223+00:00
+336,Avis Budget Group,Retailing,"Automotive Retailing, Services",avisbudgetgroup.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:39:11.571157+00:00
+337,Reynolds American,"Food, Beverages & Tobacco",Tobacco,reynoldsamerican.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:39:11.571157+00:00
+338,Becton Dickinson,Health Care,Medical Products and Equipment,bd.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:39:12.172315+00:00
+339,Priceline Group,Technology,Internet Services and Retailing,pricelinegroup.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:39:13.277415+00:00
+340,Broadcom,Technology,Semiconductors and Other Electronic Components,broadcom.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:13.395920+00:00
+341,Tenneco,Motor Vehicles & Parts,Motor Vehicles and Parts,tenneco.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:39:13.771630+00:00
+342,Campbell Soup,"Food, Beverages & Tobacco",Food Consumer Products,campbellsoupcompany.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:39:14.773886+00:00
+343,AECOM,Engineering & Construction,"Engineering, Construction",aecom.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:15.092203+00:00
+344,Visteon,Motor Vehicles & Parts,Motor Vehicles and Parts,visteon.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:39:15.223196+00:00
+345,Delek US Holdings,Energy,Petroleum Refining,delekus.com,successfactors,unsupported_ats,403,0,0,2026-12-26T08:39:17.343101+00:00
+346,Dover,Industrials,Industrial Machinery,dovercorporation.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:39:18.072687+00:00
+347,BorgWarner,Motor Vehicles & Parts,Motor Vehicles and Parts,borgwarner.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:19.645638+00:00
+348,Jarden,Household Products,"Home Equipment, Furnishings",jarden.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:39:20.077926+00:00
+349,UGI,Energy,Energy,ugicorp.com,successfactors,unsupported_ats,403,0,0,2026-12-26T08:39:20.392777+00:00
+350,Murphy Oil,Energy,"Mining, Crude-Oil Production",murphyoilcorp.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:39:21.221564+00:00
+351,PVH,Apparel,Apparel,pvh.com,phenom,unsupported_ats,404,0,0,2026-12-26T08:39:21.746415+00:00
+352,Core-Mark Holding,Wholesalers,Wholesalers: Food and Grocery,core-mark.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:39:22.681217+00:00
+353,Calpine,Energy,Energy,calpine.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:22.842019+00:00
+354,D.R. Horton,Engineering & Construction,Homebuilders,drhorton.com,taleo,unsupported_ats,200,0,0,2026-12-26T08:39:23.233386+00:00
+355,Weyerhaeuser,Materials,Forest and Paper Products,weyerhaeuser.com,taleo,unsupported_ats,200,0,0,2026-12-26T08:39:23.997908+00:00
+356,KKR,Financials,Securities,kkr.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:24.438166+00:00
+357,FMC Technologies,Energy,"Oil and Gas Equipment, Services",fmctechnologies.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:24.713068+00:00
+358,American Family Insurance Group,Financials,Insurance: Property and Casualty (Stock),amfam.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:39:25.483526+00:00
+359,SpartanNash,Wholesalers,Wholesalers: Food and Grocery,spartannash.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:25.678797+00:00
+360,WESCO International,Wholesalers,Wholesalers: Diversified,wesco.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:39:27.118487+00:00
+361,Quanta Services,Engineering & Construction,"Engineering, Construction",quantaservices.com,icims,unsupported_ats,200,0,0,2026-12-26T08:39:27.396211+00:00
+362,Mohawk Industries,Household Products,zMiscellaneous,mohawkind.com,successfactors,unsupported_ats,404,0,0,2026-12-26T08:39:28.273005+00:00
+363,Motorola Solutions,Technology,Network and Other Communications Equipment,motorolasolutions.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:28.699079+00:00
+364,Lennar,Engineering & Construction,Homebuilders,lennar.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:39:29.150000+00:00
+365,TravelCenters of America,Retailing,Specialty Retailers: Other,ta-petrol.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:39:29.847842+00:00
+366,Sealed Air,Materials,"Packaging, Containers",sealedair.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:39:30.878077+00:00
+367,Eversource Energy,Energy,Utilities: Gas and Electric,eversource.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:31.176164+00:00
+368,Coca-Cola Enterprises,"Food, Beverages & Tobacco",Beverages,cokecce.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:39:32.000767+00:00
+369,Celgene,Health Care,Pharmaceuticals,celgene.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:39:33.020332+00:00
+370,Williams,Energy,Energy,williams.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:33.440491+00:00
+371,Ashland,Chemicals,Chemicals,ashland.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:39:34.436819+00:00
+372,Interpublic Group,Business Services,"Advertising, marketing",interpublic.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:34.634451+00:00
+373,Blackstone Group,Financials,Diversified Financials,blackstone.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:39:35.831975+00:00
+374,Ralph Lauren,Apparel,Apparel,ralphlauren.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:39:36.244215+00:00
+375,Quest Diagnostics,Health Care,Health Care: Pharmacy and Other Services,questdiagnostics.com,oracle_orc,zero_ai_roles,200,0,0,2026-12-26T08:39:38.059280+00:00
+376,Hershey,"Food, Beverages & Tobacco",Food Consumer Products,thehersheycompany.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:39:38.060289+00:00
+377,Terex,Industrials,Construction and Farm Machinery,terex.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:38.870593+00:00
+378,Boston Scientific,Health Care,Medical Products and Equipment,bostonscientific.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:39:39.770743+00:00
+379,Newmont Mining,Energy,"Mining, Crude-Oil Production",newmont.com,phenom,unsupported_ats,403,0,0,2026-12-26T08:39:39.961632+00:00
+380,Allergan,Health Care,Pharmaceuticals,allergan.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:39:40.651472+00:00
+381,O'Reilly Automotive,Retailing,Specialty Retailers: Other,oreillyauto.com,phenom,unsupported_ats,403,0,0,2026-12-26T08:39:41.712066+00:00
+382,Casey's General Stores,Retailing,Specialty Retailers: Other,caseys.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:39:43.289164+00:00
+383,CMS Energy,Energy,Utilities: Gas and Electric,cmsenergy.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:39:43.395348+00:00
+384,Foot Locker,Retailing,Specialty Retailers: Apparel,footlocker-inc.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:39:43.612061+00:00
+385,W.R. Berkley,Financials,Insurance: Property and Casualty (Stock),wrberkley.com,icims,unsupported_ats,200,0,0,2026-12-26T08:39:43.745972+00:00
+386,PetSmart,Retailing,Specialty Retailers: Other,petsmart.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:39:44.902792+00:00
+387,Pacific Life,Financials,"Insurance: Life, Health (stock)",pacificlife.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:39:45.092847+00:00
+388,Commercial Metals,Materials,Metals,cmc.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:39:45.103601+00:00
+389,Agilent Technologies,Technology,"Scientific,Photographic and Control Equipment",agilent.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:39:45.583874+00:00
+390,Huntington Ingalls Industries,Aerospace & Defense,Aerospace and Defense,huntingtoningalls.com,successfactors,unsupported_ats,403,0,0,2026-12-26T08:39:46.764352+00:00
+391,Mutual of Omaha Insurance,Financials,"Insurance: Life, Health (stock)",mutualofomaha.com,workday,zero_ai_roles,200,0,0,2026-12-26T08:39:47.381085+00:00
+392,Live Nation Entertainment,Media,Entertainment,livenation.com,unknown,no_public_ats_found,429,0,0,2026-12-26T08:39:47.844666+00:00
+393,Dick's Sporting Goods,Retailing,Specialty Retailers: Other,dickssportinggoods.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:48.201537+00:00
+394,Oshkosh,Motor Vehicles & Parts,Motor Vehicles and Parts,oshkoshcorporation.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:48.326368+00:00
+395,Celanese,Chemicals,Chemicals,celanese.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:39:49.306734+00:00
+396,Spirit AeroSystems Holdings,Aerospace & Defense,Aerospace and Defense,spiritaero.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:39:49.555100+00:00
+397,United Natural Foods,Wholesalers,Wholesalers: Food and Grocery,unfi.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:49.905710+00:00
+398,Peabody Energy,Energy,"Mining, Crude-Oil Production",peabodyenergy.com,successfactors,unsupported_ats,404,0,0,2026-12-26T08:39:51.262350+00:00
+399,Owens-Illinois,Materials,"Packaging, Containers",o-i.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:51.507985+00:00
+400,Dillard's,Retailing,General Merchandisers,dillards.com,greenhouse,zero_ai_roles,200,0,0,2026-12-26T08:39:51.633269+00:00
+401,Level 3 Communications,Telecommunications,Telecommunications,level3.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:39:54.535692+00:00
+402,Pantry,Retailing,Specialty Retailers: Other,couche-tard.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:39:55.051486+00:00
+403,LKQ,Wholesalers,Wholesalers: Diversified,lkqcorp.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:36.528790+00:00
+404,Integrys Energy Group,Energy,Utilities: Gas and Electric,wecenergygroup.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:39:56.395641+00:00
+405,Symantec,Technology,Computer Software,symantec.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:39:56.425921+00:00
+406,Buckeye Partners,Energy,Pipelines,buckeye.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:39:58.137832+00:00
+407,Ryder System,Transportation,"Trucking, Truck Leasing",ryder.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:58.496948+00:00
+408,SanDisk,Technology,Semiconductors and Other Electronic Components,sandisk.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:39:59.467779+00:00
+409,Rockwell Automation,Industrials,"Electronics, Electrical Equip.",rockwellautomation.com,unknown,blocked_antibot,403,0,0,2026-12-26T18:24:39.075875+00:00
+410,Dana Holding,Motor Vehicles & Parts,Motor Vehicles and Parts,dana.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:40:00.632573+00:00
+411,Lansing Trade Group,Wholesalers,Wholesalers: Diversified,lansingtradegroup.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:40:01.426255+00:00
+412,NCR,Technology,"Computers, Office Equipment",ncr.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:40:01.843872+00:00
+413,Expeditors International of Washington,Transportation,Transportation and Logistics,expeditors.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:40:02.842360+00:00
+414,Omnicare,Health Care,Health Care: Pharmacy and Other Services,omnicare.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:40:03.511128+00:00
+415,AK Steel Holding,Materials,Metals,aksteel.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:40:03.571329+00:00
+416,Fifth Third Bancorp,Financials,Commercial Banks,53.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:40:05.201680+00:00
+417,Seaboard,"Food, Beverages & Tobacco",Food Production,seaboardcorp.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:40:05.645242+00:00
+418,NiSource,Energy,Utilities: Gas and Electric,nisource.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:40:05.782814+00:00
+419,Cablevision Systems,Telecommunications,Telecommunications,cablevision.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:40:08.149251+00:00
+420,Anixter International,Wholesalers,Wholesalers: Diversified,anixter.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:40:08.361495+00:00
+421,EMCOR Group,Engineering & Construction,"Engineering, Construction",emcorgroup.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:40:09.427108+00:00
+422,Fidelity National Information Services,Business Services,Financial Data Services,fisglobal.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:40:11.141452+00:00
+423,Barnes & Noble,Retailing,Specialty Retailers: Other,barnesandnobleinc.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:40:11.364624+00:00
+424,KBR,Engineering & Construction,"Engineering, Construction",kbr.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:40:11.396232+00:00
+425,Auto-Owners Insurance,Financials,Insurance: Property and Casualty (Mutual),auto-owners.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:40:11.396232+00:00
+426,Jones Financial,Financials,Securities,edwardjones.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:40:14.799534+00:00
+427,Avery Dennison,Chemicals,Chemicals,averydennison.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:40:15.896816+00:00
+428,NetApp,Technology,Computer Peripherals,netapp.com,successfactors,unsupported_ats,403,0,0,2026-12-26T08:40:17.197303+00:00
+429,iHeartMedia,Media,Entertainment,iheartmedia.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:40:18.281429+00:00
+430,Discovery Communications,Media,Entertainment,discoverycommunications.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:40:18.588004+00:00
+431,Harley-Davidson,Transportation,Transportation Equipment,harley-davidson.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:40:19.370817+00:00
+432,Sanmina,Technology,Semiconductors and Other Electronic Components,sanmina.com,unknown,blocked_antibot,200,0,0,2026-12-26T08:40:20.434043+00:00
+433,Trinity Industries,Transportation,Transportation Equipment,trin.net,taleo,unsupported_ats,403,0,0,2026-12-26T08:40:20.912625+00:00
+434,J.B. Hunt Transport Services,Transportation,"Trucking, Truck Leasing",jbhunt.com,workday,zero_ai_roles,200,0,0,2026-12-26T08:40:21.160482+00:00
+435,Charles Schwab,Financials,Securities,aboutschwab.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:40:22.071153+00:00
+436,Erie Insurance Group,Financials,Insurance: Property and Casualty (Stock),erieinsurance.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:40:23.231009+00:00
+437,Dr Pepper Snapple Group,"Food, Beverages & Tobacco",Beverages,drpeppersnapplegroup.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:40:23.349788+00:00
+438,Ameren,Energy,Utilities: Gas and Electric,ameren.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:40:24.717038+00:00
+439,Mattel,Household Products,"Toys, Sporting Goods",mattel.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:40:25.564345+00:00
+440,Laboratory Corp. of America,Health Care,Health Care: Pharmacy and Other Services,labcorp.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:40:26.350446+00:00
+441,TEGNA,Media,"Publishing, Printing",tegna.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:40:28.259525+00:00
+442,Starwood Hotels & Resorts,"Hotels, Resturants & Leisure","Hotels, Casinos, Resorts",starwoodhotels.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:40:28.499132+00:00
+443,General Cable,Industrials,"Electronics, Electrical Equip.",generalcable.com,workday,zero_ai_roles,200,0,0,2026-12-26T08:40:29.471707+00:00
+444,A-Mark Precious Metals,Materials,zMiscellaneous,amark.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:40:30.074310+00:00
+445,Graybar Electric,Wholesalers,Wholesalers: Diversified,graybar.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:40:30.624211+00:00
+446,Energy Future Holdings,Energy,Energy,energyfutureholdings.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:40:31.051768+00:00
+447,HRG Group,Household Products,Household and Personal Products,hrggroup.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:40:31.252030+00:00
+448,MRC Global,Energy,"Oil and Gas Equipment, Services",mrcglobal.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:40:32.873744+00:00
+449,Spectra Energy,Energy,Pipelines,spectraenergy.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:40:33.228132+00:00
+450,Asbury Automotive Group,Retailing,"Automotive Retailing, Services",asburyauto.com,unknown,no_public_ats_found,429,0,0,2026-12-26T08:40:33.534627+00:00
+451,Packaging Corp. of America,Materials,"Packaging, Containers",packagingcorp.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:40:36.323543+00:00
+452,Windstream Holdings,Telecommunications,Telecommunications,windstream.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:40:37.280200+00:00
+453,PulteGroup,Engineering & Construction,Homebuilders,pultegroupinc.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:40:38.061594+00:00
+454,JetBlue Airways,Transportation,Airlines,jetblue.com,successfactors,unsupported_ats,404,0,0,2026-12-26T08:40:38.577109+00:00
+455,Newell Rubbermaid,Household Products,"Home Equipment, Furnishings",newellrubbermaid.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:40:39.493902+00:00
+456,Con-way,Transportation,Transportation and Logistics,con-way.com,greenhouse,zero_ai_roles,200,0,0,2026-12-26T08:40:42.202642+00:00
+457,Calumet Specialty Products Partners,Energy,Petroleum Refining,calumetspecialty.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:40:42.782822+00:00
+458,Expedia,Technology,Internet Services and Retailing,expediainc.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:40:43.520520+00:00
+459,American Financial Group,Financials,Insurance: Property and Casualty (Stock),afginc.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:40:45.041200+00:00
+460,Tractor Supply,Retailing,Specialty Retailers: Other,tractorsupply.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:40:45.759992+00:00
+461,United Rentals,Business Services,Miscellaneous,unitedrentals.com,unknown,blocked_antibot,403,0,0,2026-12-26T18:24:40.877154+00:00
+462,Ingredion,"Food, Beverages & Tobacco",Food Production,ingredion.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:40:47.100343+00:00
+463,Navient,Financials,Diversified Financials,navient.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:40:49.098220+00:00
+464,MeadWestvaco,Materials,"Packaging, Containers",mwv.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:40:51.058531+00:00
+465,AGL Resources,Energy,Utilities: Gas and Electric,aglresources.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:40:52.314079+00:00
+466,St. Jude Medical,Health Care,Medical Products and Equipment,sjm.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:40:53.602051+00:00
+467,J.M. Smucker,"Food, Beverages & Tobacco",Food Consumer Products,jmsmucker.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:43.951220+00:00
+468,Western Union,Business Services,Financial Data Services,westernunion.com,greenhouse,zero_ai_roles,200,0,0,2026-12-26T08:40:54.407337+00:00
+469,Clorox,Household Products,Household and Personal Products,thecloroxcompany.com,workday,indexed,200,2,2,2026-12-26T18:24:45.076954+00:00
+470,Domtar,Materials,Forest and Paper Products,domtar.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:40:58.709782+00:00
+471,Kelly Services,Business Services,Temporary Help,kellyservices.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:40:58.879305+00:00
+472,Old Republic International,Financials,Insurance: Property and Casualty (Stock),oldrepublic.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:41:00.510073+00:00
+473,Advanced Micro Devices,Technology,Semiconductors and Other Electronic Components,amd.com,icims,unsupported_ats,200,0,0,2026-12-26T08:41:00.725946+00:00
+474,Netflix,Retailing,Specialty Retailers: Other,netflix.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:41:02.022884+00:00
+475,Booz Allen Hamilton Holding,Technology,Information Technology Services,boozallen.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:41:02.157120+00:00
+476,Quintiles Transnational Holdings,Health Care,Health Care: Pharmacy and Other Services,quintiles.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:41:02.792801+00:00
+477,Wynn Resorts,"Hotels, Resturants & Leisure","Hotels, Casinos, Resorts",wynnresorts.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:41:03.142523+00:00
+478,Jones Lang LaSalle,Financials,Real estate,jll.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:41:05.506827+00:00
+479,Regions Financial,Financials,Commercial Banks,regions.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:41:05.944560+00:00
+480,CH2M Hill,Engineering & Construction,"Engineering, Construction",ch2m.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:41:07.289250+00:00
+481,Western & Southern Financial Group,Financials,"Insurance: Life, Health (Mutual)",westernsouthern.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:41:12.385083+00:00
+482,Lithia Motors,Retailing,"Automotive Retailing, Services",lithia.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:41:13.184811+00:00
+483,salesforce.com,Technology,Computer Software,salesforce.com,workday,indexed,200,10,10,2026-12-26T08:41:13.430453+00:00
+484,Alaska Air Group,Transportation,Airlines,alaskaair.com,icims,unsupported_ats,200,0,0,2026-12-26T08:41:13.615868+00:00
+485,Host Hotels & Resorts,Financials,Real estate,hosthotels.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:41:14.023946+00:00
+486,Harman International Industries,Industrials,"Electronics, Electrical Equip.",harman.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:41:15.089653+00:00
+487,Amphenol,Technology,Network and Other Communications Equipment,amphenol.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:41:15.452105+00:00
+488,Realogy Holdings,Financials,Real estate,realogy.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:41:19.294585+00:00
+489,Essendant,Wholesalers,Wholesalers: Electronics and Office Equipment,essendant.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:41:19.575986+00:00
+490,Hanesbrands,Apparel,Apparel,hanes.com,phenom,unsupported_ats,403,0,0,2026-12-26T08:41:20.377513+00:00
+491,Kindred Healthcare,Health Care,Health Care: Medical Facilities,kindredhealthcare.com,taleo,unsupported_ats,404,0,0,2026-12-26T08:41:20.429993+00:00
+492,ARRIS Group,Technology,Network and Other Communications Equipment,arris.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:41:23.501422+00:00
+493,Insight Enterprises,Wholesalers,Wholesalers: Electronics and Office Equipment,insight.com,greenhouse,indexed,200,2,2,2026-12-26T08:41:23.613305+00:00
+494,Alliance Data Systems,Business Services,Financial Data Services,alliancedata.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:41:23.629781+00:00
+495,LifePoint Health,Health Care,Health Care: Medical Facilities,lifepointhealth.net,oracle_orc,zero_ai_roles,200,0,0,2026-12-26T08:41:25.531706+00:00
+496,Pioneer Natural Resources,Energy,"Mining, Crude-Oil Production",pxd.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:41:25.688235+00:00
+497,Wyndham Worldwide,"Hotels, Resturants & Leisure","Hotels, Casinos, Resorts",wyndhamworldwide.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:41:26.400104+00:00
+498,Owens Corning,Materials,"Building Materials, Glass",owenscorning.com,successfactors,unsupported_ats,404,0,0,2026-12-26T08:41:27.562323+00:00
+499,Alleghany,Financials,Insurance: Property and Casualty (Stock),alleghany.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:41:27.663718+00:00
+500,McGraw Hill Financial,Business Services,Financial Data Services,mhfi.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:41:27.927050+00:00
+501,Big Lots,Retailing,Specialty Retailers: Other,biglots.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:41:28.660451+00:00
+502,Northern Tier Energy,Energy,Petroleum Refining,ntenergy.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:41:29.470075+00:00
+503,Hexion,Chemicals,Chemicals,hexion.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:41:30.109481+00:00
+504,Markel,Financials,Insurance: Property and Casualty (Stock),markelcorp.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:41:30.782536+00:00
+505,Noble Energy,Energy,"Mining, Crude-Oil Production",nobleenergyinc.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:41:30.895462+00:00
+506,Leidos Holdings,Technology,Information Technology Services,leidos.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:41:32.962295+00:00
+507,Rockwell Collins,Aerospace & Defense,Aerospace and Defense,rockwellcollins.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:41:33.175239+00:00
+508,Airgas,Wholesalers,Wholesalers: Diversified,airgas.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:41:35.228200+00:00
+509,Sprague Resources,Wholesalers,Wholesalers: Diversified,spragueenergy.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:41:35.635442+00:00
+510,YRC Worldwide,Transportation,"Trucking, Truck Leasing",yrcw.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:41:35.975490+00:00
+511,Hanover Insurance Group,Financials,Insurance: Property and Casualty (Stock),hanover.com,greenhouse,zero_ai_roles,200,0,0,2026-12-26T08:41:36.262384+00:00
+512,Fiserv,Business Services,Financial Data Services,fiserv.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:41:37.108719+00:00
+513,Lorillard,"Food, Beverages & Tobacco",Tobacco,reynoldsamerican.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:41:37.734132+00:00
+514,American Tire Distributors Holdings,Wholesalers,Wholesalers: Diversified,atd-us.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:41:38.709301+00:00
+515,ABM Industries,Business Services,Diversified Outsourcing Services,abm.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:41:41.374120+00:00
+516,Sonoco Products,Materials,"Packaging, Containers",sonoco.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:41:41.559689+00:00
+517,Harris,Technology,Network and Other Communications Equipment,harris.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:41:42.004888+00:00
+518,Telephone & Data Systems,Telecommunications,Telecommunications,tdsinc.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:41:44.708254+00:00
+519,WEC Energy Group,Energy,Utilities: Gas and Electric,wecenergygroup.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:41:46.097537+00:00
+520,Linn Energy,Energy,"Mining, Crude-Oil Production",linnenergy.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:41:46.275433+00:00
+521,Raymond James Financial,Financials,Securities,raymondjames.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:41:46.334030+00:00
+522,Berry Plastics Group,Materials,"Packaging, Containers",berryplastics.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:41:48.660347+00:00
+523,Regency Energy Partners,Energy,"Oil and Gas Equipment, Services",regencygasservices.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:41:49.337468+00:00
+523,SCANA,Energy,Utilities: Gas and Electric,scana.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:41:50.021455+00:00
+525,Cincinnati Financial,Financials,Insurance: Property and Casualty (Stock),cinfin.com,taleo,unsupported_ats,200,0,0,2026-12-26T08:41:50.753732+00:00
+526,Atmos Energy,Energy,Utilities: Gas and Electric,atmosenergy.com,workday,zero_ai_roles,200,0,0,2026-12-26T08:41:51.990568+00:00
+527,Pepco Holdings,Energy,Utilities: Gas and Electric,pepcoholdings.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:41:52.829002+00:00
+528,Flowserve,Industrials,Industrial Machinery,flowserve.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:41:53.199180+00:00
+529,Simon Property Group,Financials,Real estate,simon.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:41:54.099014+00:00
+530,Constellation Brands,"Food, Beverages & Tobacco",Beverages,cbrands.com,unknown,blocked_antibot,429,0,0,2026-12-26T08:41:54.841428+00:00
+531,Quad/Graphics,Media,"Publishing, Printing",qg.com,oracle_orc,zero_ai_roles,200,0,0,2026-12-26T08:41:56.016837+00:00
+532,Burlington Stores,Retailing,Specialty Retailers: Apparel,burlingtonstores.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:41:56.440539+00:00
+533,Neiman Marcus Group,Retailing,Specialty Retailers: Apparel,neimanmarcusgroup.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:41:58.260356+00:00
+534,Bemis,Materials,"Packaging, Containers",bemis.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:41:59.267310+00:00
+535,Coach,Apparel,Apparel,coach.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:42:01.089507+00:00
+536,Continental Resources,Energy,"Mining, Crude-Oil Production",clr.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:01.197499+00:00
+537,Ascena Retail Group,Retailing,Specialty Retailers: Apparel,ascenaretail.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:42:02.320824+00:00
+538,Zoetis,Health Care,Pharmaceuticals,zoetis.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:46.521928+00:00
+539,Orbital ATK,Aerospace & Defense,Aerospace and Defense,orbitalatk.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:42:03.357756+00:00
+540,Frontier Communications,Telecommunications,Telecommunications,frontier.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:42:03.976916+00:00
+541,Levi Strauss,Apparel,Apparel,levistrauss.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:42:04.176053+00:00
+542,SPX,Industrials,Industrial Machinery,spx.com,successfactors,unsupported_ats,403,0,0,2026-12-26T08:42:05.000735+00:00
+543,CF Industries Holdings,Chemicals,Chemicals,cfindustries.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:42:05.564045+00:00
+544,Michaels Cos.,Retailing,Specialty Retailers: Other,michaels.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:42:07.449979+00:00
+545,M&T Bank Corp.,Financials,Commercial Banks,mtb.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:07.728072+00:00
+546,Rush Enterprises,Retailing,"Automotive Retailing, Services",rushenterprises.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:07.729164+00:00
+547,Aleris,Materials,Metals,aleris.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:42:08.117839+00:00
+548,Nexeo Solutions Holdings,Wholesalers,Wholesalers: Diversified,nexeosolutions.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:42:08.670949+00:00
+549,Keurig Green Mountain,"Food, Beverages & Tobacco",Beverages,keurig.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:42:11.502639+00:00
+550,Superior Energy Services,Energy,"Oil and Gas Equipment, Services",superiorenergy.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:11.850097+00:00
+551,Williams-Sonoma,Retailing,Specialty Retailers: Other,williams-sonomainc.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:42:13.323900+00:00
+552,Robert Half International,Business Services,Temporary Help,roberthalf.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:42:14.557128+00:00
+553,Nvidia,Technology,Semiconductors and Other Electronic Components,nvidia.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:47.772811+00:00
+554,First American Financial,Financials,Insurance: Property and Casualty (Stock),firstam.com,phenom,unsupported_ats,403,0,0,2026-12-26T08:42:15.059691+00:00
+555,Zimmer Biomet Holdings,Health Care,Medical Products and Equipment,zimmerbiomet.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:42:15.928473+00:00
+556,MDU Resources Group,Energy,Energy,mdu.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:16.161022+00:00
+557,Juniper Networks,Technology,Network and Other Communications Equipment,juniper.net,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:16.303450+00:00
+558,Arthur J. Gallagher,Financials,Diversified Financials,ajg.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:16.552573+00:00
+559,Colfax,Industrials,Industrial Machinery,colfaxcorp.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:42:17.184200+00:00
+560,Cliffs Natural Resources,Energy,"Mining, Crude-Oil Production",cliffsnaturalresources.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:42:19.328597+00:00
+561,Yahoo,Technology,Internet Services and Retailing,yahoo.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:19.450581+00:00
+562,MasTec,Engineering & Construction,"Engineering, Construction",mastec.com,icims,unsupported_ats,200,0,0,2026-12-26T08:42:19.960578+00:00
+563,Lam Research,Technology,Semiconductors and Other Electronic Components,lamresearch.com,successfactors,unsupported_ats,403,0,0,2026-12-26T08:42:20.417881+00:00
+564,Axiall,Chemicals,Chemicals,axiall.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:42:21.217852+00:00
+565,Intercontinental Exchange,Financials,Securities,theice.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:22.576596+00:00
+566,Cintas,Business Services,Diversified Outsourcing Services,cintas.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:42:23.483591+00:00
+567,Coty,Household Products,Household and Personal Products,coty.com,successfactors,unsupported_ats,404,0,0,2026-12-26T08:42:23.745324+00:00
+568,CA,Technology,Computer Software,ca.com,unknown,blocked_antibot,200,0,0,2026-12-26T08:42:24.089210+00:00
+569,Andersons,"Food, Beverages & Tobacco",Food Production,andersonsinc.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:49.324261+00:00
+570,Valspar,Chemicals,Chemicals,valsparglobal.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:42:27.145830+00:00
+571,Northern Trust,Financials,Commercial Banks,northerntrust.com,unknown,blocked_antibot,429,0,0,2026-12-26T18:24:50.418300+00:00
+572,Intuit,Technology,Computer Software,intuit.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:27.543248+00:00
+573,Tutor Perini,Engineering & Construction,"Engineering, Construction",tutorperini.com,workday,zero_ai_roles,200,0,0,2026-12-26T08:42:28.100840+00:00
+574,Polaris Industries,Transportation,Transportation Equipment,polaris.com,greenhouse,zero_ai_roles,200,0,0,2026-12-26T08:42:28.654642+00:00
+575,Hospira,Health Care,Pharmaceuticals,hospira.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:42:30.203958+00:00
+576,FM Global,Financials,Insurance: Property and Casualty (Stock),fmglobal.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:42:30.512584+00:00
+577,NVR,Engineering & Construction,Homebuilders,nvrinc.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:42:32.158706+00:00
+578,Liberty Media,Media,Entertainment,libertymedia.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:32.587399+00:00
+579,Edgewell Personal Care,Household Products,Household and Personal Products,edgewell.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:42:35.127109+00:00
+580,Bloomin' Brands,"Hotels, Resturants & Leisure",Food Services,bloominbrands.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:35.244672+00:00
+581,Avaya,Technology,Network and Other Communications Equipment,avaya.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:42:36.567126+00:00
+582,Westlake Chemical,Chemicals,Chemicals,westlake.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:37.903969+00:00
+583,Hyatt Hotels,"Hotels, Resturants & Leisure","Hotels, Casinos, Resorts",hyatt.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:42:39.278534+00:00
+584,Mead Johnson Nutrition,"Food, Beverages & Tobacco",Food Consumer Products,meadjohnson.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:40.168150+00:00
+585,Activision Blizzard,Technology,Computer Software,activisionblizzard.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:42:40.478690+00:00
+586,Protective Life,Financials,"Insurance: Life, Health (stock)",protective.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:42.419808+00:00
+587,Envision Healthcare Holdings,Health Care,Health Care: Pharmacy and Other Services,evhc.net,unknown,no_public_ats_found,500,0,0,2026-12-26T08:42:42.917025+00:00
+588,Fortune Brands Home & Security,Household Products,"Home Equipment, Furnishings",fbhs.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:44.234188+00:00
+589,RPM International,Chemicals,Chemicals,rpminc.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:42:44.978470+00:00
+590,VWR,Wholesalers,Wholesalers: Diversified,vwr.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:45.421827+00:00
+591,LPL Financial Holdings,Financials,Securities,lpl.com,phenom,unsupported_ats,403,0,0,2026-12-26T08:42:45.671234+00:00
+592,KeyCorp,Financials,Commercial Banks,key.com,unknown,blocked_antibot,429,0,0,2026-12-26T08:42:46.852086+00:00
+593,Swift Transportation,Transportation,"Trucking, Truck Leasing",swifttrans.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:47.329995+00:00
+594,Alpha Natural Resources,Energy,"Mining, Crude-Oil Production",alphanr.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:42:48.875820+00:00
+595,Hasbro,Household Products,"Toys, Sporting Goods",hasbro.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:49.653167+00:00
+596,Resolute Forest Products,Materials,Forest and Paper Products,resolutefp.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:50.052122+00:00
+597,Tiffany,Retailing,Specialty Retailers: Other,tiffany.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:42:50.893076+00:00
+598,McCormick,"Food, Beverages & Tobacco",Food Consumer Products,mccormickcorporation.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:42:51.385310+00:00
+599,Graphic Packaging Holding,Materials,"Packaging, Containers",graphicpkg.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:52.307181+00:00
+600,Greif,Materials,"Packaging, Containers",greif.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:53.323776+00:00
+601,Allegheny Technologies,Materials,Metals,atimetals.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:42:54.458053+00:00
+602,Securian Financial Group,Financials,"Insurance: Life, Health (stock)",securian.com,workday,zero_ai_roles,200,0,0,2026-12-26T08:42:54.564242+00:00
+603,B/E Aerospace,Aerospace & Defense,Aerospace and Defense,beaerospace.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:42:55.802226+00:00
+604,Exelis,Aerospace & Defense,Aerospace and Defense,exelisinc.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:42:56.609624+00:00
+605,Adobe Systems,Technology,Computer Software,adobe.com,phenom,unsupported_ats,403,0,0,2026-12-26T08:42:56.802211+00:00
+606,Molson Coors Brewing,"Food, Beverages & Tobacco",Beverages,molsoncoors.com,successfactors,unsupported_ats,403,0,0,2026-12-26T08:42:57.479438+00:00
+607,Roundy's,Food & Drug Stores,Food and Drug Stores,roundys.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:42:58.198030+00:00
+608,CNO Financial Group,Financials,"Insurance: Life, Health (stock)",cnoinc.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:52.455926+00:00
+609,Adams Resources & Energy,Energy,Energy,adamsresources.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:43:02.601119+00:00
+610,Belk,Retailing,General Merchandisers,belk.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:43:02.789318+00:00
+611,Chipotle Mexican Grill,"Hotels, Resturants & Leisure",Food Services,chipotle.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:43:02.790077+00:00
+612,American Tower,Telecommunications,Telecommunications,americantower.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:43:04.315975+00:00
+613,FMC,Chemicals,Chemicals,fmc.com,workday,zero_ai_roles,200,0,0,2026-12-26T08:43:06.003819+00:00
+614,Hillshire Brands,"Food, Beverages & Tobacco",Food Consumer Products,tysonfoods.com,unknown,no_public_ats_found,0,0,0,2026-12-26T18:24:55.639408+00:00
+615,AmTrust Financial Services,Financials,Insurance: Property and Casualty (Stock),amtrustgroup.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:43:06.935795+00:00
+616,Brunswick,Transportation,Transportation Equipment,brunswick.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:43:07.471315+00:00
+617,Patterson,Wholesalers,Wholesalers: Health Care,pattersoncompanies.com,workday,zero_ai_roles,200,0,0,2026-12-26T08:43:08.645198+00:00
+618,Southwestern Energy,Energy,"Mining, Crude-Oil Production",swn.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:43:09.250948+00:00
+619,Ametek,Technology,"Scientific,Photographic and Control Equipment",ametek.com,successfactors,unsupported_ats,429,0,0,2026-12-26T08:43:09.763295+00:00
+620,T. Rowe Price,Financials,Securities,troweprice.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:24:58.482063+00:00
+621,Torchmark,Financials,"Insurance: Life, Health (stock)",torchmarkcorp.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:43:11.817670+00:00
+622,Darling Ingredients,"Food, Beverages & Tobacco",Food Production,darlingii.com,oracle_orc,zero_ai_roles,200,0,0,2026-12-26T08:43:11.909070+00:00
+623,Leggett & Platt,Household Products,"Home Equipment, Furnishings",leggett.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:43:13.242744+00:00
+624,Watsco,Wholesalers,Wholesalers: Diversified,watsco.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:43:13.579194+00:00
+625,Crestwood Equity Partners,Energy,Energy,crestwoodlp.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:43:13.991542+00:00
+626,Xylem,Industrials,Industrial Machinery,xyleminc.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:43:15.788284+00:00
+627,Silgan Holdings,Materials,"Packaging, Containers",silganholdings.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:43:15.831246+00:00
+628,Toll Brothers,Engineering & Construction,Homebuilders,tollbrothers.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:43:18.574632+00:00
+629,Manitowoc,Industrials,Construction and Farm Machinery,manitowoc.com,oracle_orc,zero_ai_roles,200,0,0,2026-12-26T08:43:18.576206+00:00
+630,Science Applications International,Technology,Information Technology Services,saic.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:43:20.722150+00:00
+631,Carlyle Group,Financials,Securities,carlyle.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:43:20.855965+00:00
+632,Timken,Industrials,Industrial Machinery,timken.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:43:21.078637+00:00
+633,Genesis Energy,Energy,Pipelines,genesisenergy.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:43:21.355604+00:00
+634,WPX Energy,Energy,"Mining, Crude-Oil Production",wpxenergy.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:43:23.407526+00:00
+635,CareFusion,Health Care,Medical Products and Equipment,carefusion.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:43:24.886411+00:00
+636,Pitney Bowes,Technology,"Computers, Office Equipment",pb.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:43:26.309363+00:00
+637,Ingles Markets,Food & Drug Stores,Food and Drug Stores,ingles-markets.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:43:26.982683+00:00
+638,PolyOne,Chemicals,Chemicals,polyone.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:43:27.549537+00:00
+639,Brookdale Senior Living,Health Care,Health Care: Medical Facilities,brookdale.com,oracle_orc,zero_ai_roles,200,0,0,2026-12-26T08:43:28.092917+00:00
+640,CommScope Holding,Technology,Network and Other Communications Equipment,commscope.com,successfactors,unsupported_ats,403,0,0,2026-12-26T08:43:29.223184+00:00
+641,Meritor,Motor Vehicles & Parts,Motor Vehicles and Parts,meritor.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:43:30.391015+00:00
+642,Joy Global,Industrials,Construction and Farm Machinery,joyglobal.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:43:30.654678+00:00
+643,Unified Grocers,Wholesalers,Wholesalers: Food and Grocery,unifiedgrocers.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:43:32.485404+00:00
+644,Triumph Group,Aerospace & Defense,Aerospace and Defense,triumphgroup.com,successfactors,unsupported_ats,403,0,0,2026-12-26T08:43:32.663170+00:00
+645,Magellan Health,Health Care,Health Care: Insurance and Managed Care,magellanhealth.com,phenom,unsupported_ats,404,0,0,2026-12-26T08:43:34.222950+00:00
+646,Sally Beauty Holdings,Retailing,Specialty Retailers: Other,sallybeautyholdings.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:43:34.236311+00:00
+647,Flowers Foods,"Food, Beverages & Tobacco",Food Consumer Products,flowersfoods.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:43:35.344060+00:00
+648,Abercrombie & Fitch,Retailing,Specialty Retailers: Apparel,abercrombie.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:43:35.655123+00:00
+649,New Jersey Resources,Energy,Energy,njresources.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:43:36.700790+00:00
+650,Fastenal,Retailing,Specialty Retailers: Other,fastenal.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:43:36.918960+00:00
+651,NII Holdings,Telecommunications,Telecommunications,nii.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:43:37.087423+00:00
+652,Consol Energy,Energy,"Mining, Crude-Oil Production",consolenergy.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:43:38.236956+00:00
+653,USG,Materials,"Building Materials, Glass",usg.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:43:40.172357+00:00
+654,Brink's,Business Services,Diversified Outsourcing Services,brinks.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:43:40.662316+00:00
+655,Helmerich & Payne,Energy,"Oil and Gas Equipment, Services",hpinc.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:43:40.679441+00:00
+656,Lexmark International,Technology,Computer Peripherals,lexmark.com,unknown,blocked_antibot,200,0,0,2026-12-26T18:24:59.681224+00:00
+657,American Axle & Manufacturing,Motor Vehicles & Parts,Motor Vehicles and Parts,aam.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:43:42.548749+00:00
+658,Crown Castle International,Telecommunications,Telecommunications,crowncastle.com,workday,zero_ai_roles,200,0,0,2026-12-26T08:43:44.281042+00:00
+659,Targa Energy,Energy,Pipelines,targaresources.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:43:44.543234+00:00
+660,Oceaneering International,Energy,"Oil and Gas Equipment, Services",oceaneering.com,oracle_orc,indexed,200,1,0,2026-12-26T08:43:47.045736+00:00
+661,Cabot,Chemicals,Chemicals,cabotcorp.com,workday,zero_ai_roles,200,0,0,2026-12-26T08:43:47.455789+00:00
+662,CIT Group,Financials,Commercial Banks,cit.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:43:48.336188+00:00
+663,Cabela's,Retailing,Specialty Retailers: Other,cabelas.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:43:49.138231+00:00
+664,Forest Laboratories,Health Care,Pharmaceuticals,actavis.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:43:49.531940+00:00
+665,DCP Midstream Partners,Energy,Pipelines,dcppartners.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:43:50.177967+00:00
+666,Ryerson Holding,Materials,Metals,ryerson.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:43:51.124808+00:00
+667,QEP Resources,Energy,"Mining, Crude-Oil Production",qepres.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:43:52.909905+00:00
+668,Thor Industries,Motor Vehicles & Parts,Motor Vehicles and Parts,thorindustries.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:43:54.029177+00:00
+669,HSN,Retailing,Specialty Retailers: Other,hsni.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:43:54.753863+00:00
+670,Graham Holdings,Business Services,Education,ghco.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:43:55.199966+00:00
+671,Electronic Arts,Technology,Computer Software,ea.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:43:55.461268+00:00
+672,Boise Cascade,Wholesalers,Wholesalers: Diversified,bc.com,greenhouse,zero_ai_roles,200,0,0,2026-12-26T08:43:55.552535+00:00
+673,Hub Group,Transportation,Transportation and Logistics,hubgroup.com,oracle_orc,zero_ai_roles,200,0,0,2026-12-26T08:43:57.363830+00:00
+674,CACI International,Technology,Information Technology Services,caci.com,phenom,unsupported_ats,404,0,0,2026-12-26T08:43:57.929604+00:00
+675,Roper Technologies,Technology,"Scientific,Photographic and Control Equipment",ropertech.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:43:58.632274+00:00
+676,Towers Watson,Business Services,Diversified Outsourcing Services,towerswatson.com,unknown,no_public_ats_found,429,0,0,2026-12-26T08:44:00.990959+00:00
+677,Smart & Final Stores,Food & Drug Stores,Food and Drug Stores,smartandfinal.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:44:01.394079+00:00
+678,Big Heart Pet Brands,"Food, Beverages & Tobacco",Food Consumer Products,bigheartpet.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:44:02.306465+00:00
+679,Fossil Group,Apparel,Apparel,fossilgroup.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:44:03.012753+00:00
+680,Nasdaq OMX Group,Financials,Securities,nasdaqomx.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:44:03.238065+00:00
+681,Country Financial,Financials,Insurance: Property and Casualty (Mutual),countryfinancial.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:44:04.432994+00:00
+682,Snap-on,Industrials,Industrial Machinery,snapon.com,icims,unsupported_ats,200,0,0,2026-12-26T08:44:05.096842+00:00
+683,Pinnacle West Capital,Energy,Utilities: Gas and Electric,pinnaclewest.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:44:05.313737+00:00
+684,EchoStar,Technology,Network and Other Communications Equipment,echostar.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:44:06.593234+00:00
+685,Systemax,Retailing,Specialty Retailers: Other,systemax.com,successfactors,unsupported_ats,403,0,0,2026-12-26T08:44:07.410622+00:00
+686,WhiteWave Foods,"Food, Beverages & Tobacco",Food Consumer Products,whitewave.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:44:07.852151+00:00
+687,CUNA Mutual Group,Financials,"Insurance: Life, Health (stock)",cunamutual.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:25:02.375031+00:00
+688,Cooper Tire & Rubber,Motor Vehicles & Parts,Motor Vehicles and Parts,coopertire.com,workday,blocked_antibot,429,1,0,2026-12-26T18:25:02.405135+00:00
+689,ADT,Business Services,Diversified Outsourcing Services,adt.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:44:09.485884+00:00
+690,Cerner,Health Care,Health Care: Pharmacy and Other Services,cerner.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:44:10.294776+00:00
+691,Clean Harbors,Business Services,Waste Management,cleanharbors.com,oracle_orc,indexed,200,1,0,2026-12-26T08:44:11.850021+00:00
+692,First Solar,Energy,Energy,firstsolar.com,oracle_orc,zero_ai_roles,200,0,0,2026-12-26T08:44:12.300760+00:00
+693,Lennox International,Industrials,Industrial Machinery,lennoxinternational.com,icims,unsupported_ats,200,0,0,2026-12-26T08:44:12.901418+00:00
+694,Enable Midstream Partners,Energy,Pipelines,enablemidstream.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:44:13.132059+00:00
+695,Hubbell,Industrials,"Electronics, Electrical Equip.",hubbell.com,successfactors,unsupported_ats,404,0,0,2026-12-26T08:44:13.709969+00:00
+696,Unisys,Technology,Information Technology Services,unisys.com,workday,blocked_antibot,429,0,0,2026-12-26T18:25:05.563023+00:00
+697,Alliant Energy,Energy,Utilities: Gas and Electric,alliantenergy.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:25:07.928398+00:00
+698,Welltower,Financials,Real estate,welltower.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:44:16.788839+00:00
+699,Moody's,Financials,Diversified Financials,moodys.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:44:18.408271+00:00
+700,C.R. Bard,Health Care,Medical Products and Equipment,crbard.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:44:18.498909+00:00
+701,Urban Outfitters,Retailing,Specialty Retailers: Apparel,urbanoutfittersinc.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:44:18.606884+00:00
+702,Church & Dwight,Household Products,Household and Personal Products,churchdwight.com,unknown,blocked_antibot,200,0,0,2026-12-26T18:25:08.111087+00:00
+703,American Eagle Outfitters,Retailing,Specialty Retailers: Apparel,ae.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:44:20.629490+00:00
+704,Oaktree Capital Group,Financials,Securities,oaktreecapital.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:25:09.299719+00:00
+705,Regal Beloit,Industrials,"Electronics, Electrical Equip.",regalbeloit.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:44:21.688904+00:00
+706,Tailored Brands,Retailing,Specialty Retailers: Apparel,menswearhouse.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:44:22.551877+00:00
+707,Cooper-Standard Holdings,Motor Vehicles & Parts,Motor Vehicles and Parts,cooperstandard.com,unknown,no_public_ats_found,307,0,0,2026-12-26T08:44:24.437934+00:00
+708,W.R. Grace,Chemicals,Chemicals,grace.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:44:28.610790+00:00
+709,Ulta Salon Cosmetics & Fragrance,Retailing,Specialty Retailers: Other,ulta.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:44:29.077111+00:00
+710,Hawaiian Electric Industries,Energy,Utilities: Gas and Electric,hei.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:44:29.311827+00:00
+711,SkyWest,Transportation,Airlines,skywest.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:44:29.441826+00:00
+712,Green Plains,Energy,Energy,gpreinc.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:44:29.677486+00:00
+713,LVB Acquisition,Health Care,Medical Products and Equipment,biomet.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:44:30.385999+00:00
+714,NBTY,Health Care,Pharmaceuticals,nbty.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:44:31.249681+00:00
+715,Carlisle,Materials,"Building Materials, Glass",carlisle.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:44:31.865275+00:00
+716,United Refining,Energy,Petroleum Refining,urc.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:44:32.418888+00:00
+717,Tesla Motors,Motor Vehicles & Parts,Motor Vehicles and Parts,teslamotors.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:44:32.980682+00:00
+718,Groupon,Technology,Internet Services and Retailing,groupon.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:44:33.933886+00:00
+719,Landstar System,Transportation,"Trucking, Truck Leasing",landstar.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:44:34.172902+00:00
+720,Patterson-UTI Energy,Energy,"Oil and Gas Equipment, Services",patenergy.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:44:36.776481+00:00
+721,EP Energy,Energy,"Mining, Crude-Oil Production",epenergy.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:44:38.379789+00:00
+722,ON Semiconductor,Technology,Semiconductors and Other Electronic Components,onsemi.com,oracle_orc,indexed,200,3,0,2026-12-26T08:44:38.588662+00:00
+723,Rent-A-Center,Retailing,Specialty Retailers: Other,rentacenter.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:44:38.589258+00:00
+724,SunGard Data Systems,Business Services,Financial Data Services,sungard.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:44:40.247709+00:00
+725,Citrix Systems,Technology,Network and Other Communications Equipment,citrix.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:44:41.157865+00:00
+726,Amkor Technology,Technology,Semiconductors and Other Electronic Components,amkor.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:44:41.283978+00:00
+727,TD Ameritrade Holding,Financials,Securities,amtd.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:44:43.158180+00:00
+728,Worthington Industries,Materials,Metals,worthingtonindustries.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:44:43.260995+00:00
+729,Valmont Industries,Industrials,Construction and Farm Machinery,valmont.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:44:43.587202+00:00
+730,Iron Mountain,Business Services,Diversified Outsourcing Services,ironmountain.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:44:44.672161+00:00
+731,Puget Energy,Energy,Utilities: Gas and Electric,pugetenergy.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:44:45.855498+00:00
+732,CME Group,Financials,Securities,cmegroup.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:44:46.398297+00:00
+733,IAC/InterActiveCorp,Technology,Internet Services and Retailing,iac.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:44:46.649387+00:00
+734,Par Pacific Holdings,Energy,Petroleum Refining,parpacific.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:44:47.591192+00:00
+735,Taylor Morrison Home,Engineering & Construction,Homebuilders,taylormorrison.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:44:49.186260+00:00
+736,Chiquita Brands International,"Food, Beverages & Tobacco",Food Production,chiquita.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:44:49.659094+00:00
+737,International Flavors & Fragrances,Chemicals,Chemicals,iff.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:44:49.819587+00:00
+738,Whiting Petroleum,Energy,"Mining, Crude-Oil Production",whiting.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:44:50.004843+00:00
+739,Under Armour,Apparel,Apparel,uabiz.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:44:51.206787+00:00
+740,Ventas,Financials,Real estate,ventasreit.com,workday,zero_ai_roles,200,0,0,2026-12-26T08:44:52.162996+00:00
+741,NuStar Energy,Energy,Pipelines,nustarenergy.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:44:53.452242+00:00
+742,Select Medical Holdings,Health Care,Health Care: Medical Facilities,selectmedicalholdings.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:44:53.625288+00:00
+743,Diebold,Technology,"Computers, Office Equipment",diebold.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:44:55.372400+00:00
+744,American National Insurance,Financials,"Insurance: Life, Health (stock)",anico.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:44:56.756127+00:00
+745,Varian Medical Systems,Health Care,Medical Products and Equipment,varian.com,workday,indexed,200,14,11,2026-12-26T08:44:56.906239+00:00
+746,Apollo Education Group,Business Services,Education,apollogrp.edu,unknown,no_public_ats_found,0,0,0,2026-12-26T08:44:57.979046+00:00
+747,Westinghouse Air Brake Technologies,Industrials,Industrial Machinery,wabtec.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:44:59.762248+00:00
+748,SunPower,Energy,Energy,sunpower.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:44:59.896449+00:00
+749,Warner Music Group,Media,Entertainment,wmg.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:45:00.078854+00:00
+750,American Water Works,Energy,zMiscellaneous,amwater.com,successfactors,unsupported_ats,403,0,0,2026-12-26T08:45:01.119840+00:00
+751,H&R Block,Financials,Diversified Financials,hrblock.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:45:02.714031+00:00
+752,Mercury General,Financials,Insurance: Property and Casualty (Stock),mercuryinsurance.com,icims,unsupported_ats,200,0,0,2026-12-26T08:45:02.996612+00:00
+753,TECO Energy,Energy,Utilities: Gas and Electric,tecoenergy.com,successfactors,unsupported_ats,404,0,0,2026-12-26T08:45:03.134394+00:00
+754,Service Corp. International,Business Services,zMiscellaneous,sci-corp.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:45:03.461280+00:00
+755,Vulcan Materials,Materials,"Building Materials, Glass",vulcanmaterials.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:45:05.243662+00:00
+756,Brown-Forman,"Food, Beverages & Tobacco",Beverages,brown-forman.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:45:05.551719+00:00
+757,Regal Entertainment Group,Media,Entertainment,regmovies.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:45:06.068210+00:00
+758,Tempur Sealy International,Household Products,"Home Equipment, Furnishings",tempursealy.com,workday,zero_ai_roles,200,0,0,2026-12-26T08:45:07.237586+00:00
+759,Steelcase,Household Products,"Home Equipment, Furnishings",steelcase.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:45:08.324013+00:00
+760,MWI Veterinary Supply,Wholesalers,Wholesalers: Diversified,mwivet.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:45:09.030873+00:00
+761,RS Legacy,Retailing,Specialty Retailers: Other,radioshackcorporation.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:45:09.693948+00:00
+762,Sprouts Farmers Market,Food & Drug Stores,Food and Drug Stores,sprouts.com,phenom,unsupported_ats,200,0,0,2026-12-26T08:45:10.653934+00:00
+763,Sabre,Technology,Internet Services and Retailing,sabre.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:45:12.081507+00:00
+764,Martin Marietta Materials,Materials,"Building Materials, Glass",martinmarietta.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:25:10.563081+00:00
+765,Huntington Bancshares,Financials,Commercial Banks,huntington.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:45:14.206309+00:00
+766,Alere,Health Care,Medical Products and Equipment,alere.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:45:14.532943+00:00
+767,TreeHouse Foods,"Food, Beverages & Tobacco",Food Consumer Products,treehousefoods.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:45:15.280537+00:00
+768,Arch Coal,Energy,"Mining, Crude-Oil Production",archcoal.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:45:28.664883+00:00
+769,KLA-Tencor,Technology,Semiconductors and Other Electronic Components,kla-tencor.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:45:28.744130+00:00
+770,Crane,Industrials,Industrial Machinery,craneco.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T18:25:10.765371+00:00
+771,Iasis Healthcare,Health Care,Health Care: Medical Facilities,iasishealthcare.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:45:33.356585+00:00
+772,BWX Technologies,Industrials,Industrial Machinery,bwxt.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:45:34.263807+00:00
+773,Dentsply Sirona,Health Care,Medical Products and Equipment,dentsplysirona.com,successfactors,unsupported_ats,404,0,0,2026-12-26T08:45:35.114283+00:00
+774,Tribune Media,Media,Entertainment,tribunemedia.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:45:35.443492+00:00
+775,ScanSource,Wholesalers,Wholesalers: Electronics and Office Equipment,scansource.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:45:36.026201+00:00
+776,Univision Communications,Media,Entertainment,corporate.univision.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:45:37.158369+00:00
+777,Brinker International,"Hotels, Resturants & Leisure",Food Services,brinker.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:45:39.366757+00:00
+778,Archrock,Energy,"Oil and Gas Equipment, Services",archrock.com,oracle_orc,zero_ai_roles,200,0,0,2026-12-26T08:45:39.831257+00:00
+779,Carter's,Apparel,Apparel,carters.com,unknown,blocked_antibot,403,0,0,2026-12-26T18:25:13.784791+00:00
+780,Analog Devices,Technology,Semiconductors and Other Electronic Components,analog.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:45:41.559241+00:00
+781,Genesco,Retailing,Specialty Retailers: Apparel,genesco.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:45:41.965571+00:00
+782,Scotts Miracle-Gro,Chemicals,Chemicals,scotts.com,unknown,blocked_antibot,200,0,0,2026-12-26T08:45:42.302695+00:00
+783,Convergys,Business Services,Diversified Outsourcing Services,convergys.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:45:45.719676+00:00
+784,Exide Technologies,Motor Vehicles & Parts,Motor Vehicles and Parts,exide.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:45:46.695393+00:00
+785,WABCO Holdings,Motor Vehicles & Parts,Motor Vehicles and Parts,wabco-auto.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:45:46.800264+00:00
+786,Kennametal,Industrials,Industrial Machinery,kennametal.com,successfactors,unsupported_ats,403,0,0,2026-12-26T08:45:46.800264+00:00
+787,Amerco,Transportation,"Trucking, Truck Leasing",amerco.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:45:47.696907+00:00
+788,Bon-Ton Stores,Retailing,General Merchandisers,bonton.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:45:49.687798+00:00
+789,Team Health Holdings,Health Care,Health Care: Pharmacy and Other Services,teamhealth.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:45:49.850094+00:00
+790,Regeneron Pharmaceuticals,Health Care,Pharmaceuticals,regeneron.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:45:49.990753+00:00
+791,OneMain Holdings,Financials,Diversified Financials,archrock.com,oracle_orc,zero_ai_roles,200,0,0,2026-12-26T08:45:50.021908+00:00
+792,Lincoln Electric Holdings,Industrials,Industrial Machinery,lincolnelectric.com,successfactors,unsupported_ats,403,0,0,2026-12-26T08:45:52.549400+00:00
+793,Dresser-Rand Group,Industrials,Industrial Machinery,dresser-rand.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:45:53.434161+00:00
+794,West,Business Services,Diversified Outsourcing Services,west.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:45:53.700875+00:00
+795,Benchmark Electronics,Technology,Semiconductors and Other Electronic Components,bench.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:45:54.800652+00:00
+796,Pall,Industrials,Industrial Machinery,pall.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:25:15.234437+00:00
+797,Old Dominion Freight Line,Transportation,"Trucking, Truck Leasing",odfl.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:25:21.090748+00:00
+798,MSC Industrial Direct,Wholesalers,Wholesalers: Diversified,mscdirect.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:45:56.881475+00:00
+799,Sentry Insurance Group,Financials,Insurance: Property and Casualty (Mutual),sentry.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:25:22.196173+00:00
+800,Sigma-Aldrich,Chemicals,Chemicals,sigma-aldrich.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:45:57.857834+00:00
+801,WGL Holdings,Energy,Energy,wglholdings.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:45:58.611788+00:00
+802,Weis Markets,Food & Drug Stores,Food and Drug Stores,weismarkets.com,workday,zero_ai_roles,200,0,0,2026-12-26T08:45:59.829479+00:00
+803,Sanderson Farms,"Food, Beverages & Tobacco",Food Production,sandersonfarms.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:25:25.469648+00:00
+804,StanCorp Financial Group,Financials,"Insurance: Life, Health (stock)",stancorpfinancial.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:02.431379+00:00
+805,Hyster-Yale Materials Handling,Industrials,Industrial Machinery,hyster-yale.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:46:02.584178+00:00
+806,Wolverine World Wide,Apparel,Apparel,wolverineworldwide.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:25:25.536076+00:00
+807,DST Systems,Business Services,Financial Data Services,dstsystems.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:06.033016+00:00
+808,Legg Mason,Financials,Securities,leggmason.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:06.170736+00:00
+809,Teradata,Technology,Computer Software,teradata.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:07.310881+00:00
+810,Aaron's,Retailing,Specialty Retailers: Other,aarons.com,phenom,unsupported_ats,404,0,0,2026-12-26T08:46:07.669140+00:00
+811,Antero Resources,Energy,"Mining, Crude-Oil Production",anteroresources.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:07.762338+00:00
+812,Metaldyne Performance Group,Motor Vehicles & Parts,Motor Vehicles and Parts,mpgdriven.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:46:08.600778+00:00
+813,Range Resources,Energy,"Mining, Crude-Oil Production",rangeresources.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:09.024837+00:00
+814,Vornado Realty Trust,Financials,Real estate,vno.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:10.206027+00:00
+815,Boyd Gaming,"Hotels, Resturants & Leisure","Hotels, Casinos, Resorts",boydgaming.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:46:11.099469+00:00
+816,Covance,Health Care,Health Care: Pharmacy and Other Services,labcorp.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:25:27.104076+00:00
+817,Armstrong World Industries,Materials,"Building Materials, Glass",armstrong.com,successfactors,unsupported_ats,404,0,0,2026-12-26T08:46:12.090225+00:00
+818,Cracker Barrel Old Country Store,"Hotels, Resturants & Leisure",Food Services,crackerbarrel.com,unknown,no_public_ats_found,429,0,0,2026-12-26T08:46:12.512553+00:00
+819,Chico's FAS,Retailing,Specialty Retailers: Apparel,chicosfas.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:46:12.731302+00:00
+820,Scripps Networks Interactive,Media,Entertainment,scrippsnetworksinteractive.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:46:13.691828+00:00
+821,Universal Forest Products,Materials,Forest and Paper Products,ufpi.com,workday,zero_ai_roles,200,0,0,2026-12-26T08:46:13.877326+00:00
+822,Concho Resources,Energy,"Mining, Crude-Oil Production",concho.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:14.745399+00:00
+823,ITT,Industrials,Industrial Machinery,itt.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:15.267850+00:00
+824,HCC Insurance Holdings,Financials,Insurance: Property and Casualty (Stock),hcc.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:15.981455+00:00
+825,Moog,Aerospace & Defense,Aerospace and Defense,moog.com,unknown,blocked_antibot,200,0,0,2026-12-26T08:46:17.120314+00:00
+826,IMS Health Holdings,Health Care,Health Care: Pharmacy and Other Services,imshealth.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:17.312897+00:00
+827,Cinemark Holdings,Media,Entertainment,cinemark.com,unknown,blocked_antibot,403,0,0,2026-12-26T18:25:27.195926+00:00
+828,Comerica,Financials,Commercial Banks,comerica.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:19.271225+00:00
+829,Equity Residential,Financials,Real estate,equityresidential.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:46:20.081224+00:00
+830,Ryland Group,Engineering & Construction,Homebuilders,ryland.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:21.234393+00:00
+831,GNC Holdings,Food & Drug Stores,Food and Drug Stores,gnc.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:46:22.093919+00:00
+832,ArcBest,Transportation,"Trucking, Truck Leasing",arcb.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:22.658775+00:00
+833,Vectren,Energy,Utilities: Gas and Electric,vectren.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:46:22.877022+00:00
+834,Curtiss-Wright,Aerospace & Defense,Aerospace and Defense,curtisswright.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:24.355771+00:00
+835,Tupperware Brands,Household Products,Household and Personal Products,tupperwarebrands.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:25.014041+00:00
+836,Westar Energy,Energy,Utilities: Gas and Electric,westarenergy.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:46:25.324262+00:00
+837,Albemarle,Chemicals,Chemicals,albemarle.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:27.055149+00:00
+838,AptarGroup,Materials,"Packaging, Containers",aptar.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:46:28.264582+00:00
+839,Pinnacle Foods,"Food, Beverages & Tobacco",Food Consumer Products,pinnaclefoods.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:46:28.616758+00:00
+840,Penn National Gaming,"Hotels, Resturants & Leisure","Hotels, Casinos, Resorts",pngaming.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:46:29.469956+00:00
+841,J.Crew Group,Retailing,Specialty Retailers: Apparel,jcrew.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:46:29.996405+00:00
+842,Vantiv,Business Services,Financial Data Services,vantiv.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:46:31.253598+00:00
+843,Kansas City Southern,Transportation,Railroads,kcsouthern.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:31.467922+00:00
+844,Caleres,Retailing,Specialty Retailers: Apparel,caleres.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:32.632531+00:00
+845,Nu Skin Enterprises,Household Products,Household and Personal Products,nuskinenterprises.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:32.662137+00:00
+846,Great Plains Energy,Energy,Utilities: Gas and Electric,greatplainsenergy.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:46:33.009191+00:00
+847,Kirby,Transportation,zMiscellaneous,kirbycorp.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:34.389196+00:00
+848,General Growth Properties,Financials,Real estate,ggp.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:25:28.039998+00:00
+849,Broadridge Financial Solutions,Business Services,Financial Data Services,broadridge.com,unknown,blocked_antibot,429,0,0,2026-12-26T08:46:35.920527+00:00
+850,Stericycle,Business Services,Waste Management,stericycle.com,successfactors,unsupported_ats,403,0,0,2026-12-26T08:46:37.889874+00:00
+851,Global Payments,Business Services,Financial Data Services,globalpaymentsinc.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:46:37.973536+00:00
+852,Nortek,Industrials,Industrial Machinery,nortekinc.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:46:39.315996+00:00
+853,Schnitzer Steel Industries,Materials,Metals,schnitzersteel.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:40.336177+00:00
+854,Universal,"Food, Beverages & Tobacco",Tobacco,universalcorp.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:41.310405+00:00
+855,ANN,Retailing,Specialty Retailers: Apparel,anninc.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:46:42.254027+00:00
+856,Hologic,Health Care,Medical Products and Equipment,hologic.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:43.521444+00:00
+857,Panera Bread,"Hotels, Resturants & Leisure",Food Services,panerabread.com,phenom,unsupported_ats,403,0,0,2026-12-26T08:46:44.024760+00:00
+858,AOL,Technology,Internet Services and Retailing,corp.aol.com,greenhouse,zero_ai_roles,200,0,0,2026-12-26T08:46:44.177003+00:00
+859,SM Energy,Energy,"Mining, Crude-Oil Production",sm-energy.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:45.003478+00:00
+860,Paychex,Business Services,Diversified Outsourcing Services,paychex.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:46:45.677492+00:00
+861,PriceSmart,Retailing,Specialty Retailers: Other,pricesmart.com,unknown,no_public_ats_found,500,0,0,2026-12-26T08:46:46.340630+00:00
+862,Autodesk,Technology,Computer Software,autodesk.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:46:46.770375+00:00
+863,Affiliated Managers Group,Financials,Securities,amg.com,greenhouse,zero_ai_roles,200,0,0,2026-12-26T08:46:47.665179+00:00
+864,Tops Holding,Food & Drug Stores,Food and Drug Stores,topsmarkets.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:47.878742+00:00
+865,Dynegy,Energy,Energy,dynegy.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:48.909977+00:00
+866,DSW,Retailing,Specialty Retailers: Apparel,dswinc.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:46:49.718079+00:00
+867,Vishay Intertechnology,Technology,Semiconductors and Other Electronic Components,vishay.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:46:50.112156+00:00
+868,Mettler-Toledo International,Technology,"Scientific,Photographic and Control Equipment",mt.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:46:50.795614+00:00
+869,SunEdison,Technology,Semiconductors and Other Electronic Components,sunedison.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:51.517968+00:00
+870,Tetra Tech,Engineering & Construction,"Engineering, Construction",tetratech.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:51.744854+00:00
+871,Momentive Performance Materials,Chemicals,Chemicals,momentive.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:52.973606+00:00
+872,EnerSys,Industrials,"Electronics, Electrical Equip.",enersys.com,successfactors,unsupported_ats,404,0,0,2026-12-26T08:46:53.279583+00:00
+873,Donaldson,Industrials,Industrial Machinery,donaldson.com,workday,indexed,200,2,0,2026-12-26T08:46:53.814047+00:00
+874,EQT,Energy,Energy,eqt.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:54.436358+00:00
+875,Monster Beverage,"Food, Beverages & Tobacco",Beverages,monsterbevcorp.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:46:54.774076+00:00
+876,PC Connection,Retailing,Specialty Retailers: Other,pcconnection.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:46:56.014608+00:00
+877,Total System Services,Business Services,Financial Data Services,tsys.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:46:57.310002+00:00
+878,ServiceMaster Global Holdings,Business Services,Diversified Outsourcing Services,servicemaster.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:46:57.789548+00:00
+879,Medical Mutual of Ohio,Financials,"Insurance: Life, Health (Mutual)",medmutual.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:46:57.790547+00:00
+880,Applied Industrial Technologies,Wholesalers,Wholesalers: Diversified,applied.com,phenom,unsupported_ats,403,0,0,2026-12-26T08:46:59.317291+00:00
+881,Maxim Integrated Products,Technology,Semiconductors and Other Electronic Components,maximintegrated.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:47:00.278985+00:00
+882,OGE Energy,Energy,Utilities: Gas and Electric,oge.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:47:01.155992+00:00
+883,A. Schulman,Chemicals,Chemicals,aschulman.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:47:02.888948+00:00
+884,Equinix,Telecommunications,Telecommunications,equinix.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:03.081230+00:00
+885,Mednax,Health Care,Health Care: Pharmacy and Other Services,mednax.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:03.462032+00:00
+886,Equifax,Business Services,Financial Data Services,equifax.com,unknown,blocked_antibot,404,0,0,2026-12-26T08:47:03.873034+00:00
+887,CalAtlantic Group,Engineering & Construction,Homebuilders,calatlantichomes.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:04.236203+00:00
+888,Denbury Resources,Energy,"Mining, Crude-Oil Production",denbury.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:04.378817+00:00
+889,Cimarex Energy,Energy,"Mining, Crude-Oil Production",cimarex.com,unknown,no_public_ats_found,526,0,0,2026-12-26T08:47:05.389797+00:00
+890,Mutual of America Life Insurance,Financials,"Insurance: Life, Health (Mutual)",mutualofamerica.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:06.704529+00:00
+891,Guess,Apparel,Apparel,guess.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:47:07.985843+00:00
+892,Post Holdings,"Food, Beverages & Tobacco",Food Consumer Products,postholdings.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:08.619941+00:00
+893,HealthSouth,Health Care,Health Care: Medical Facilities,healthsouth.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:47:08.620941+00:00
+894,Ferrellgas Partners,Energy,Energy,ferrellgas.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:47:10.989839+00:00
+895,KB Home,Engineering & Construction,Homebuilders,kbhome.com,icims,unsupported_ats,200,0,0,2026-12-26T08:47:12.985430+00:00
+896,Boston Properties,Financials,Real estate,bostonproperties.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:47:13.934275+00:00
+897,Trimble Navigation,Technology,"Scientific,Photographic and Control Equipment",trimble.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:14.146613+00:00
+898,Teledyne Technologies,Technology,"Scientific,Photographic and Control Equipment",teledyne.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:14.380640+00:00
+899,Acuity Brands,Industrials,"Electronics, Electrical Equip.",acuitybrands.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:47:14.416033+00:00
+900,Skechers U.S.A.,Apparel,Apparel,skx.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:47:15.561488+00:00
+901,Xilinx,Technology,Semiconductors and Other Electronic Components,xilinx.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:47:17.044729+00:00
+902,Plexus,Technology,Semiconductors and Other Electronic Components,plexus.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:17.881034+00:00
+903,Newfield Exploration,Energy,"Mining, Crude-Oil Production",newfield.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:47:18.083504+00:00
+904,TransDigm Group,Aerospace & Defense,Aerospace and Defense,transdigm.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:47:18.972131+00:00
+905,Kar Auction Services,Wholesalers,Wholesalers: Diversified,karauctionservices.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:19.186226+00:00
+906,Mueller Industries,Industrials,Industrial Machinery,muellerindustries.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:19.633019+00:00
+907,Zions Bancorp.,Financials,Commercial Banks,zionsbancorporation.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:47:21.311116+00:00
+908,Insperity,Business Services,Diversified Outsourcing Services,insperity.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:47:22.132178+00:00
+909,XPO Logistics,Transportation,Transportation and Logistics,xpo.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:47:22.869906+00:00
+910,Sears Hometown & Outlet Stores,Retailing,Specialty Retailers: Other,shos.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:47:23.855430+00:00
+911,A.O. Smith,Industrials,"Electronics, Electrical Equip.",aosmith.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:47:24.396972+00:00
+912,Alliance One International,"Food, Beverages & Tobacco",Tobacco,aointl.com,oracle_orc,zero_ai_roles,200,0,0,2026-12-26T08:47:25.168741+00:00
+913,Take-Two Interactive Software,Technology,Computer Software,take2games.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:25.341908+00:00
+914,hhgregg,Retailing,Specialty Retailers: Other,hhgregg.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:47:26.615380+00:00
+915,RPC,Energy,"Oil and Gas Equipment, Services",rpc.net,unknown,blocked_antibot,403,0,0,2026-12-26T08:47:27.722340+00:00
+916,NewMarket,Chemicals,Chemicals,newmarket.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:27.844352+00:00
+917,Beacon Roofing Supply,Wholesalers,Wholesalers: Diversified,becn.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:28.025253+00:00
+918,Edwards Lifesciences,Health Care,Medical Products and Equipment,edwards.com,unknown,blocked_antibot,200,0,0,2026-12-26T08:47:29.273764+00:00
+919,Triple-S Management,Health Care,Health Care: Insurance and Managed Care,triplesmanagement.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:47:30.647173+00:00
+920,Hawaiian Holdings,Transportation,Airlines,hawaiianairlines.com,icims,unsupported_ats,200,0,0,2026-12-26T08:47:31.681184+00:00
+921,Heartland Payment Systems,Business Services,Financial Data Services,heartlandpaymentsystems.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:47:32.274163+00:00
+922,Belden,Industrials,"Electronics, Electrical Equip.",belden.com,successfactors,unsupported_ats,403,0,0,2026-12-26T08:47:32.430340+00:00
+923,Magellan Midstream Partners,Energy,Pipelines,magellanlp.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:25:30.793253+00:00
+924,Outerwall,Retailing,Specialty Retailers: Other,outerwall.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:47:34.934181+00:00
+925,KapStone Paper & Packaging,Materials,"Packaging, Containers",kapstonepaper.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:47:35.339664+00:00
+926,Alliance Holdings,Energy,"Mining, Crude-Oil Production",ahgp.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:47:36.201493+00:00
+927,Skyworks Solutions,Technology,Semiconductors and Other Electronic Components,skyworksinc.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:47:36.364250+00:00
+928,Ciena,Technology,Network and Other Communications Equipment,ciena.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:47:36.445993+00:00
+929,Granite Construction,Engineering & Construction,"Engineering, Construction",graniteconstruction.com,unknown,no_public_ats_found,200,0,0,2026-12-26T18:25:30.970577+00:00
+930,Education Management,Business Services,Education,edmc.edu,unknown,no_public_ats_found,0,0,0,2026-12-26T08:47:39.677377+00:00
+931,Party City Holdings,Retailing,Specialty Retailers: Other,partycity.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:47:39.771269+00:00
+932,HCP,Financials,Real estate,hcpi.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:39.772275+00:00
+933,Parexel International,Health Care,Health Care: Pharmacy and Other Services,parexel.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:47:39.867267+00:00
+934,Delta Tucker Holdings,Aerospace & Defense,Aerospace and Defense,dyn-intl.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:47:41.319691+00:00
+935,Pinnacle Entertainment,"Hotels, Resturants & Leisure","Hotels, Casinos, Resorts",pnkinc.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:47:41.889688+00:00
+936,Stifel Financial,Financials,Securities,stifel.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:47:43.245885+00:00
+937,Pool,Wholesalers,Wholesalers: Diversified,poolcorp.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:47:43.246491+00:00
+938,Olin,Chemicals,Chemicals,olin.com,workday,zero_ai_roles,200,0,0,2026-12-26T08:47:43.546875+00:00
+939,Knights of Columbus,Financials,"Insurance: Life, Health (Mutual)",kofc.org,successfactors,unsupported_ats,200,0,0,2026-12-26T08:47:44.457944+00:00
+940,PerkinElmer,Technology,"Scientific,Photographic and Control Equipment",perkinelmer.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:47:47.097994+00:00
+941,Alexion Pharmaceuticals,Health Care,Pharmaceuticals,alexion.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:47:47.359350+00:00
+942,IHS,Business Services,Financial Data Services,ihs.com,unknown,blocked_antibot,429,0,0,2026-12-26T08:47:47.359350+00:00
+943,Oil States International,Energy,"Oil and Gas Equipment, Services",oilstatesintl.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:47.679218+00:00
+944,HNI,Household Products,"Home Equipment, Furnishings",hnicorp.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:48.110269+00:00
+945,LinkedIn,Technology,Internet Services and Retailing,linkedin.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:48.385149+00:00
+946,Diplomat Pharmacy,Food & Drug Stores,Food and Drug Stores,diplomat.is,unknown,no_public_ats_found,0,0,0,2026-12-26T08:47:49.835782+00:00
+947,Brocade Communications Systems,Technology,Network and Other Communications Equipment,brocade.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:50.503139+00:00
+948,Greenbrier Cos.,Transportation,Transportation Equipment,gbrx.com,icims,unsupported_ats,200,0,0,2026-12-26T08:47:50.973235+00:00
+949,AMC Networks,Media,Entertainment,amcnetworks.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:52.462310+00:00
+950,Kemper,Financials,Insurance: Property and Casualty (Stock),kemper.com,unknown,blocked_antibot,200,0,0,2026-12-26T08:47:53.823843+00:00
+951,Ocwen Financial,Financials,Diversified Financials,ocwen.com,oracle_orc,indexed,200,1,0,2026-12-26T08:47:53.843162+00:00
+952,Public Storage,Business Services,zMiscellaneous,publicstorage.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:47:53.952064+00:00
+953,TriNet Group,Business Services,Diversified Outsourcing Services,trinet.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:54.984988+00:00
+954,Chemtura,Chemicals,Chemicals,chemtura.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:47:55.197699+00:00
+955,Symetra Financial,Financials,"Insurance: Life, Health (stock)",symetra.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:47:57.287904+00:00
+956,Tower International,Motor Vehicles & Parts,Motor Vehicles and Parts,towerinternational.com,smartrecruiters,zero_ai_roles,200,0,0,2026-12-26T08:47:57.287904+00:00
+957,Meritage Homes,Engineering & Construction,Homebuilders,meritagehomes.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:47:58.353234+00:00
+958,MarkWest Energy Partners,Energy,Pipelines,markwest.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:47:59.034882+00:00
+959,Bio-Rad Laboratories,Health Care,Medical Products and Equipment,bio-rad.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:48:00.217280+00:00
+960,TrueBlue,Business Services,Temporary Help,trueblue.com,oracle_orc,zero_ai_roles,200,0,0,2026-12-26T08:48:00.497127+00:00
+961,Cabot Oil & Gas,Energy,"Mining, Crude-Oil Production",cabotog.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:48:03.619520+00:00
+962,Carpenter Technology,Materials,Metals,cartech.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:48:03.867283+00:00
+963,Toro,Industrials,Construction and Farm Machinery,thetorocompany.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:48:03.897556+00:00
+964,American Equity Investment Life Holding,Financials,"Insurance: Life, Health (stock)",american-equity.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:48:06.588137+00:00
+965,Express,Retailing,Specialty Retailers: Apparel,express.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:48:06.744680+00:00
+966,Eastman Kodak,Technology,"Scientific,Photographic and Control Equipment",kodak.com,successfactors,unsupported_ats,404,0,0,2026-12-26T08:48:06.867751+00:00
+967,Hain Celestial Group,"Food, Beverages & Tobacco",Food Consumer Products,hain.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:48:07.037340+00:00
+968,Nationstar Mortgage Holdings,Financials,Diversified Financials,nationstarmtg.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:48:07.958001+00:00
+969,IDEX,Industrials,Industrial Machinery,idexcorp.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:48:10.784860+00:00
+970,Popular,Financials,Commercial Banks,popular.com,successfactors,unsupported_ats,404,0,0,2026-12-26T08:48:10.864612+00:00
+971,Werner Enterprises,Transportation,"Trucking, Truck Leasing",werner.com,workday,zero_ai_roles,200,0,0,2026-12-26T08:48:11.534948+00:00
+972,Esterline Technologies,Aerospace & Defense,Aerospace and Defense,esterline.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:48:12.076167+00:00
+973,Intuitive Surgical,Health Care,Medical Products and Equipment,intuitivesurgical.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:48:14.243750+00:00
+974,Allison Transmission Holdings,Motor Vehicles & Parts,Motor Vehicles and Parts,allisontransmission.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:48:14.304910+00:00
+975,SemGroup,Energy,Pipelines,semgroupcorp.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:48:14.401881+00:00
+976,Southwest Gas,Energy,Utilities: Gas and Electric,swgas.com,oracle_orc,zero_ai_roles,200,0,0,2026-12-26T08:48:16.048219+00:00
+977,G-III Apparel Group,Apparel,Apparel,g-iii.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:48:18.453590+00:00
+978,National Fuel Gas,Energy,Utilities: Gas and Electric,nationalfuelgas.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:48:18.628815+00:00
+979,H.B. Fuller,Chemicals,Chemicals,hbfuller.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:48:18.830006+00:00
+980,Penn Mutual Life Insurance,Financials,"Insurance: Life, Health (stock)",pennmutual.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:48:19.841912+00:00
+981,RCS Capital,Financials,Securities,rcscapital.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:48:21.509506+00:00
+982,Columbia Sportswear,Apparel,Apparel,columbia.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:48:21.567694+00:00
+983,Amica Mutual Insurance,Financials,Insurance: Property and Casualty (Mutual),amica.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:48:22.487940+00:00
+984,Primoris Services,Engineering & Construction,"Engineering, Construction",prim.com,workday,zero_ai_roles,200,0,0,2026-12-26T08:48:22.861163+00:00
+985,Energen,Energy,"Mining, Crude-Oil Production",energen.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:48:23.134946+00:00
+986,Rexnord,Industrials,Industrial Machinery,rexnord.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:48:25.080297+00:00
+987,Seventy Seven Energy,Energy,"Oil and Gas Equipment, Services",77nrg.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:48:27.524413+00:00
+988,Waste Connections,Business Services,Waste Management,wasteconnections.com,phenom,unsupported_ats,404,0,0,2026-12-26T08:48:27.904768+00:00
+989,"Pep Boys-Manny, Moe & Jack",Retailing,Specialty Retailers: Other,pepboys.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:48:30.243356+00:00
+990,Harsco,Materials,Metals,harsco.com,unknown,no_public_ats_found,404,0,0,2026-12-26T08:48:30.541770+00:00
+991,Hovnanian Enterprises,Engineering & Construction,Homebuilders,khov.com,taleo,unsupported_ats,200,0,0,2026-12-26T08:48:30.885902+00:00
+992,Willbros Group,Energy,"Oil and Gas Equipment, Services",willbros.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:48:31.625383+00:00
+993,Wendy's,"Hotels, Resturants & Leisure",Food Services,aboutwendys.com,unknown,no_public_ats_found,0,0,0,2026-12-26T08:48:32.591517+00:00
+994,International Game Technology,Industrials,Industrial Machinery,igt.com,successfactors,unsupported_ats,200,0,0,2026-12-26T08:48:33.300012+00:00
+995,Synopsys,Technology,Computer Software,synopsys.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:48:33.510235+00:00
+996,Universal American,Health Care,Health Care: Insurance and Managed Care,universalamerican.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:48:33.601437+00:00
+997,AAR,Aerospace & Defense,Aerospace and Defense,aarcorp.com,taleo,unsupported_ats,200,0,0,2026-12-26T08:48:34.729107+00:00
+998,Selective Insurance Group,Financials,Insurance: Property and Casualty (Stock),selective.com,workday,zero_ai_roles,200,0,0,2026-12-26T08:48:35.996862+00:00
+999,Gartner,Technology,Information Technology Services,gartner.com,unknown,blocked_antibot,403,0,0,2026-12-26T08:48:36.808078+00:00
+1000,E*Trade Financial,Financials,Securities,etrade.com,unknown,no_public_ats_found,200,0,0,2026-12-26T08:48:36.905972+00:00

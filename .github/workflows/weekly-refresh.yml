@@ -35,6 +35,9 @@ jobs:
       - name: Build 21-sector enterprise AI opportunity scorecard
         run: python scripts/build_scorecard.py
 
+      - name: Export public CSV/JSON feeds and SHA-256 manifest
+        run: python scripts/export_public_feeds.py
+
       - name: Rebuild static dashboard
         run: python scripts/build_dashboard.py
 
@@ -42,7 +45,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fortune1000_jobs.sqlite data/fortune1000_analytics.json data/history/ data/trend_deltas.json data/ecosystem_audit.json data/sector_scorecard.json STATE.json docs/index.html
+          git add data/fortune1000_jobs.sqlite data/fortune1000_analytics.json data/history/ data/trend_deltas.json data/ecosystem_audit.json data/sector_scorecard.json STATE.json docs/exports/ docs/index.html
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else

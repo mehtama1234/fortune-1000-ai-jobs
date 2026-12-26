@@ -14,7 +14,18 @@ DB_PATH = REPO_ROOT / "data" / "fortune1000_jobs.sqlite"
 TRENDS_PATH = REPO_ROOT / "data" / "trend_deltas.json"
 AUDIT_PATH = REPO_ROOT / "data" / "ecosystem_audit.json"
 SCORECARD_PATH = REPO_ROOT / "data" / "sector_scorecard.json"
+MANIFEST_PATH = REPO_ROOT / "docs" / "exports" / "feed_manifest.json"
 OUT_PATH = REPO_ROOT / "docs" / "index.html"
+
+STATUS_LABELS: dict[str, str] = {
+    "indexed": "Indexed (Hiring AI)",
+    "zero_ai_roles": "Verified ATS (0 AI Roles)",
+    "unsupported_ats": "Unsupported Legacy ATS",
+    "blocked_antibot": "Anti-Bot / WAF Blocked",
+    "no_public_ats_found": "Custom / Private Portal",
+    "workday_maintenance": "Workday Maintenance",
+    "http_error": "HTTP Error",
+}
 
 ATS_LABELS: dict[str, tuple[str, str]] = {
     "workday": ("Workday CXS", "verified"),
@@ -244,7 +255,9 @@ def _safe_json_for_script(obj: Any) -> str:
     return raw.replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 
 
-def _load_sqlite_payload(db_path: Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
+def _load_sqlite_payload(
+    db_path: Path,
+) -> tuple[list[dict[str, Any]], dict[str, int], list[dict[str, Any]]]:
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
     try:
@@ -297,13 +310,38 @@ def _load_sqlite_payload(db_path: Path) -> tuple[list[dict[str, Any]], dict[str,
                 }
             )
 
-        status_rows = conn.execute(
-            "SELECT status, COUNT(*) AS cnt FROM company_receipts GROUP BY status"
+        receipt_rows = conn.execute(
+            """
+            SELECT
+                rank,
+                company_name,
+                sector,
+                ats_provider,
+                status,
+                ai_jobs_found
+            FROM company_receipts
+            ORDER BY rank ASC, company_name ASC
+            """
         ).fetchall()
-        receipt_statuses = {str(r["status"]): int(r["cnt"]) for r in status_rows}
+
+        receipts: list[dict[str, Any]] = []
+        receipt_statuses: dict[str, int] = {}
+        for r in receipt_rows:
+            st = str(r["status"] or "")
+            receipt_statuses[st] = receipt_statuses.get(st, 0) + 1
+            receipts.append(
+                {
+                    "rank": int(r["rank"]),
+                    "name": str(r["company_name"]),
+                    "sector": str(r["sector"]),
+                    "ats_provider": str(r["ats_provider"]),
+                    "status": st,
+                    "ai_jobs_found": int(r["ai_jobs_found"] or 0),
+                }
+            )
     finally:
         conn.close()
-    return postings, receipt_statuses
+    return postings, receipt_statuses, receipts
 
 
 def _render_hbar_rows(
@@ -548,6 +586,157 @@ def _render_scorecard_section(scorecard: dict[str, Any] | None) -> tuple[str, st
     return section_html, _safe_json_for_script(rows)
 
 
+def _fmt_bytes(num_bytes: int | None) -> str:
+    if num_bytes is None:
+        return "—"
+    if num_bytes < 1024:
+        return f"{num_bytes} B"
+    return f"{num_bytes / 1024:.1f} KB"
+
+
+def _render_open_data_bar(manifest: dict[str, Any] | None) -> str:
+    by_name: dict[str, dict[str, Any]] = {}
+    if manifest and isinstance(manifest.get("files"), list):
+        for entry in manifest["files"]:
+            fname = str(entry.get("filename") or "")
+            if fname:
+                by_name[fname] = entry
+
+    rec_meta = by_name.get("fortune1000_receipts.csv") or {}
+    post_meta = by_name.get("fortune1000_ai_postings.csv") or {}
+    sum_meta = by_name.get("fortune1000_summary.json") or {}
+
+    def _meta_line(meta: dict[str, Any], fallback_label: str) -> str:
+        parts: list[str] = []
+        if meta.get("row_count") is not None and meta.get("format") == "csv":
+            parts.append(f"{int(meta['row_count']):,} rows")
+        else:
+            parts.append(fallback_label)
+        if meta.get("bytes") is not None:
+            parts.append(_fmt_bytes(int(meta["bytes"])))
+        sha = str(meta.get("sha256") or "")
+        if sha:
+            parts.append(f"sha256:{sha[:10]}")
+        return " · ".join(parts)
+
+    schema_kicker = str((manifest or {}).get("schema") or "fortune1000.feeds.v1")
+    cards = [
+        (
+            "exports/fortune1000_receipts.csv",
+            "CSV",
+            "1,000 Company Receipts",
+            _meta_line(rec_meta, "1,000 rows"),
+        ),
+        (
+            "exports/fortune1000_ai_postings.csv",
+            "CSV",
+            "Live AI Postings",
+            _meta_line(post_meta, "Live postings"),
+        ),
+        (
+            "exports/fortune1000_summary.json",
+            "JSON",
+            "Analytics & Scorecard API",
+            _meta_line(sum_meta, "Summary JSON"),
+        ),
+        (
+            "exports/feed_manifest.json",
+            "SHA-256",
+            "Feed Checksum Manifest",
+            f"{schema_kicker} · {len(by_name) or 3} verified feeds",
+        ),
+    ]
+
+    card_html = "".join(
+        f"""
+        <a class="export-card" href="{_esc(href)}" download>
+          <div class="export-card-head">
+            <span class="export-title">{_esc(title)}</span>
+            <span class="badge">{_esc(fmt)}</span>
+          </div>
+          <div class="export-meta">{_esc(meta_str)}</div>
+        </a>
+        """
+        for href, fmt, title, meta_str in cards
+    )
+
+    return f"""
+    <section class="panel open-data-bar" id="openDataDownloads" aria-label="Open Data Downloads">
+      <div class="panel-header">
+        <h2 class="panel-title">Open Data Downloads (CSV / JSON / SHA-256 Manifest)</h2>
+        <span class="panel-kicker">Public Static Feeds · {_esc(schema_kicker)}</span>
+      </div>
+      <div class="export-grid">
+        {card_html}
+      </div>
+    </section>
+    """
+
+
+def _render_ats_lookup_section(receipts: list[dict[str, Any]]) -> str:
+    ats_values = sorted({r["ats_provider"] for r in receipts if r.get("ats_provider")})
+    status_values = sorted({r["status"] for r in receipts if r.get("status")})
+
+    ats_opts = "".join(
+        f'<option value="{_esc(a)}">{_esc(ATS_LABELS.get(a, (a, ""))[0])}</option>' for a in ats_values
+    )
+    status_opts = "".join(
+        f'<option value="{_esc(s)}">{_esc(STATUS_LABELS.get(s, s))}</option>' for s in status_values
+    )
+
+    return f"""
+    <section class="panel" id="atsLookupPanel" aria-label="All 1,000 Fortune 1000 Companies ATS Lookup">
+      <div class="panel-header">
+        <h2 class="panel-title">All 1,000 Fortune 1000 Companies ATS Lookup</h2>
+        <span class="panel-kicker" id="lookupCounter">Showing 1–25 of {len(receipts):,} companies</span>
+      </div>
+
+      <div class="lookup-controls">
+        <input class="input" id="lookupSearchInput" type="search" placeholder="Search company name, rank (#1–#1000), or sector..." aria-label="Search all 1,000 Fortune 1000 companies" />
+        <select class="select" id="lookupAtsFilter" aria-label="Filter companies by ATS provider">
+          <option value="">All ATS Providers</option>
+          {ats_opts}
+        </select>
+        <select class="select" id="lookupStatusFilter" aria-label="Filter companies by audit status">
+          <option value="">All Audit Statuses</option>
+          {status_opts}
+        </select>
+        <select class="select" id="lookupPageSize" aria-label="Rows per page">
+          <option value="25" selected>25 / page</option>
+          <option value="50">50 / page</option>
+          <option value="100">100 / page</option>
+        </select>
+        <button class="btn" id="lookupResetBtn" type="button">Reset</button>
+      </div>
+
+      <div class="table-meta">
+        <span>Complete 1,000-company audit receipt index. Click any column header to sort; download full fields in <a href="exports/fortune1000_receipts.csv" download>fortune1000_receipts.csv</a>.</span>
+        <div class="pager-controls">
+          <button class="btn" id="lookupPrevBtn" type="button">Prev</button>
+          <span class="pager-label" id="lookupPageInfo">Page 1 of 40</span>
+          <button class="btn" id="lookupNextBtn" type="button">Next</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="atsLookupTable">
+          <thead>
+            <tr>
+              <th data-lu-sort="rank">Rank</th>
+              <th data-lu-sort="name">Company</th>
+              <th data-lu-sort="sector">Sector</th>
+              <th data-lu-sort="ats_provider">ATS Provider</th>
+              <th data-lu-sort="status">Audit Status</th>
+              <th data-lu-sort="ai_jobs_found">AI Roles</th>
+            </tr>
+          </thead>
+          <tbody id="lookupBody"></tbody>
+        </table>
+      </div>
+    </section>
+    """
+
+
 def build_dashboard(
     analytics_path: Path = ANALYTICS_PATH,
     db_path: Path = DB_PATH,
@@ -555,12 +744,14 @@ def build_dashboard(
     trends_path: Path = TRENDS_PATH,
     audit_path: Path = AUDIT_PATH,
     scorecard_path: Path = SCORECARD_PATH,
+    manifest_path: Path = MANIFEST_PATH,
 ) -> Path:
     analytics = json.loads(analytics_path.read_text(encoding="utf-8"))
-    postings, receipt_statuses = _load_sqlite_payload(db_path)
+    postings, receipt_statuses, receipts = _load_sqlite_payload(db_path)
     trends = json.loads(trends_path.read_text(encoding="utf-8")) if trends_path.is_file() else None
     audit = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.is_file() else None
     scorecard = json.loads(scorecard_path.read_text(encoding="utf-8")) if scorecard_path.is_file() else None
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else None
 
     cov = analytics["coverage"]
     total_audited = int(cov["total_companies_audited"])
@@ -654,8 +845,12 @@ def build_dashboard(
     )
 
     postings_json = _safe_json_for_script(postings)
+    receipts_json = _safe_json_for_script(receipts)
     ats_labels_json = _safe_json_for_script({k: v[0] for k, v in ATS_LABELS.items()})
+    status_labels_json = _safe_json_for_script(STATUS_LABELS)
     scorecard_html, scorecard_json = _render_scorecard_section(scorecard)
+    open_data_html = _render_open_data_bar(manifest)
+    ats_lookup_html = _render_ats_lookup_section(receipts)
 
     html_doc = f"""<!DOCTYPE html>
 <html lang="en">
@@ -1322,6 +1517,103 @@ def build_dashboard(
     font-weight: 600;
   }}
 
+  /* Open Data Downloads Bar */
+  .open-data-bar {{
+    border-left: 4px solid var(--accent);
+  }}
+
+  .export-grid {{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }}
+
+  @media (max-width: 980px) {{
+    .export-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+  }}
+  @media (max-width: 560px) {{
+    .export-grid {{ grid-template-columns: 1fr; }}
+  }}
+
+  .export-card {{
+    display: block;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }}
+
+  .export-card:hover {{
+    border-color: var(--accent);
+    text-decoration: none;
+    transform: translateY(-1px);
+  }}
+
+  .export-card-head {{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }}
+
+  .export-title {{
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--ink);
+  }}
+
+  .export-meta {{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    word-break: break-word;
+  }}
+
+  /* All 1,000 Companies ATS Lookup */
+  .lookup-controls {{
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 0.7fr auto;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: center;
+  }}
+
+  @media (max-width: 1020px) {{
+    .lookup-controls {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+  }}
+  @media (max-width: 560px) {{
+    .lookup-controls {{ grid-template-columns: 1fr; }}
+  }}
+
+  .pager-controls {{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }}
+
+  .pager-label {{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+    min-width: 96px;
+    text-align: center;
+  }}
+
+  .btn:disabled {{
+    opacity: 0.45;
+    cursor: not-allowed;
+  }}
+
+  .status-indexed {{ background: var(--accent-soft); color: var(--accent); }}
+  .status-zero {{ background: rgba(3, 105, 161, 0.13); color: var(--blue); }}
+  .status-legacy {{ background: rgba(180, 83, 9, 0.14); color: var(--amber); }}
+  .status-blocked {{ background: rgba(185, 28, 28, 0.14); color: var(--danger); }}
+  .status-other {{ background: var(--surface-alt); color: var(--ink-muted); border: 1px solid var(--border-strong); }}
+
   .footer {{
     margin-top: 32px;
     padding-top: 16px;
@@ -1381,6 +1673,8 @@ def build_dashboard(
         <div class="kpi-sub">n = {sal_n} · IQR {_fmt_usd(p25_usd)}–{_fmt_usd(p75_usd)}</div>
       </div>
     </section>
+
+    {open_data_html}
 
     <div class="grid-2">
       <section class="panel">
@@ -1540,6 +1834,8 @@ def build_dashboard(
       </div>
     </section>
 
+    {ats_lookup_html}
+
     <footer class="footer">
       <span>fortune-1000-ai-jobs · Zero-CDN Static Build</span>
       <span>Data: fortune1000_analytics.json + fortune1000_jobs.sqlite · Generated {_esc(generated_raw)}</span>
@@ -1549,7 +1845,9 @@ def build_dashboard(
 <script>
 (function () {{
   const POSTINGS = {postings_json};
+  const RECEIPTS = {receipts_json};
   const ATS_LABELS = {ats_labels_json};
+  const STATUS_LABELS = {status_labels_json};
   const SCORECARD = {scorecard_json};
 
   const root = document.documentElement;
@@ -1821,6 +2119,155 @@ def build_dashboard(
         renderScorecard();
       }});
     }});
+  }}
+
+  /* All 1,000 Fortune 1000 Companies ATS Lookup */
+  const luSearch = document.getElementById("lookupSearchInput");
+  const luAts = document.getElementById("lookupAtsFilter");
+  const luStatus = document.getElementById("lookupStatusFilter");
+  const luPageSize = document.getElementById("lookupPageSize");
+  const luReset = document.getElementById("lookupResetBtn");
+  const luPrev = document.getElementById("lookupPrevBtn");
+  const luNext = document.getElementById("lookupNextBtn");
+  const luPageInfo = document.getElementById("lookupPageInfo");
+  const luCounter = document.getElementById("lookupCounter");
+  const luBody = document.getElementById("lookupBody");
+
+  if (luBody && RECEIPTS.length) {{
+    let luSortKey = "rank";
+    let luSortAsc = true;
+    let luPage = 1;
+
+    function statusPillClass(st) {{
+      if (st === "indexed") return "status-indexed";
+      if (st === "zero_ai_roles") return "status-zero";
+      if (st === "unsupported_ats") return "status-legacy";
+      if (st === "blocked_antibot") return "status-blocked";
+      return "status-other";
+    }}
+
+    function renderLookup() {{
+      const q = luSearch.value.trim().toLowerCase();
+      const ats = luAts.value;
+      const st = luStatus.value;
+      const pageSize = Math.max(1, parseInt(luPageSize.value, 10) || 25);
+
+      const filtered = RECEIPTS.filter(function (r) {{
+        if (ats && r.ats_provider !== ats) return false;
+        if (st && r.status !== st) return false;
+        if (q) {{
+          const atsLabel = ATS_LABELS[r.ats_provider] || r.ats_provider;
+          const stLabel = STATUS_LABELS[r.status] || r.status;
+          const hay = ("#" + r.rank + " " + r.name + " " + r.sector + " " + atsLabel + " " + stLabel).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }}
+        return true;
+      }});
+
+      filtered.sort(function (a, b) {{
+        const va = a[luSortKey];
+        const vb = b[luSortKey];
+        if (typeof va === "number" && typeof vb === "number") {{
+          if (va !== vb) return luSortAsc ? va - vb : vb - va;
+          return a.rank - b.rank;
+        }}
+        const cmp = String(va || "").localeCompare(String(vb || ""));
+        if (cmp !== 0) return luSortAsc ? cmp : -cmp;
+        return a.rank - b.rank;
+      }});
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      if (luPage > totalPages) luPage = totalPages;
+      if (luPage < 1) luPage = 1;
+
+      const startIdx = (luPage - 1) * pageSize;
+      const pageRows = filtered.slice(startIdx, startIdx + pageSize);
+
+      if (!filtered.length) {{
+        luCounter.textContent = "Showing 0 of " + RECEIPTS.length.toLocaleString() + " companies";
+        luPageInfo.textContent = "Page 0 of 0";
+        luPrev.disabled = true;
+        luNext.disabled = true;
+        luBody.innerHTML = '<tr><td colspan="6" class="empty-note">No companies match the active filters.</td></tr>';
+        return;
+      }}
+
+      const endIdx = startIdx + pageRows.length;
+      luCounter.textContent =
+        "Showing " + (startIdx + 1).toLocaleString() + "–" + endIdx.toLocaleString() +
+        " of " + filtered.length.toLocaleString() + " matching (" + RECEIPTS.length.toLocaleString() + " total)";
+      luPageInfo.textContent = "Page " + luPage + " of " + totalPages;
+      luPrev.disabled = luPage <= 1;
+      luNext.disabled = luPage >= totalPages;
+
+      luBody.innerHTML = pageRows.map(function (r) {{
+        const atsLabel = ATS_LABELS[r.ats_provider] || r.ats_provider;
+        const stLabel = STATUS_LABELS[r.status] || r.status;
+        const jobsCell = r.ai_jobs_found > 0
+          ? '<span class="badge badge-signal">' + r.ai_jobs_found.toLocaleString() + "</span>"
+          : "0";
+        return (
+          "<tr>" +
+            '<td class="num">#' + r.rank + "</td>" +
+            "<td><strong>" + esc(r.name) + "</strong></td>" +
+            "<td>" + esc(r.sector) + "</td>" +
+            '<td><span class="badge">' + esc(atsLabel) + "</span></td>" +
+            '<td><span class="status-pill ' + statusPillClass(r.status) + '">' + esc(stLabel) + "</span></td>" +
+            '<td class="num">' + jobsCell + "</td>" +
+          "</tr>"
+        );
+      }}).join("");
+    }}
+
+    [luSearch, luAts, luStatus, luPageSize].forEach(function (el) {{
+      el.addEventListener("input", function () {{
+        luPage = 1;
+        renderLookup();
+      }});
+      el.addEventListener("change", function () {{
+        luPage = 1;
+        renderLookup();
+      }});
+    }});
+
+    luPrev.addEventListener("click", function () {{
+      if (luPage > 1) {{
+        luPage -= 1;
+        renderLookup();
+      }}
+    }});
+
+    luNext.addEventListener("click", function () {{
+      luPage += 1;
+      renderLookup();
+    }});
+
+    luReset.addEventListener("click", function () {{
+      luSearch.value = "";
+      luAts.value = "";
+      luStatus.value = "";
+      luPageSize.value = "25";
+      luSortKey = "rank";
+      luSortAsc = true;
+      luPage = 1;
+      renderLookup();
+    }});
+
+    document.querySelectorAll("#atsLookupTable thead th[data-lu-sort]").forEach(function (th) {{
+      th.addEventListener("click", function () {{
+        const key = th.getAttribute("data-lu-sort");
+        if (luSortKey === key) {{
+          luSortAsc = !luSortAsc;
+        }} else {{
+          luSortKey = key;
+          luSortAsc = key !== "ai_jobs_found";
+        }}
+        luPage = 1;
+        renderLookup();
+      }});
+    }});
+
+    renderLookup();
   }}
 }})();
 </script>
