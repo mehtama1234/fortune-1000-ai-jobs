@@ -192,3 +192,22 @@ def test_analytics_and_report_integrity_when_present() -> None:
         sha = data.get("reference_integrity", {}).get("expansion_sqlite_sha256", "")
         if sha:
             assert data["reference_integrity"]["expansion_sqlite_unmodified"] is True
+
+
+def test_dashboard_html_integrity_and_zero_cdn() -> None:
+    dash_path = REPO_ROOT / "docs" / "index.html"
+    assert dash_path.is_file(), "Static dashboard docs/index.html must exist"
+    html_text = dash_path.read_text(encoding="utf-8")
+    lower = html_text.lower()
+
+    assert '<script src="http' not in lower
+    assert '<link href="http' not in lower
+    assert "1,000" in html_text
+    assert "129" in html_text
+    assert "$209,080" in html_text
+    assert "Capital One" in html_text
+    assert "McKesson" in html_text
+    assert "Varian" in html_text
+
+    for cliche in ("revolutionary", "paradigm shift", "state-of-the-art", "holistic", "unlocks", "seamless"):
+        assert cliche not in lower, f"Banned cliche found in dashboard: {cliche}"

@@ -1,6 +1,8 @@
 # Fortune 1000 AI Jobs — Full-Universe Multi-ATS Audit & Deep Research
 
-Resumable, zero-dependency Python pipeline that audits **all 1,000 / 1,000 Fortune 1000 companies** across public enterprise ATS APIs (`Workday CXS`, `Oracle Recruiting Cloud`, `Greenhouse`, `Lever`, `Ashby`, `SmartRecruiters`), persists timestamped per-company receipts and deduplicated AI job postings + full JDs into SQLite, computes deterministic stack/legacy/compliance/salary analytics, and grounds a hand-written research monograph comparing **Fortune 1000 Enterprise AI** against **AI Startups**.
+**Live Dashboard:** [https://mehtama1234.github.io/fortune-1000-ai-jobs/](https://mehtama1234.github.io/fortune-1000-ai-jobs/)
+
+Resumable, zero-dependency Python pipeline that audits **all 1,000 / 1,000 Fortune 1000 companies** across public enterprise ATS APIs (`Workday CXS`, `Oracle Recruiting Cloud`, `Greenhouse`, `Lever`, `Ashby`, `SmartRecruiters`), persists timestamped per-company receipts and deduplicated AI job postings + full JDs into SQLite, computes deterministic stack/legacy/compliance/salary analytics, builds a zero-CDN static dashboard (`docs/index.html`), and grounds a hand-written research monograph comparing **Fortune 1000 Enterprise AI** against **AI Startups**.
 
 ## Snapshot Results (December 26, 2026 UTC — Post-Backfill)
 
@@ -12,6 +14,7 @@ Resumable, zero-dependency Python pipeline that audits **all 1,000 / 1,000 Fortu
 
 ## Key Artifacts
 
+- **Live Zero-CDN Dashboard (GitHub Pages):** [`docs/index.html`](docs/index.html) → [https://mehtama1234.github.io/fortune-1000-ai-jobs/](https://mehtama1234.github.io/fortune-1000-ai-jobs/)
 - **Deep Research Monograph (Hand-Written):** [`reports/FORTUNE_1000_AI_JOBS_DEEP_RESEARCH.md`](reports/FORTUNE_1000_AI_JOBS_DEEP_RESEARCH.md)
 - **Canonical 1,000-Company Registry:** [`data/fortune1000_registry.json`](data/fortune1000_registry.json)
 - **Durable SQLite Store (Receipts + Postings + Full JDs):** [`data/fortune1000_jobs.sqlite`](data/fortune1000_jobs.sqlite)

@@ -1,0 +1,1281 @@
+"""Build the self-contained, zero-CDN Fortune 1000 Live AI Hiring Dashboard (docs/index.html)."""
+from __future__ import annotations
+
+import html
+import json
+import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+ANALYTICS_PATH = REPO_ROOT / "data" / "fortune1000_analytics.json"
+DB_PATH = REPO_ROOT / "data" / "fortune1000_jobs.sqlite"
+OUT_PATH = REPO_ROOT / "docs" / "index.html"
+
+ATS_LABELS: dict[str, tuple[str, str]] = {
+    "workday": ("Workday CXS", "verified"),
+    "oracle_orc": ("Oracle Recruiting Cloud", "verified"),
+    "smartrecruiters": ("SmartRecruiters", "verified"),
+    "greenhouse": ("Greenhouse", "verified"),
+    "lever": ("Lever", "verified"),
+    "ashby": ("Ashby", "verified"),
+    "successfactors": ("SAP SuccessFactors", "legacy"),
+    "phenom": ("Phenom People", "legacy"),
+    "icims": ("iCIMS", "legacy"),
+    "taleo": ("Oracle Taleo", "legacy"),
+    "unknown": ("Custom / Blocked / Unresolved", "other"),
+}
+
+PROVIDER_COLORS: dict[str, str] = {
+    "workday": "#0f766e",
+    "oracle_orc": "#0369a1",
+    "smartrecruiters": "#1d4ed8",
+    "greenhouse": "#15803d",
+    "successfactors": "#b45309",
+    "phenom": "#c2410c",
+    "icims": "#a16207",
+    "taleo": "#9a3412",
+    "unknown": "#64748b",
+}
+
+
+def _esc(val: Any) -> str:
+    return html.escape(str(val if val is not None else ""), quote=True)
+
+
+def _fmt_int(n: int | None) -> str:
+    if n is None:
+        return "—"
+    return f"{int(n):,}"
+
+
+def _fmt_usd(n: int | None) -> str:
+    if n is None:
+        return "—"
+    return f"${int(n):,}"
+
+
+def _safe_json_for_script(obj: Any) -> str:
+    raw = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+    return raw.replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+
+
+def _load_sqlite_payload(db_path: Path) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    conn = sqlite3.connect(str(db_path))
+    conn.row_factory = sqlite3.Row
+    try:
+        posting_rows = conn.execute(
+            """
+            SELECT
+                rank,
+                company_name,
+                sector,
+                industry,
+                ats_provider,
+                title,
+                location,
+                work_mode,
+                posted_at,
+                url,
+                job_family,
+                seniority,
+                salary_min,
+                salary_max,
+                length(COALESCE(description_text, '')) AS jd_len
+            FROM job_postings
+            ORDER BY rank ASC, company_name ASC, title ASC
+            """
+        ).fetchall()
+
+        postings: list[dict[str, Any]] = []
+        for r in posting_rows:
+            s_min = int(r["salary_min"]) if r["salary_min"] is not None else None
+            s_max = int(r["salary_max"]) if r["salary_max"] is not None else None
+            s_mid = (s_min + s_max) // 2 if (s_min and s_max) else (s_min or s_max)
+            postings.append(
+                {
+                    "rank": int(r["rank"]),
+                    "company": str(r["company_name"]),
+                    "sector": str(r["sector"]),
+                    "industry": str(r["industry"]),
+                    "ats": str(r["ats_provider"]),
+                    "title": str(r["title"]),
+                    "location": str(r["location"] or ""),
+                    "work_mode": str(r["work_mode"] or "Unspecified"),
+                    "posted_at": str(r["posted_at"] or ""),
+                    "url": str(r["url"] or ""),
+                    "family": str(r["job_family"] or ""),
+                    "seniority": str(r["seniority"] or ""),
+                    "salary_min": s_min,
+                    "salary_max": s_max,
+                    "salary_mid": s_mid,
+                    "jd_len": int(r["jd_len"] or 0),
+                }
+            )
+
+        status_rows = conn.execute(
+            "SELECT status, COUNT(*) AS cnt FROM company_receipts GROUP BY status"
+        ).fetchall()
+        receipt_statuses = {str(r["status"]): int(r["cnt"]) for r in status_rows}
+    finally:
+        conn.close()
+    return postings, receipt_statuses
+
+
+def _render_hbar_rows(
+    items: list[tuple[str, int, str]],
+    *,
+    bar_class: str = "bar-fill-primary",
+    total_denom: int | None = None,
+) -> str:
+    if not items:
+        return '<p class="empty-note">No records in current snapshot.</p>'
+    max_val = max((v for _, v, _ in items), default=1) or 1
+    rows: list[str] = []
+    for label, count, meta in items:
+        pct_width = max(2.0, (count / max_val) * 100.0)
+        share_str = f" ({count / total_denom * 100:.1f}%)" if total_denom else ""
+        meta_html = f'<span class="bar-meta">{_esc(meta)}</span>' if meta else ""
+        rows.append(
+            f"""
+            <div class="bar-row">
+              <div class="bar-head">
+                <span class="bar-label">{_esc(label)}</span>
+                <span class="bar-value">{_fmt_int(count)}{_esc(share_str)}{meta_html}</span>
+              </div>
+              <div class="bar-track" role="presentation">
+                <div class="bar-fill {bar_class}" style="width:{pct_width:.1f}%"></div>
+              </div>
+            </div>
+            """
+        )
+    return "\n".join(rows)
+
+
+def _render_ats_topology_svg(by_provider: dict[str, int], total: int) -> str:
+    order = [
+        "workday",
+        "oracle_orc",
+        "smartrecruiters",
+        "greenhouse",
+        "successfactors",
+        "phenom",
+        "icims",
+        "taleo",
+        "unknown",
+    ]
+    segments: list[tuple[str, int, str]] = []
+    seen: set[str] = set()
+    for key in order:
+        if key in by_provider and by_provider[key] > 0:
+            segments.append((key, by_provider[key], PROVIDER_COLORS.get(key, "#64748b")))
+            seen.add(key)
+    for key, val in by_provider.items():
+        if key not in seen and val > 0:
+            segments.append((key, val, PROVIDER_COLORS.get(key, "#64748b")))
+
+    width = 1000.0
+    x = 0.0
+    rects: list[str] = []
+    denom = max(total, 1)
+    for key, val, color in segments:
+        w = (val / denom) * width
+        label = ATS_LABELS.get(key, (key, "other"))[0]
+        rects.append(
+            f'<rect x="{x:.2f}" y="0" width="{max(w, 1.5):.2f}" height="28" fill="{color}">'
+            f"<title>{_esc(label)}: {val:,} ({val / denom * 100:.1f}%)</title></rect>"
+        )
+        x += w
+
+    return (
+        '<svg class="stacked-svg" viewBox="0 0 1000 28" preserveAspectRatio="none" '
+        'role="img" aria-label="Fortune 1000 ATS provider distribution">'
+        + "".join(rects)
+        + "</svg>"
+    )
+
+
+def _render_outcome_funnel_svg(coverage: dict[str, Any]) -> str:
+    total = max(int(coverage.get("total_companies_audited", 1000)), 1)
+    parts = [
+        ("Hiring AI (Verified ATS)", int(coverage.get("companies_with_ai_postings", 0)), "#0f766e"),
+        ("Verified ATS (0 AI Roles)", int(coverage.get("companies_zero_ai_roles", 0)), "#0284c7"),
+        ("Unsupported Legacy ATS", int(coverage.get("companies_unsupported_ats", 0)), "#b45309"),
+        ("Anti-Bot / WAF Blocked", int(coverage.get("companies_blocked_antibot", 0)), "#b91c1c"),
+        ("Custom / Private / Unresolved", int(coverage.get("companies_no_public_ats_found", 0)), "#64748b"),
+    ]
+    width = 1000.0
+    x = 0.0
+    rects: list[str] = []
+    for label, val, color in parts:
+        if val <= 0:
+            continue
+        w = (val / total) * width
+        rects.append(
+            f'<rect x="{x:.2f}" y="0" width="{max(w, 2.0):.2f}" height="32" fill="{color}">'
+            f"<title>{_esc(label)}: {val:,} ({val / total * 100:.1f}%)</title></rect>"
+        )
+        x += w
+    return (
+        '<svg class="stacked-svg" viewBox="0 0 1000 32" preserveAspectRatio="none" '
+        'role="img" aria-label="1,000-company audit receipt breakdown">'
+        + "".join(rects)
+        + "</svg>"
+    )
+
+
+def _render_salary_range_svg(salary_summary: dict[str, Any]) -> str:
+    p25 = salary_summary.get("p25_midpoint_usd") or 0
+    med = salary_summary.get("median_midpoint_usd") or 0
+    p75 = salary_summary.get("p75_midpoint_usd") or 0
+    if not med:
+        return ""
+    axis_min = 80000
+    axis_max = 300000
+    span = axis_max - axis_min
+
+    def _x(v: int) -> float:
+        clamped = max(axis_min, min(axis_max, v))
+        return 40.0 + ((clamped - axis_min) / span) * 520.0
+
+    x25, xm, x75 = _x(p25), _x(med), _x(p75)
+    ticks = [100000, 150000, 200000, 250000, 300000]
+    tick_svg = "".join(
+        f'<line x1="{_x(t):.1f}" y1="48" x2="{_x(t):.1f}" y2="56" stroke="currentColor" stroke-opacity="0.35" />'
+        f'<text x="{_x(t):.1f}" y="70" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.65">${t // 1000}k</text>'
+        for t in ticks
+    )
+    return f"""
+    <svg class="salary-svg" viewBox="0 0 600 84" role="img" aria-label="Disclosed USD base salary IQR and median">
+      <line x1="40" y1="36" x2="560" y2="36" stroke="currentColor" stroke-opacity="0.2" stroke-width="2" />
+      <rect x="{x25:.1f}" y="22" width="{max(x75 - x25, 6.0):.1f}" height="28" rx="4" fill="#0f766e" fill-opacity="0.22" stroke="#0f766e" stroke-width="2" />
+      <line x1="{xm:.1f}" y1="16" x2="{xm:.1f}" y2="54" stroke="#c2410c" stroke-width="3" />
+      <circle cx="{xm:.1f}" cy="36" r="5" fill="#c2410c" />
+      <text x="{x25:.1f}" y="14" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.75">P25 {_fmt_usd(p25)}</text>
+      <text x="{xm:.1f}" y="11" text-anchor="middle" font-size="12" font-weight="700" fill="#c2410c">Median {_fmt_usd(med)}</text>
+      <text x="{x75:.1f}" y="14" text-anchor="end" font-size="11" fill="currentColor" opacity="0.75">P75 {_fmt_usd(p75)}</text>
+      {tick_svg}
+    </svg>
+    """
+
+
+def build_dashboard(
+    analytics_path: Path = ANALYTICS_PATH,
+    db_path: Path = DB_PATH,
+    out_path: Path = OUT_PATH,
+) -> Path:
+    analytics = json.loads(analytics_path.read_text(encoding="utf-8"))
+    postings, receipt_statuses = _load_sqlite_payload(db_path)
+
+    cov = analytics["coverage"]
+    total_audited = int(cov["total_companies_audited"])
+    verified_ats = int(cov["companies_with_verified_public_ats"])
+    hiring_ai = int(cov["companies_with_ai_postings"])
+    zero_ai = int(cov["companies_zero_ai_roles"])
+    total_postings = int(cov["total_ai_postings"])
+    full_jds = int(cov["postings_with_full_jd"])
+    blocked = int(cov["companies_blocked_antibot"])
+    unsupported = int(cov["companies_unsupported_ats"])
+    no_ats = int(cov["companies_no_public_ats_found"])
+
+    sal = analytics.get("salary_summary", {})
+    median_usd = sal.get("median_midpoint_usd")
+    p25_usd = sal.get("p25_midpoint_usd")
+    p75_usd = sal.get("p75_midpoint_usd")
+    sal_n = int(sal.get("postings_with_salary", 0))
+    sal_by_fam = sal.get("by_job_family_median_usd", {})
+
+    generated_raw = analytics.get("generated_at_utc") or datetime.now(timezone.utc).isoformat()
+    generated_date = generated_raw[:10]
+
+    # ATS topology rows
+    by_provider: dict[str, int] = analytics.get("by_ats_provider", {})
+    ats_items: list[tuple[str, int, str]] = []
+    for prov, cnt in by_provider.items():
+        label, tier = ATS_LABELS.get(prov, (prov, "other"))
+        tag = "Verified JSON API" if tier == "verified" else ("Legacy / Unsupported" if tier == "legacy" else "Custom / Blocked")
+        ats_items.append((label, int(cnt), tag))
+
+    # Job family rows with salary annotations
+    family_items: list[tuple[str, int, str]] = []
+    for fam, cnt in analytics.get("by_job_family", {}).items():
+        fam_sal = sal_by_fam.get(fam)
+        meta = f"Median {_fmt_usd(fam_sal['median_usd'])} (n={fam_sal['count']})" if fam_sal else ""
+        family_items.append((fam, int(cnt), meta))
+
+    # Cloud / AI stack rows
+    cloud_items = [
+        (k, int(v), f"{v / max(full_jds, 1) * 100:.0f}% of full JDs")
+        for k, v in list(analytics.get("cloud_ai_stack_mentions", {}).items())[:14]
+    ]
+
+    # Legacy ERP rows
+    legacy_items = [
+        (k, int(v), "")
+        for k, v in analytics.get("legacy_enterprise_mentions", {}).items()
+    ]
+
+    # Compliance mandate rows
+    compliance_items = [
+        (k, int(v), "")
+        for k, v in analytics.get("compliance_mandate_mentions", {}).items()
+    ]
+
+    # Seniority rows
+    seniority_items = [
+        (k, int(v), "")
+        for k, v in analytics.get("by_seniority", {}).items()
+    ]
+
+    # Top hiring F1000 companies (top 15)
+    top_companies = analytics.get("top_hiring_companies", [])[:15]
+    top_company_items = [
+        (
+            f"#{c['rank']} {c['company']}",
+            int(c["ai_postings"]),
+            f"{c['sector']} · {ATS_LABELS.get(c['ats_provider'], (c['ats_provider'], ''))[0]}",
+        )
+        for c in top_companies
+    ]
+
+    # Filter options for interactive table
+    sectors = sorted({p["sector"] for p in postings if p["sector"]})
+    ats_list = sorted({p["ats"] for p in postings if p["ats"]})
+    families = sorted({p["family"] for p in postings if p["family"]})
+    seniorities = sorted({p["seniority"] for p in postings if p["seniority"]})
+
+    sector_opts = "".join(f'<option value="{_esc(s)}">{_esc(s)}</option>' for s in sectors)
+    ats_opts = "".join(
+        f'<option value="{_esc(a)}">{_esc(ATS_LABELS.get(a, (a, ""))[0])}</option>' for a in ats_list
+    )
+    family_opts = "".join(f'<option value="{_esc(f)}">{_esc(f)}</option>' for f in families)
+    seniority_opts = "".join(f'<option value="{_esc(s)}">{_esc(s)}</option>' for s in seniorities)
+
+    # Unsupported legacy breakdown
+    legacy_breakdown = ", ".join(
+        f"{by_provider.get(k, 0)} {ATS_LABELS[k][0]}"
+        for k in ("successfactors", "phenom", "icims", "taleo")
+        if by_provider.get(k, 0) > 0
+    )
+
+    postings_json = _safe_json_for_script(postings)
+    ats_labels_json = _safe_json_for_script({k: v[0] for k, v in ATS_LABELS.items()})
+
+    html_doc = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fortune 1000 Live AI Hiring Dashboard — Signal Desk Audit</title>
+<meta name="description" content="Full-universe multi-ATS audit of all 1,000 Fortune 1000 companies tracking live AI job postings, cloud stacks, legacy ERP integration, compliance mandates, and disclosed base salaries." />
+<style>
+  :root {{
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --surface-alt: #f0ede6;
+    --ink: #14171f;
+    --ink-muted: #525968;
+    --border: #ddd8cc;
+    --border-strong: #bdb6a7;
+    --accent: #0f766e;
+    --accent-soft: rgba(15, 118, 110, 0.12);
+    --signal: #c2410c;
+    --signal-soft: rgba(194, 65, 12, 0.12);
+    --blue: #0369a1;
+    --amber: #b45309;
+    --danger: #b91c1c;
+    --slate: #64748b;
+    --shadow: 0 1px 2px rgba(20, 23, 31, 0.05), 0 6px 20px rgba(20, 23, 31, 0.04);
+    --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }}
+
+  [data-theme="dark"] {{
+    --bg: #0c0f14;
+    --surface: #141922;
+    --surface-alt: #1b2230;
+    --ink: #eceae4;
+    --ink-muted: #98a2b3;
+    --border: #252e3d;
+    --border-strong: #374357;
+    --accent: #2dd4bf;
+    --accent-soft: rgba(45, 212, 191, 0.14);
+    --signal: #fb923c;
+    --signal-soft: rgba(251, 146, 60, 0.14);
+    --blue: #38bdf8;
+    --amber: #f59e0b;
+    --danger: #f87171;
+    --slate: #94a3b8;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.28);
+  }}
+
+  * {{ box-sizing: border-box; }}
+
+  html, body {{
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }}
+
+  a {{ color: var(--accent); text-decoration: none; }}
+  a:hover {{ text-decoration: underline; }}
+
+  .container {{
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 24px 20px 64px;
+  }}
+
+  /* Masthead */
+  .masthead {{
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 18px 0 20px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }}
+
+  .eyebrow {{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }}
+
+  .masthead h1 {{
+    font-family: var(--font-serif);
+    font-size: clamp(1.65rem, 3vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
+  }}
+
+  .subtitle {{
+    color: var(--ink-muted);
+    font-size: 0.96rem;
+    max-width: 780px;
+    margin: 0;
+  }}
+
+  .masthead-controls {{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }}
+
+  .pill {{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 6px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink-muted);
+  }}
+
+  .pill-dot {{
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }}
+
+  .btn {{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }}
+
+  .btn:hover {{
+    border-color: var(--accent);
+    background: var(--surface-alt);
+  }}
+
+  /* KPI Strip */
+  .kpi-strip {{
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }}
+
+  @media (max-width: 1020px) {{
+    .kpi-strip {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+  }}
+  @media (max-width: 560px) {{
+    .kpi-strip {{ grid-template-columns: 1fr; }}
+  }}
+
+  .kpi-card {{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }}
+
+  .kpi-card.kpi-signal {{ border-top-color: var(--signal); }}
+  .kpi-card.kpi-blue {{ border-top-color: var(--blue); }}
+
+  .kpi-label {{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }}
+
+  .kpi-value {{
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }}
+
+  .kpi-sub {{
+    font-size: 12px;
+    color: var(--ink-muted);
+  }}
+
+  /* Section Grid */
+  .grid-2 {{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+  }}
+
+  .grid-3 {{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+  }}
+
+  @media (max-width: 980px) {{
+    .grid-2, .grid-3 {{ grid-template-columns: 1fr; }}
+  }}
+
+  .panel {{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }}
+
+  .grid-2 .panel, .grid-3 .panel {{
+    margin-bottom: 0;
+  }}
+
+  .panel-header {{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }}
+
+  .panel-title {{
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0;
+  }}
+
+  .panel-kicker {{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+  }}
+
+  /* Pure CSS / SVG Bars */
+  .stacked-svg {{
+    width: 100%;
+    height: 28px;
+    border-radius: 5px;
+    overflow: hidden;
+    display: block;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+  }}
+
+  .salary-svg {{
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-top: 8px;
+  }}
+
+  .bar-row {{
+    margin-bottom: 11px;
+  }}
+
+  .bar-row:last-child {{ margin-bottom: 0; }}
+
+  .bar-head {{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }}
+
+  .bar-label {{
+    font-weight: 600;
+    color: var(--ink);
+  }}
+
+  .bar-value {{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    white-space: nowrap;
+  }}
+
+  .bar-meta {{
+    color: var(--ink-muted);
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    margin-left: 6px;
+  }}
+
+  .bar-track {{
+    height: 8px;
+    background: var(--surface-alt);
+    border-radius: 4px;
+    overflow: hidden;
+  }}
+
+  .bar-fill {{
+    height: 100%;
+    border-radius: 4px;
+  }}
+
+  .bar-fill-primary {{ background: var(--accent); }}
+  .bar-fill-signal {{ background: var(--signal); }}
+  .bar-fill-blue {{ background: var(--blue); }}
+  .bar-fill-amber {{ background: var(--amber); }}
+  .bar-fill-slate {{ background: var(--slate); }}
+
+  /* Negative Evidence Panel */
+  .neg-panel {{
+    border-left: 4px solid var(--signal);
+  }}
+
+  .neg-grid {{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 14px 0 16px;
+  }}
+
+  @media (max-width: 900px) {{
+    .neg-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+  }}
+  @media (max-width: 520px) {{
+    .neg-grid {{ grid-template-columns: 1fr; }}
+  }}
+
+  .neg-stat {{
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }}
+
+  .neg-stat-num {{
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }}
+
+  .neg-stat-label {{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }}
+
+  .neg-stat-desc {{
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 5px;
+    line-height: 1.4;
+  }}
+
+  .ethics-note {{
+    font-size: 13px;
+    color: var(--ink-muted);
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    margin: 0;
+  }}
+
+  /* Interactive Table */
+  .controls-bar {{
+    display: grid;
+    grid-template-columns: 2fr repeat(4, 1fr) auto;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: center;
+  }}
+
+  @media (max-width: 1080px) {{
+    .controls-bar {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+  }}
+  @media (max-width: 580px) {{
+    .controls-bar {{ grid-template-columns: 1fr; }}
+  }}
+
+  .input, .select {{
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+  }}
+
+  .input:focus, .select:focus {{
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+  }}
+
+  .table-meta {{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }}
+
+  .checkbox-group {{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }}
+
+  .checkbox-group label {{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 12.5px;
+    color: var(--ink);
+  }}
+
+  .table-wrap {{
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }}
+
+  table {{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }}
+
+  thead th {{
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    background: var(--surface-alt);
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-strong);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }}
+
+  thead th:hover {{ color: var(--ink); }}
+
+  tbody td {{
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }}
+
+  tbody tr:hover {{ background: var(--surface-alt); }}
+
+  .num {{
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }}
+
+  .badge {{
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    white-space: nowrap;
+  }}
+
+  .badge-signal {{
+    background: var(--signal-soft);
+    color: var(--signal);
+  }}
+
+  .subline {{
+    display: block;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }}
+
+  .empty-note {{
+    color: var(--ink-muted);
+    font-size: 13px;
+    margin: 8px 0;
+  }}
+
+  .footer {{
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-strong);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+  }}
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="masthead">
+      <div>
+        <div class="eyebrow">Signal Desk · Fortune 1000 Multi-ATS Audit</div>
+        <h1>Fortune 1000 Live AI Hiring Dashboard</h1>
+        <p class="subtitle">
+          Deterministic, receipt-backed audit of all 1,000 Fortune 1000 enterprises across public JSON ATS endpoints
+          (Workday CXS, Oracle Recruiting Cloud, Greenhouse, Lever, Ashby, SmartRecruiters). Zero external CDNs;
+          every blind spot is accounted for alongside active hiring.
+        </p>
+      </div>
+      <div class="masthead-controls">
+        <span class="pill"><span class="pill-dot"></span>Snapshot {_esc(generated_date)} UTC</span>
+        <button class="btn" id="themeToggle" type="button" aria-label="Toggle light or dark theme">Dark Mode</button>
+      </div>
+    </header>
+
+    <section class="kpi-strip" aria-label="Headline Audit Metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Companies Audited</div>
+        <div class="kpi-value">{_fmt_int(total_audited)}</div>
+        <div class="kpi-sub">100% receipt coverage in SQLite</div>
+      </div>
+      <div class="kpi-card kpi-blue">
+        <div class="kpi-label">Verified Public ATS</div>
+        <div class="kpi-value">{_fmt_int(verified_ats)}</div>
+        <div class="kpi-sub">{_fmt_int(hiring_ai)} hiring AI · {_fmt_int(zero_ai)} with 0 AI roles</div>
+      </div>
+      <div class="kpi-card kpi-signal">
+        <div class="kpi-label">Live AI Postings</div>
+        <div class="kpi-value">{_fmt_int(total_postings)}</div>
+        <div class="kpi-sub">Deduplicated across {_fmt_int(hiring_ai)} enterprises</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Full JDs Parsed</div>
+        <div class="kpi-value">{_fmt_int(full_jds)}</div>
+        <div class="kpi-sub">{full_jds / max(total_postings, 1) * 100:.1f}% with full description text</div>
+      </div>
+      <div class="kpi-card kpi-signal">
+        <div class="kpi-label">Median USD Base</div>
+        <div class="kpi-value">{_fmt_usd(median_usd)}</div>
+        <div class="kpi-sub">n = {sal_n} · IQR {_fmt_usd(p25_usd)}–{_fmt_usd(p75_usd)}</div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">ATS Provider Topology (1,000 Companies)</h2>
+          <span class="panel-kicker">Receipt-Backed</span>
+        </div>
+        {_render_ats_topology_svg(by_provider, total_audited)}
+        {_render_hbar_rows(ats_items, bar_class="bar-fill-blue", total_denom=total_audited)}
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">AI Job Families &amp; Disclosed Base Median</h2>
+          <span class="panel-kicker">{_fmt_int(total_postings)} Postings</span>
+        </div>
+        {_render_hbar_rows(family_items, bar_class="bar-fill-primary", total_denom=total_postings)}
+        {_render_salary_range_svg(sal)}
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Top Hiring Fortune 1000 Enterprises</h2>
+          <span class="panel-kicker">Top {len(top_company_items)} by Open AI Roles</span>
+        </div>
+        {_render_hbar_rows(top_company_items, bar_class="bar-fill-signal")}
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Cloud &amp; AI Infrastructure Stack Mentions</h2>
+          <span class="panel-kicker">{_fmt_int(full_jds)} Full JDs</span>
+        </div>
+        {_render_hbar_rows(cloud_items, bar_class="bar-fill-primary")}
+      </section>
+    </div>
+
+    <div class="grid-3">
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Legacy Enterprise &amp; ERP Systems</h2>
+          <span class="panel-kicker">Integration Surface</span>
+        </div>
+        {_render_hbar_rows(legacy_items, bar_class="bar-fill-amber")}
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Compliance &amp; Governance Mandates</h2>
+          <span class="panel-kicker">Regulatory Surface</span>
+        </div>
+        {_render_hbar_rows(compliance_items, bar_class="bar-fill-signal")}
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Seniority Distribution</h2>
+          <span class="panel-kicker">{_fmt_int(total_postings)} Roles</span>
+        </div>
+        {_render_hbar_rows(seniority_items, bar_class="bar-fill-slate", total_denom=total_postings)}
+      </section>
+    </div>
+
+    <section class="panel neg-panel" aria-label="Negative Evidence and Audit Blind Spots">
+      <div class="panel-header">
+        <h2 class="panel-title">Negative Evidence &amp; Coverage Boundaries</h2>
+        <span class="panel-kicker">Honest Accounting of All 1,000 Companies</span>
+      </div>
+      {_render_outcome_funnel_svg(cov)}
+      <div class="neg-grid">
+        <div class="neg-stat">
+          <div class="neg-stat-num">{_fmt_int(no_ats)}</div>
+          <div class="neg-stat-label">Custom / Private Portals ({no_ats / max(total_audited, 1) * 100:.1f}%)</div>
+          <div class="neg-stat-desc">In-house career apps, acquired subsidiaries, or domains without a public JSON ATS feed.</div>
+        </div>
+        <div class="neg-stat">
+          <div class="neg-stat-num">{_fmt_int(blocked)}</div>
+          <div class="neg-stat-label">Anti-Bot / WAF Blocked ({blocked / max(total_audited, 1) * 100:.1f}%)</div>
+          <div class="neg-stat-desc">HTTP 403/503, Cloudflare, or Akamai challenges logged faithfully with zero bypass attempts.</div>
+        </div>
+        <div class="neg-stat">
+          <div class="neg-stat-num">{_fmt_int(unsupported)}</div>
+          <div class="neg-stat-label">Unsupported Legacy ATS ({unsupported / max(total_audited, 1) * 100:.1f}%)</div>
+          <div class="neg-stat-desc">HTML-only or JS-gated legacy suites ({_esc(legacy_breakdown)}).</div>
+        </div>
+        <div class="neg-stat">
+          <div class="neg-stat-num">{_fmt_int(zero_ai)}</div>
+          <div class="neg-stat-label">Verified ATS, 0 AI Roles ({zero_ai / max(total_audited, 1) * 100:.1f}%)</div>
+          <div class="neg-stat-desc">Public JSON ATS endpoint verified live, with zero open AI/ML/LLM requisitions at audit time.</div>
+        </div>
+      </div>
+      <p class="ethics-note">
+        <strong>Methodological note:</strong> Public JSON ATS counts represent a verified lower bound on Fortune 1000 AI hiring,
+        not a census of hidden or WAF-gated job boards. Every HTTP 403, 429, 503, or CAPTCHA interstitial is respected and recorded
+        verbatim in <code>data/fortune1000_jobs.sqlite</code> (statuses: {_esc(", ".join(f"{k}={v}" for k, v in sorted(receipt_statuses.items())))}).
+      </p>
+    </section>
+
+    <section class="panel" aria-label="Live Fortune 1000 AI Job Postings Explorer">
+      <div class="panel-header">
+        <h2 class="panel-title">Live Fortune 1000 AI Postings Explorer</h2>
+        <span class="panel-kicker" id="rowCounter">Showing {len(postings)} of {len(postings)} postings</span>
+      </div>
+
+      <div class="controls-bar">
+        <input class="input" id="searchInput" type="search" placeholder="Search title, company, location, sector, or family..." aria-label="Search postings" />
+        <select class="select" id="sectorFilter" aria-label="Filter by sector">
+          <option value="">All Sectors</option>
+          {sector_opts}
+        </select>
+        <select class="select" id="atsFilter" aria-label="Filter by ATS provider">
+          <option value="">All ATS Providers</option>
+          {ats_opts}
+        </select>
+        <select class="select" id="familyFilter" aria-label="Filter by job family">
+          <option value="">All Job Families</option>
+          {family_opts}
+        </select>
+        <select class="select" id="seniorityFilter" aria-label="Filter by seniority">
+          <option value="">All Seniorities</option>
+          {seniority_opts}
+        </select>
+        <button class="btn" id="resetBtn" type="button">Reset</button>
+      </div>
+
+      <div class="table-meta">
+        <div class="checkbox-group">
+          <label><input type="checkbox" id="onlySalary" /> Disclosed salary only</label>
+          <label><input type="checkbox" id="onlyFullJd" /> Full JD (&ge;120 chars) only</label>
+        </div>
+        <span>Click any column header to sort</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="rank">Rank</th>
+              <th data-sort="company">Company</th>
+              <th data-sort="sector">Sector</th>
+              <th data-sort="title">Role Title &amp; Location</th>
+              <th data-sort="ats">ATS</th>
+              <th data-sort="family">Job Family</th>
+              <th data-sort="seniority">Seniority</th>
+              <th data-sort="salary_mid">Base USD</th>
+              <th data-sort="jd_len">JD Len</th>
+            </tr>
+          </thead>
+          <tbody id="postingsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>fortune-1000-ai-jobs · Zero-CDN Static Build</span>
+      <span>Data: fortune1000_analytics.json + fortune1000_jobs.sqlite · Generated {_esc(generated_raw)}</span>
+    </footer>
+  </div>
+
+<script>
+(function () {{
+  const POSTINGS = {postings_json};
+  const ATS_LABELS = {ats_labels_json};
+
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("themeToggle");
+  const savedTheme = localStorage.getItem("f1000_theme");
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+  function applyTheme(theme) {{
+    root.setAttribute("data-theme", theme);
+    themeBtn.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+  }}
+
+  applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+  themeBtn.addEventListener("click", function () {{
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    localStorage.setItem("f1000_theme", next);
+    applyTheme(next);
+  }});
+
+  const searchInput = document.getElementById("searchInput");
+  const sectorFilter = document.getElementById("sectorFilter");
+  const atsFilter = document.getElementById("atsFilter");
+  const familyFilter = document.getElementById("familyFilter");
+  const seniorityFilter = document.getElementById("seniorityFilter");
+  const onlySalary = document.getElementById("onlySalary");
+  const onlyFullJd = document.getElementById("onlyFullJd");
+  const resetBtn = document.getElementById("resetBtn");
+  const tbody = document.getElementById("postingsBody");
+  const rowCounter = document.getElementById("rowCounter");
+
+  let sortKey = "rank";
+  let sortAsc = true;
+
+  function esc(str) {{
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }}
+
+  function fmtSalary(p) {{
+    if (p.salary_min && p.salary_max) {{
+      return "$" + Math.round(p.salary_min / 1000) + "k–$" + Math.round(p.salary_max / 1000) + "k";
+    }}
+    if (p.salary_min) return "$" + Math.round(p.salary_min / 1000) + "k";
+    if (p.salary_max) return "$" + Math.round(p.salary_max / 1000) + "k";
+    return "—";
+  }}
+
+  function fmtJd(len) {{
+    if (!len || len < 120) return "Title only";
+    return len.toLocaleString() + " ch";
+  }}
+
+  function safeUrl(url) {{
+    if (!url) return "";
+    return /^https?:\\/\\//i.test(url) ? url : "";
+  }}
+
+  function render() {{
+    const q = searchInput.value.trim().toLowerCase();
+    const sec = sectorFilter.value;
+    const ats = atsFilter.value;
+    const fam = familyFilter.value;
+    const sen = seniorityFilter.value;
+    const reqSal = onlySalary.checked;
+    const reqJd = onlyFullJd.checked;
+
+    const filtered = POSTINGS.filter(function (p) {{
+      if (sec && p.sector !== sec) return false;
+      if (ats && p.ats !== ats) return false;
+      if (fam && p.family !== fam) return false;
+      if (sen && p.seniority !== sen) return false;
+      if (reqSal && !p.salary_mid) return false;
+      if (reqJd && p.jd_len < 120) return false;
+      if (q) {{
+        const hay = (p.company + " " + p.title + " " + p.sector + " " + p.location + " " + p.family + " " + p.ats).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }}
+      return true;
+    }});
+
+    filtered.sort(function (a, b) {{
+      const va = a[sortKey];
+      const vb = b[sortKey];
+      if (va == null && vb == null) return 0;
+      if (va == null) return 1;
+      if (vb == null) return -1;
+      if (typeof va === "number" && typeof vb === "number") {{
+        return sortAsc ? va - vb : vb - va;
+      }}
+      return sortAsc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
+    }});
+
+    rowCounter.textContent = "Showing " + filtered.length + " of " + POSTINGS.length + " postings";
+
+    if (!filtered.length) {{
+      tbody.innerHTML = '<tr><td colspan="9" class="empty-note">No postings match the active filters.</td></tr>';
+      return;
+    }}
+
+    const htmlRows = filtered.map(function (p) {{
+      const href = safeUrl(p.url);
+      const titleHtml = href
+        ? '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(p.title) + "</a>"
+        : esc(p.title);
+      const locLine = p.location ? '<span class="subline">' + esc(p.location) + "</span>" : "";
+      const atsLabel = ATS_LABELS[p.ats] || p.ats;
+      const salText = fmtSalary(p);
+      const salBadge = p.salary_mid ? '<span class="badge badge-signal">' + esc(salText) + "</span>" : "—";
+      return (
+        "<tr>" +
+          '<td class="num">#' + p.rank + "</td>" +
+          "<td><strong>" + esc(p.company) + "</strong></td>" +
+          "<td>" + esc(p.sector) + "</td>" +
+          "<td>" + titleHtml + locLine + "</td>" +
+          '<td><span class="badge">' + esc(atsLabel) + "</span></td>" +
+          "<td>" + esc(p.family) + "</td>" +
+          "<td>" + esc(p.seniority) + "</td>" +
+          '<td class="num">' + salBadge + "</td>" +
+          '<td class="num">' + esc(fmtJd(p.jd_len)) + "</td>" +
+        "</tr>"
+      );
+    }});
+
+    tbody.innerHTML = htmlRows.join("");
+  }}
+
+  [searchInput, sectorFilter, atsFilter, familyFilter, seniorityFilter, onlySalary, onlyFullJd].forEach(function (el) {{
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  }});
+
+  resetBtn.addEventListener("click", function () {{
+    searchInput.value = "";
+    sectorFilter.value = "";
+    atsFilter.value = "";
+    familyFilter.value = "";
+    seniorityFilter.value = "";
+    onlySalary.checked = false;
+    onlyFullJd.checked = false;
+    sortKey = "rank";
+    sortAsc = true;
+    render();
+  }});
+
+  document.querySelectorAll("thead th[data-sort]").forEach(function (th) {{
+    th.addEventListener("click", function () {{
+      const key = th.getAttribute("data-sort");
+      if (sortKey === key) {{
+        sortAsc = !sortAsc;
+      }} else {{
+        sortKey = key;
+        sortAsc = key === "rank" || key === "company" || key === "title";
+      }}
+      render();
+    }});
+  }});
+
+  render();
+}})();
+</script>
+</body>
+</html>
+"""
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(html_doc, encoding="utf-8")
+    print(f"[OK] Wrote {out_path} ({len(postings)} postings, {len(html_doc):,} bytes)")
+    return out_path
+
+
+if __name__ == "__main__":
+    build_dashboard()

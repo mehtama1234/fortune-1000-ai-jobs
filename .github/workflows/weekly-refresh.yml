@@ -1,0 +1,42 @@
+name: Weekly Fortune 1000 AI Jobs Refresh
+
+on:
+  schedule:
+    - cron: "0 15 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run full Fortune 1000 multi-ATS sweep
+        run: python scripts/run_sweep.py --start-rank 1 --end-rank 1000 --workers 12 --max-jds 12 --no-resume
+
+      - name: Recompute deterministic analytics
+        run: python scripts/analyze_corpus.py
+
+      - name: Rebuild static dashboard
+        run: python scripts/build_dashboard.py
+
+      - name: Commit and push updated data and dashboard
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fortune1000_jobs.sqlite data/fortune1000_analytics.json STATE.json docs/index.html
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(data): weekly Fortune 1000 AI hiring refresh"
+            git push
+          fi
