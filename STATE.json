@@ -1,0 +1,32 @@
+{
+  "project": "fortune-1000-ai-jobs",
+  "updated_at_utc": "2026-12-26T08:48:56.727998+00:00",
+  "range_requested": [
+    1,
+    1000
+  ],
+  "elapsed_seconds": 887.3,
+  "companies_checked": 1000,
+  "companies_with_ai_jobs": 25,
+  "total_ai_postings": 126,
+  "postings_with_full_jd": 78,
+  "by_status": {
+    "blocked_antibot": 172,
+    "indexed": 24,
+    "no_public_ats_found": 506,
+    "unsupported_ats": 173,
+    "workday_maintenance": 56,
+    "zero_ai_roles": 69
+  },
+  "by_provider": {
+    "greenhouse": 9,
+    "icims": 13,
+    "oracle_orc": 34,
+    "phenom": 55,
+    "smartrecruiters": 25,
+    "successfactors": 93,
+    "taleo": 12,
+    "unknown": 677,
+    "workday": 82
+  }
+}
