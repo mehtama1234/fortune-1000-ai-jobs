@@ -2,13 +2,13 @@
 
 Resumable, zero-dependency Python pipeline that audits **all 1,000 / 1,000 Fortune 1000 companies** across public enterprise ATS APIs (`Workday CXS`, `Oracle Recruiting Cloud`, `Greenhouse`, `Lever`, `Ashby`, `SmartRecruiters`), persists timestamped per-company receipts and deduplicated AI job postings + full JDs into SQLite, computes deterministic stack/legacy/compliance/salary analytics, and grounds a hand-written research monograph comparing **Fortune 1000 Enterprise AI** against **AI Startups**.
 
-## Snapshot Results (December 26, 2026 UTC)
+## Snapshot Results (December 26, 2026 UTC — Post-Backfill)
 
-- **Companies Audited:** `1,000 / 1,000` (100% receipt coverage in `data/fortune1000_jobs.sqlite`)
-- **Verified Public JSON ATS Boards:** `93` (`24` actively hiring AI roles + `69` verified with `0` open AI roles)
-- **Live AI Postings Collected:** `126` deduplicated postings (`78` with full job descriptions)
+- **Companies Audited:** `1,000 / 1,000` (100% receipt coverage in `data/fortune1000_jobs.sqlite`, `0` remaining in `workday_maintenance`)
+- **Verified Public JSON ATS Boards:** `95` (`25` actively hiring AI roles + `70` verified with `0` open AI roles)
+- **Live AI Postings Collected:** `129` deduplicated postings (`80` with full job descriptions)
 - **Disclosed Base Salary Median Midpoint:** **\$209,080** (`n = 34`, IQR \$169,235–\$220,764; `JF05 · Inference, Serving & AI Platform` median **\$246,150**)
-- **Transparent Negative Evidence:** `56` confirmed Workday `wd1`/`wd5` tenants in scheduled Saturday maintenance (`workday_maintenance`), `173` unsupported legacy ATS portals (`93` SuccessFactors, `55` Phenom, `13` iCIMS, `12` Taleo), `172` anti-bot/WAF-blocked portals (`403`/`503` respected with zero bypass), and `506` custom/acquired/private portals (`no_public_ats_found`).
+- **Transparent Negative Evidence:** `174` unsupported legacy ATS portals (`93` SuccessFactors, `56` Phenom, `13` iCIMS, `12` Taleo), `188` anti-bot/WAF-blocked portals (`403`/`503` respected with zero bypass), and `543` custom/acquired/private portals (`no_public_ats_found`).
 
 ## Key Artifacts
 

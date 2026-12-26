@@ -1,34 +1,34 @@
 {
   "schema": "fortune1000.analytics.v1",
-  "generated_at_utc": "2026-12-26T08:53:34.101564+00:00",
+  "generated_at_utc": "2026-12-26T18:28:51.845653+00:00",
   "coverage": {
     "total_companies_audited": 1000,
-    "companies_with_verified_public_ats": 93,
-    "companies_with_ai_postings": 24,
-    "companies_zero_ai_roles": 69,
-    "companies_workday_maintenance": 56,
-    "companies_blocked_antibot": 172,
-    "companies_unsupported_ats": 173,
-    "companies_no_public_ats_found": 506,
+    "companies_with_verified_public_ats": 95,
+    "companies_with_ai_postings": 25,
+    "companies_zero_ai_roles": 70,
+    "companies_workday_maintenance": 0,
+    "companies_blocked_antibot": 188,
+    "companies_unsupported_ats": 174,
+    "companies_no_public_ats_found": 543,
     "companies_http_error": 0,
-    "total_ai_postings": 126,
-    "postings_with_full_jd": 78
+    "total_ai_postings": 129,
+    "postings_with_full_jd": 80
   },
   "by_ats_provider": {
-    "unknown": 677,
+    "unknown": 727,
     "successfactors": 93,
-    "workday": 82,
-    "phenom": 55,
+    "phenom": 56,
     "oracle_orc": 34,
-    "smartrecruiters": 25,
+    "workday": 30,
+    "smartrecruiters": 26,
     "icims": 13,
     "taleo": 12,
     "greenhouse": 9
   },
   "by_job_family": {
-    "JF03 \u00b7 Applied AI, RAG & Data Science": 85,
+    "JF03 \u00b7 Applied AI, RAG & Data Science": 86,
+    "JF05 \u00b7 Inference, Serving & AI Platform": 12,
     "JF04 \u00b7 Agents & Autonomous Coding": 12,
-    "JF05 \u00b7 Inference, Serving & AI Platform": 10,
     "JF01 \u00b7 Frontier Research & Pre-Training": 5,
     "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM": 5,
     "JF08 \u00b7 Robotics & Physical AI": 3,
@@ -38,41 +38,41 @@
     "JF10 \u00b7 Clinical, Bio & Regulated AI": 1
   },
   "by_seniority": {
-    "Mid / IC": 44,
-    "Senior": 42,
+    "Mid / IC": 46,
+    "Senior": 43,
     "Staff / Principal / Lead": 28,
     "Exec / VP / Director": 7,
     "Intern / Entry": 5
   },
   "by_work_mode": {
-    "Unspecified": 122,
+    "Unspecified": 125,
     "Hybrid": 3,
     "Remote": 1
   },
   "cloud_ai_stack_mentions": {
-    "Azure / Azure OpenAI": 27,
+    "Azure / Azure OpenAI": 29,
+    "GCP / Vertex AI": 23,
     "PyTorch": 23,
-    "GCP / Vertex AI": 22,
-    "AWS / Bedrock": 21,
-    "RAG / Vector Search": 19,
+    "AWS / Bedrock": 22,
+    "RAG / Vector Search": 20,
     "TensorFlow / JAX": 14,
+    "LangChain / LangGraph / MCP": 11,
     "Hugging Face": 11,
-    "LangChain / LangGraph / MCP": 10,
-    "Kubernetes / Docker": 9,
-    "Databricks": 8,
+    "Kubernetes / Docker": 10,
+    "Databricks": 9,
     "CUDA / Triton Kernels": 8,
     "Fine-Tuning / LoRA / RLHF": 5,
-    "OpenAI / GPT": 3,
+    "OpenAI / GPT": 4,
     "Snowflake": 3,
     "Anthropic / Claude": 2,
     "vLLM / SGLang / TensorRT": 1
   },
   "legacy_enterprise_mentions": {
     "Salesforce": 11,
+    "SAP / S4HANA": 4,
     "Kafka / Spark / Airflow": 4,
-    "SAP / S4HANA": 3,
+    "ServiceNow": 3,
     "SharePoint / M365": 3,
-    "ServiceNow": 2,
     "SCADA / PLC / OT": 1,
     "Epic / HL7 / FHIR": 1
   },
@@ -228,6 +228,13 @@
       "ai_postings": 2
     },
     {
+      "rank": 469,
+      "company": "Clorox",
+      "sector": "Household Products",
+      "ats_provider": "workday",
+      "ai_postings": 2
+    },
+    {
       "rank": 493,
       "company": "Insight Enterprises",
       "sector": "Wholesalers",
@@ -281,6 +288,13 @@
       "company": "Oceaneering International",
       "sector": "Energy",
       "ats_provider": "oracle_orc",
+      "ai_postings": 1
+    },
+    {
+      "rank": 688,
+      "company": "Cooper Tire & Rubber",
+      "sector": "Motor Vehicles & Parts",
+      "ats_provider": "workday",
       "ai_postings": 1
     },
     {
@@ -586,16 +600,55 @@
     },
     "Household Products": {
       "total_f1000_companies": 25,
-      "public_ats_verified_companies": 2,
-      "ai_postings": 0,
-      "top_job_families": [],
-      "top_cloud_ai_stacks": [],
-      "top_legacy_systems": [],
+      "public_ats_verified_companies": 3,
+      "ai_postings": 2,
+      "top_job_families": [
+        [
+          "JF05 \u00b7 Inference, Serving & AI Platform",
+          2
+        ]
+      ],
+      "top_cloud_ai_stacks": [
+        [
+          "Azure / Azure OpenAI",
+          2
+        ],
+        [
+          "AWS / Bedrock",
+          1
+        ],
+        [
+          "GCP / Vertex AI",
+          1
+        ],
+        [
+          "OpenAI / GPT",
+          1
+        ],
+        [
+          "RAG / Vector Search",
+          1
+        ],
+        [
+          "Kubernetes / Docker",
+          1
+        ]
+      ],
+      "top_legacy_systems": [
+        [
+          "SAP / S4HANA",
+          1
+        ],
+        [
+          "ServiceNow",
+          1
+        ]
+      ],
       "top_compliance_mandates": []
     },
     "Industrials": {
       "total_f1000_companies": 46,
-      "public_ats_verified_companies": 5,
+      "public_ats_verified_companies": 6,
       "ai_postings": 17,
       "top_job_families": [
         [
@@ -637,11 +690,11 @@
     "Motor Vehicles & Parts": {
       "total_f1000_companies": 25,
       "public_ats_verified_companies": 2,
-      "ai_postings": 9,
+      "ai_postings": 10,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          9
+          10
         ]
       ],
       "top_cloud_ai_stacks": [
