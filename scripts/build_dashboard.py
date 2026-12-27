@@ -1116,6 +1116,8 @@ def build_dashboard(
   }}
 
   .btn {{
+    display: inline-flex;
+    align-items: center;
     font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
@@ -1125,12 +1127,14 @@ def build_dashboard(
     background: var(--surface);
     color: var(--ink);
     cursor: pointer;
+    text-decoration: none;
     transition: border-color 0.15s ease, background 0.15s ease;
   }}
 
   .btn:hover {{
     border-color: var(--accent);
     background: var(--surface-alt);
+    text-decoration: none;
   }}
 
   /* KPI Strip */
@@ -1992,6 +1996,7 @@ def build_dashboard(
       </div>
       <div class="masthead-controls">
         <span class="pill"><span class="pill-dot"></span>Snapshot {_esc(generated_date)} UTC</span>
+        <a class="btn" href="briefing.html">Executive Briefing</a>
         <button class="btn" id="themeToggle" type="button" aria-label="Toggle light or dark theme">Dark Mode</button>
       </div>
     </header>

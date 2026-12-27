@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Executive Briefing — Fortune 1000 AI Hiring Audit | Signal Desk</title>
+<meta name="description" content="Print-ready C-Suite and VP Engineering executive briefing grounded in the 1,000-company Fortune 1000 multi-ATS AI hiring audit." />
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --surface-alt: #f0ede6;
+    --ink: #14171f;
+    --ink-muted: #525968;
+    --border: #ddd8cc;
+    --border-strong: #bdb6a7;
+    --accent: #0f766e;
+    --accent-soft: rgba(15, 118, 110, 0.12);
+    --signal: #c2410c;
+    --signal-soft: rgba(194, 65, 12, 0.12);
+    --blue: #0369a1;
+    --amber: #b45309;
+    --danger: #b91c1c;
+    --shadow: 0 1px 2px rgba(20, 23, 31, 0.05), 0 6px 20px rgba(20, 23, 31, 0.04);
+    --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0c0f14;
+    --surface: #141922;
+    --surface-alt: #1b2230;
+    --ink: #eceae4;
+    --ink-muted: #98a2b3;
+    --border: #252e3d;
+    --border-strong: #374357;
+    --accent: #2dd4bf;
+    --accent-soft: rgba(45, 212, 191, 0.14);
+    --signal: #fb923c;
+    --signal-soft: rgba(251, 146, 60, 0.14);
+    --blue: #38bdf8;
+    --amber: #f59e0b;
+    --danger: #f87171;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px 20px 56px;
+  }
+
+  .masthead {
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 16px 0 18px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--signal);
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  .masthead h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 6px;
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle {
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+    max-width: 680px;
+    margin: 0;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .btn:hover {
+    border-color: var(--accent);
+    background: var(--surface-alt);
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  [data-theme="dark"] .btn-primary {
+    color: #0c0f14;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.92;
+    background: var(--accent);
+  }
+
+  .callout {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--signal);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    font-size: 0.93rem;
+    box-shadow: var(--shadow);
+  }
+
+  .callout strong { color: var(--ink); }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  @media (max-width: 960px) {
+    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .kpi.kpi-signal { border-top-color: var(--signal); }
+  .kpi.kpi-blue { border-top-color: var(--blue); }
+
+  .kpi-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+
+  .kpi-val {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--ink-muted);
+    line-height: 1.3;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+
+  .panel-title {
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .panel-kicker {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 860px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  .grid-2 .panel, .grid-3 .panel { margin-bottom: 0; }
+
+  .bar-row { margin-bottom: 8px; }
+  .bar-row:last-child { margin-bottom: 0; }
+
+  .bar-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    margin-bottom: 3px;
+  }
+
+  .bar-note {
+    color: var(--ink-muted);
+    font-family: var(--font-sans);
+    font-size: 11px;
+  }
+
+  .bar-track {
+    height: 7px;
+    background: var(--surface-alt);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .bar-fill { height: 100%; border-radius: 4px; }
+  .bar-accent { background: var(--accent); }
+  .bar-signal { background: var(--signal); }
+  .bar-blue { background: var(--blue); }
+
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .badge-signal {
+    background: var(--signal-soft);
+    color: var(--signal);
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .prose {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin: 0 0 10px;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  thead th {
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    background: var(--surface-alt);
+    padding: 7px 9px;
+    border-bottom: 1px solid var(--border-strong);
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 6px 9px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  .stacked-svg {
+    width: 100%;
+    height: 24px;
+    border-radius: 4px;
+    display: block;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .blind-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  @media (max-width: 780px) {
+    .blind-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .blind-card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 11px;
+  }
+
+  .blind-num {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .blind-lbl {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin: 2px 0 4px;
+  }
+
+  .blind-desc {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    line-height: 1.35;
+  }
+
+  .plan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  @media (max-width: 820px) {
+    .plan-grid { grid-template-columns: 1fr; }
+  }
+
+  .plan-card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+
+  .plan-card.plan-mid { border-top-color: var(--blue); }
+  .plan-card.plan-late { border-top-color: var(--signal); }
+
+  .plan-phase {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+
+  .plan-title {
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+
+  .plan-list {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  .plan-list li { margin-bottom: 5px; }
+  .plan-list li:last-child { margin-bottom: 0; }
+
+  .footer {
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-strong);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  .page-break {
+    margin-top: 0;
+  }
+
+  /* 2-Page Print / PDF Stylesheet */
+  @page {
+    size: letter;
+    margin: 0.42in 0.48in;
+  }
+
+  @media print {
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body, [data-theme="dark"] {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-alt: #f5f4f0;
+      --ink: #111418;
+      --ink-muted: #454c59;
+      --border: #d5d1c7;
+      --border-strong: #9e988c;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --signal: #c2410c;
+      --signal-soft: #fcece4;
+      --blue: #0369a1;
+      --shadow: none;
+      background: #ffffff !important;
+      color: #111418 !important;
+      font-size: 11px;
+      line-height: 1.38;
+    }
+
+    .no-print { display: none !important; }
+
+    .container {
+      max-width: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .masthead {
+      padding: 6px 0 8px;
+      margin-bottom: 10px;
+    }
+
+    .masthead h1 { font-size: 1.45rem; margin-bottom: 3px; }
+    .subtitle { font-size: 0.8rem; max-width: none; }
+
+    .callout {
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      box-shadow: none;
+    }
+
+    .kpi-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .kpi { padding: 7px 9px; box-shadow: none; }
+    .kpi-val { font-size: 1.15rem; }
+    .kpi-sub { font-size: 9.5px; }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .panel {
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      box-shadow: none;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .panel-header { padding-bottom: 5px; margin-bottom: 8px; }
+    .panel-title { font-size: 0.94rem; }
+
+    .bar-head { font-size: 10.5px; margin-bottom: 2px; }
+    .bar-row { margin-bottom: 5px; }
+    .bar-track { height: 5px; }
+
+    table { font-size: 10px; }
+    thead th { padding: 4px 6px; font-size: 9px; }
+    tbody td { padding: 4px 6px; }
+
+    .blind-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 7px;
+      margin-bottom: 7px;
+    }
+    .blind-card { padding: 6px 8px; }
+    .blind-num { font-size: 1.05rem; }
+    .blind-desc { font-size: 9.5px; }
+
+    .plan-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 8px;
+    }
+    .plan-card { padding: 8px 10px; }
+    .plan-title { font-size: 0.86rem; margin-bottom: 5px; }
+    .plan-list { font-size: 10px; line-height: 1.35; }
+
+    .page-break {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    .footer {
+      margin-top: 10px;
+      padding-top: 6px;
+      font-size: 9.5px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="masthead">
+      <div>
+        <div class="eyebrow">Signal Desk · C-Suite &amp; VP Engineering Briefing · 2026-12-26 UTC</div>
+        <h1>Fortune 1000 AI Hiring — Executive Briefing</h1>
+        <p class="subtitle">
+          Board-ready synthesis of our deterministic 1,000-company multi-ATS audit: live compensation benchmarks,
+          multi-cloud parity, legacy ERP integration tax, high-signal sectors, and honest blind-spot boundaries.
+        </p>
+      </div>
+      <div class="controls no-print">
+        <a class="btn" href="index.html">&larr; Live Dashboard</a>
+        <button class="btn btn-primary" id="printBtn" type="button">Print / Save as PDF</button>
+        <button class="btn" id="themeToggle" type="button" aria-label="Toggle light or dark theme">Dark Mode</button>
+      </div>
+    </header>
+
+    <div class="callout">
+      <strong>Bottom Line:</strong> Fortune 1000 AI hiring is dominated by senior production builders
+      (<strong>78/129</strong> roles, <strong>60.5%</strong> overall /
+      <strong>62.9%</strong> of non-entry roles) at a <strong>$209,080</strong>
+      median USD base — rising to <strong>$246,150</strong> for <code>JF05</code> Inference &amp; AI Platform leads.
+      Three-cloud parity (Azure 29, GCP 23, AWS 22) and legacy ERP hooks
+      (Salesforce 11, SAP 4, ServiceNow 3, SharePoint 3)
+      make platform integration — not model access — the primary execution bottleneck.
+    </div>
+
+    <section class="kpi-grid" aria-label="Headline Audit Metrics">
+      <div class="kpi">
+        <div class="kpi-label">F1000 Audited</div>
+        <div class="kpi-val">1,000</div>
+        <div class="kpi-sub">100% SQLite receipt ledger</div>
+      </div>
+      <div class="kpi kpi-blue">
+        <div class="kpi-label">Verified Public ATS</div>
+        <div class="kpi-val">95</div>
+        <div class="kpi-sub">25 hiring AI · 70 at 0 roles</div>
+      </div>
+      <div class="kpi kpi-signal">
+        <div class="kpi-label">Live AI Postings</div>
+        <div class="kpi-val">129</div>
+        <div class="kpi-sub">86 in JF03 Applied AI (67%)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Full JDs Parsed</div>
+        <div class="kpi-val">80</div>
+        <div class="kpi-sub">62.0% full text extracted</div>
+      </div>
+      <div class="kpi kpi-signal">
+        <div class="kpi-label">Median USD Base</div>
+        <div class="kpi-val">$209,080</div>
+        <div class="kpi-sub">n=34 · IQR $169,235–$220,764</div>
+      </div>
+      <div class="kpi kpi-blue">
+        <div class="kpi-label">JF05 Platform Median</div>
+        <div class="kpi-val">$246,150</div>
+        <div class="kpi-sub">+$37,070 (+17.7%) premium</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Build versus Buy Reality">
+      <div class="panel-header">
+        <h2 class="panel-title">1. Build-vs.-Buy Reality: Seniority Skew &amp; The Integration Tax</h2>
+        <span class="panel-kicker">80 Full JDs · 129 Postings</span>
+      </div>
+      <p class="prose">
+        Enterprises are not staffing junior experimentation pods (only <strong>5</strong> Intern/Entry roles across the entire corpus).
+        Instead, demand clusters in Senior, Staff, and Director+ engineers who can wire multi-cloud inference into legacy systems of record under strict regulatory controls.
+      </p>
+      <div class="grid-3">
+        <div>
+          <div class="kpi-label" style="margin-bottom:6px;">3-Cloud Parity &amp; Core AI Stack</div>
+          <div class="bar-row"><div class="bar-head"><span>Azure / Azure OpenAI</span><span class="num">29</span></div><div class="bar-track"><div class="bar-fill bar-accent" style="width:100.0%"></div></div></div>
+<div class="bar-row"><div class="bar-head"><span>GCP / Vertex AI</span><span class="num">23</span></div><div class="bar-track"><div class="bar-fill bar-accent" style="width:79.3%"></div></div></div>
+<div class="bar-row"><div class="bar-head"><span>PyTorch</span><span class="num">23</span></div><div class="bar-track"><div class="bar-fill bar-accent" style="width:79.3%"></div></div></div>
+<div class="bar-row"><div class="bar-head"><span>AWS / Bedrock</span><span class="num">22</span></div><div class="bar-track"><div class="bar-fill bar-accent" style="width:75.9%"></div></div></div>
+<div class="bar-row"><div class="bar-head"><span>RAG / Vector Search</span><span class="num">20</span></div><div class="bar-track"><div class="bar-fill bar-accent" style="width:69.0%"></div></div></div>
+        </div>
+        <div>
+          <div class="kpi-label" style="margin-bottom:6px;">Legacy ERP Integration Tax</div>
+          <div class="bar-row"><div class="bar-head"><span>Salesforce</span><span class="num">11</span></div><div class="bar-track"><div class="bar-fill bar-signal" style="width:100.0%"></div></div></div>
+<div class="bar-row"><div class="bar-head"><span>SAP / S4HANA</span><span class="num">4</span></div><div class="bar-track"><div class="bar-fill bar-signal" style="width:36.4%"></div></div></div>
+<div class="bar-row"><div class="bar-head"><span>Kafka / Spark / Airflow</span><span class="num">4</span></div><div class="bar-track"><div class="bar-fill bar-signal" style="width:36.4%"></div></div></div>
+<div class="bar-row"><div class="bar-head"><span>ServiceNow</span><span class="num">3</span></div><div class="bar-track"><div class="bar-fill bar-signal" style="width:27.3%"></div></div></div>
+<div class="bar-row"><div class="bar-head"><span>SharePoint / M365</span><span class="num">3</span></div><div class="bar-track"><div class="bar-fill bar-signal" style="width:27.3%"></div></div></div>
+        </div>
+        <div>
+          <div class="kpi-label" style="margin-bottom:6px;">Seniority Distribution (60.5% Sr+)</div>
+          <div class="bar-row"><div class="bar-head"><span>Senior</span><span class="num">43<span class="bar-note"> (33%)</span></span></div><div class="bar-track"><div class="bar-fill bar-blue" style="width:93.5%"></div></div></div>
+<div class="bar-row"><div class="bar-head"><span>Mid / IC</span><span class="num">46<span class="bar-note"> (36%)</span></span></div><div class="bar-track"><div class="bar-fill bar-blue" style="width:100.0%"></div></div></div>
+<div class="bar-row"><div class="bar-head"><span>Staff / Principal / Lead</span><span class="num">28<span class="bar-note"> (22%)</span></span></div><div class="bar-track"><div class="bar-fill bar-blue" style="width:60.9%"></div></div></div>
+<div class="bar-row"><div class="bar-head"><span>Exec / VP / Director</span><span class="num">7<span class="bar-note"> (5%)</span></span></div><div class="bar-track"><div class="bar-fill bar-blue" style="width:15.2%"></div></div></div>
+<div class="bar-row"><div class="bar-head"><span>Intern / Entry</span><span class="num">5<span class="bar-note"> (4%)</span></span></div><div class="bar-track"><div class="bar-fill bar-blue" style="width:10.9%"></div></div></div>
+        </div>
+      </div>
+      <div class="badge-row" aria-label="Top Compliance Mandates">
+        <span class="kpi-label" style="margin:3px 4px 0 0;">Compliance Surface:</span>
+        <span class="badge badge-signal">GDPR / CCPA / Privacy: 14</span> <span class="badge badge-signal">FedRAMP / Clearance / CMMC: 12</span> <span class="badge badge-signal">FDA / 21 CFR Part 11 / GxP: 2</span> <span class="badge badge-signal">HIPAA / PHI: 1</span> <span class="badge badge-signal">SR 11-7 / Model Risk: 1</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Honest Blind-Spot Accounting">
+      <div class="panel-header">
+        <h2 class="panel-title">2. Honest Blind-Spot Accounting (All 1,000 Enterprises)</h2>
+        <span class="panel-kicker">Verified Lower Bound · Zero WAF Bypass</span>
+      </div>
+      <svg class="stacked-svg" viewBox="0 0 1000 24" preserveAspectRatio="none" role="img" aria-label="1,000 Fortune 1000 company audit coverage breakdown"><rect x="0.00" y="0" width="25.00" height="24" fill="#0f766e"><title>Hiring AI: 25 (2.5%)</title></rect><rect x="25.00" y="0" width="70.00" height="24" fill="#0369a1"><title>Verified ATS (0 AI): 70 (7.0%)</title></rect><rect x="95.00" y="0" width="174.00" height="24" fill="#b45309"><title>Unsupported Legacy ATS: 174 (17.4%)</title></rect><rect x="269.00" y="0" width="188.00" height="24" fill="#b91c1c"><title>WAF / Anti-Bot Blocked: 188 (18.8%)</title></rect><rect x="457.00" y="0" width="543.00" height="24" fill="#64748b"><title>Custom / Private Portals: 543 (54.3%)</title></rect></svg>
+      <div class="blind-grid">
+        <div class="blind-card">
+          <div class="blind-num">543</div>
+          <div class="blind-lbl">Custom / Private Portals (54.3%)</div>
+          <div class="blind-desc">In-house career portals or subsidiaries with no public JSON ATS endpoint.</div>
+        </div>
+        <div class="blind-card">
+          <div class="blind-num">188</div>
+          <div class="blind-lbl">WAF / Anti-Bot Blocked (18.8%)</div>
+          <div class="blind-desc">HTTP 403/503, Cloudflare, or Akamai walls respected without bypass.</div>
+        </div>
+        <div class="blind-card">
+          <div class="blind-num">174</div>
+          <div class="blind-lbl">Unsupported Legacy ATS (17.4%)</div>
+          <div class="blind-desc">SAP SuccessFactors (93), Phenom People (56), iCIMS (13), Oracle Taleo (12).</div>
+        </div>
+        <div class="blind-card">
+          <div class="blind-num">95</div>
+          <div class="blind-lbl">Verified Public ATS (9.5%)</div>
+          <div class="blind-desc">25 actively hiring AI (129 roles); 70 verified with 0 AI roles.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-break"></div>
+
+    <div class="grid-2">
+      <section class="panel" aria-label="Top High-Signal Sectors">
+        <div class="panel-header">
+          <h2 class="panel-title">3. Top High-Signal Sectors (7 of 21)</h2>
+          <span class="panel-kicker">High Signal=7 · Emerging=6 · Opaque=8</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sector</th>
+                <th>F1000</th>
+                <th>Verified ATS</th>
+                <th>AI Roles</th>
+                <th>Dominant Stack</th>
+                <th>Proof Repo</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><strong>Financials</strong></td><td class="num">137</td><td class="num">11 (8.0%)</td><td class="num"><strong>28</strong></td><td>AWS / Bedrock, Azure / Azure OpenAI, GCP / Vertex AI</td><td><span class="badge">trustplane-firewall</span></td></tr><tr><td><strong>Wholesalers</strong></td><td class="num">44</td><td class="num">6 (13.6%)</td><td class="num"><strong>17</strong></td><td>Azure / Azure OpenAI, RAG / Vector Search, Databricks</td><td><span class="badge">ai-platform-mesh</span></td></tr><tr><td><strong>Industrials</strong></td><td class="num">46</td><td class="num">6 (13.0%)</td><td class="num"><strong>17</strong></td><td>RAG / Vector Search</td><td><span class="badge">vericite-rag</span></td></tr><tr><td><strong>Health Care</strong></td><td class="num">69</td><td class="num">6 (8.7%)</td><td class="num"><strong>16</strong></td><td>PyTorch, TensorFlow / JAX, Azure / Azure OpenAI</td><td><span class="badge">clinical-audit-workbench</span></td></tr><tr><td><strong>Technology</strong></td><td class="num">92</td><td class="num">4 (4.3%)</td><td class="num"><strong>13</strong></td><td>PyTorch, Fine-Tuning / LoRA / RLHF, TensorFlow / JAX</td><td><span class="badge">dataforge-align</span></td></tr><tr><td><strong>Chemicals</strong></td><td class="num">34</td><td class="num">7 (20.6%)</td><td class="num"><strong>10</strong></td><td>AWS / Bedrock, Azure / Azure OpenAI, LangChain / LangGraph / MCP</td><td><span class="badge">trustplane-firewall</span></td></tr><tr><td><strong>Motor Vehicles &amp; Parts</strong></td><td class="num">25</td><td class="num">2 (8.0%)</td><td class="num"><strong>10</strong></td><td>GCP / Vertex AI, LangChain / LangGraph / MCP, RAG / Vector Search</td><td><span class="badge">ai-platform-mesh</span></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Top Hiring Enterprises">
+        <div class="panel-header">
+          <h2 class="panel-title">4. Top Hiring Enterprises (Top 10)</h2>
+          <span class="panel-kicker">Verified Public ATS</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Enterprise</th>
+                <th>Sector</th>
+                <th>ATS</th>
+                <th>AI Roles</th>
+              </tr>
+            </thead>
+            <tbody><tr><td class="num">#126</td><td><strong>Capital One Financial</strong></td><td>Financials</td><td>Workday CXS</td><td class="num"><strong>16</strong></td></tr><tr><td class="num">#11</td><td><strong>McKesson</strong></td><td>Wholesalers</td><td>Workday CXS</td><td class="num"><strong>15</strong></td></tr><tr><td class="num">#745</td><td><strong>Varian Medical Systems</strong></td><td>Health Care</td><td>Workday CXS</td><td class="num"><strong>14</strong></td></tr><tr><td class="num">#215</td><td><strong>Chubb</strong></td><td>Financials</td><td>Oracle Recruiting Cloud</td><td class="num"><strong>11</strong></td></tr><tr><td class="num">#197</td><td><strong>Monsanto</strong></td><td>Chemicals</td><td>Workday CXS</td><td class="num"><strong>10</strong></td></tr><tr><td class="num">#483</td><td><strong>salesforce.com</strong></td><td>Technology</td><td>Workday CXS</td><td class="num"><strong>10</strong></td></tr><tr><td class="num">#9</td><td><strong>Ford Motor</strong></td><td>Motor Vehicles &amp; Parts</td><td>Oracle Recruiting Cloud</td><td class="num"><strong>9</strong></td></tr><tr><td class="num">#74</td><td><strong>Honeywell International</strong></td><td>Industrials</td><td>Oracle Recruiting Cloud</td><td class="num"><strong>9</strong></td></tr><tr><td class="num">#154</td><td><strong>Cummins</strong></td><td>Industrials</td><td>Oracle Recruiting Cloud</td><td class="num"><strong>6</strong></td></tr><tr><td class="num">#127</td><td><strong>National Oilwell Varco</strong></td><td>Energy</td><td>Oracle Recruiting Cloud</td><td class="num"><strong>3</strong></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" aria-label="90-Day Executive Action Plan">
+      <div class="panel-header">
+        <h2 class="panel-title">5. 90-Day Hiring &amp; Architecture Action Plan</h2>
+        <span class="panel-kicker">For C-Suite &amp; VP Engineering</span>
+      </div>
+      <div class="plan-grid">
+        <div class="plan-card">
+          <div class="plan-phase">Days 1–30 · Audit &amp; Anchor</div>
+          <h3 class="plan-title">Price Talent &amp; Map the Integration Tax</h3>
+          <ul class="plan-list">
+            <li>Inventory ERP read/write boundaries (Salesforce, SAP, ServiceNow, SharePoint) and compliance gates (GDPR/CCPA, FedRAMP, SR 11-7, HIPAA) before approving vendor pilots.</li>
+            <li>Benchmark req bands to live Fortune 1000 disclosures: <strong>$209,080</strong> overall median and <strong>$246,150</strong> for <code>JF05</code> Platform/Inference leads.</li>
+          </ul>
+        </div>
+        <div class="plan-card plan-mid">
+          <div class="plan-phase">Days 31–60 · Platform Spine</div>
+          <h3 class="plan-title">Hire JF05 Platform Before JF03 Volume</h3>
+          <ul class="plan-list">
+            <li>Staff a lean Staff/Principal platform core to own serving, evaluation harnesses, PII redaction, and cost telemetry before scaling applied RAG headcount.</li>
+            <li>Standardize on an OpenAI-compatible gateway and containerized serving so workloads stay portable across Azure (29), GCP (23), and AWS (22).</li>
+          </ul>
+        </div>
+        <div class="plan-card plan-late">
+          <div class="plan-phase">Days 61–90 · Ship &amp; Govern</div>
+          <h3 class="plan-title">Deploy One Governed ERP Workflow</h3>
+          <ul class="plan-list">
+            <li>Ship one production workflow with grounded citations, ERP-inherited RBAC, and deterministic audit trails ready for model-risk sign-off.</li>
+            <li>Track peer sector hiring velocity and stack shifts quarterly via the <a href="index.html">Live Dashboard</a> and SHA-256 verified CSV/Atom feeds.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Signal Desk · Fortune 1000 AI Jobs Audit (2026-12-26 UTC)</span>
+      <span>Zero External CDNs · Deterministic Data · <a href="index.html">Return to Interactive Dashboard</a></span>
+    </footer>
+  </div>
+
+<script>
+(function() {
+  const root = document.documentElement;
+  const toggleBtn = document.getElementById("themeToggle");
+  const printBtn = document.getElementById("printBtn");
+
+  const savedTheme = localStorage.getItem("f1000-theme");
+  if (savedTheme === "dark") {
+    root.setAttribute("data-theme", "dark");
+    toggleBtn.textContent = "Light Mode";
+  }
+
+  toggleBtn.addEventListener("click", function() {
+    const isDark = root.getAttribute("data-theme") === "dark";
+    if (isDark) {
+      root.removeAttribute("data-theme");
+      localStorage.setItem("f1000-theme", "light");
+      toggleBtn.textContent = "Dark Mode";
+    } else {
+      root.setAttribute("data-theme", "dark");
+      localStorage.setItem("f1000-theme", "dark");
+      toggleBtn.textContent = "Light Mode";
+    }
+  });
+
+  printBtn.addEventListener("click", function() {
+    window.print();
+  });
+})();
+</script>
+</body>
+</html>

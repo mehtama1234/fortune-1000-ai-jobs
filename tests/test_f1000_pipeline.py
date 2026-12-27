@@ -535,3 +535,44 @@ def test_public_feeds_csv_json_and_manifest_checksums() -> None:
             assert entry["row_count"] == 1000
         elif entry["filename"] in ("fortune1000_ai_postings.csv", "fortune1000_ai_jobs_feed.xml"):
             assert entry["row_count"] == expected_postings
+
+
+def test_executive_briefing_artifacts_and_dashboard_link() -> None:
+    brief_html_path = REPO_ROOT / "docs" / "briefing.html"
+    brief_md_path = REPO_ROOT / "reports" / "EXECUTIVE_BRIEFING.md"
+    dash_path = REPO_ROOT / "docs" / "index.html"
+
+    assert brief_html_path.is_file(), "Executive briefing docs/briefing.html must exist"
+    assert brief_md_path.is_file(), "Executive briefing reports/EXECUTIVE_BRIEFING.md must exist"
+    assert dash_path.is_file(), "Dashboard docs/index.html must exist"
+
+    brief_html = brief_html_path.read_text(encoding="utf-8")
+    brief_md = brief_md_path.read_text(encoding="utf-8")
+    dash_html = dash_path.read_text(encoding="utf-8")
+
+    html_lower = brief_html.lower()
+    md_lower = brief_md.lower()
+
+    # Zero external CDNs
+    assert '<script src="http' not in html_lower
+    assert '<link href="http' not in html_lower
+
+    # Print / PDF stylesheet & interactive controls
+    assert "@media print" in brief_html
+    assert "Print / Save as PDF" in brief_html
+    assert 'href="index.html"' in brief_html
+    assert 'id="themeToggle"' in brief_html
+
+    # Exact headline metrics in both HTML and Markdown
+    for metric in ("1,000", "95", "129", "80", "$209,080", "$246,150", "174", "188", "543"):
+        assert metric in brief_html, f"Metric {metric} missing from docs/briefing.html"
+        assert metric in brief_md, f"Metric {metric} missing from reports/EXECUTIVE_BRIEFING.md"
+
+    # Zero banned cliches in both HTML and Markdown
+    for cliche in ("revolutionary", "paradigm shift", "state-of-the-art", "holistic", "unlocks", "seamless"):
+        assert cliche not in html_lower, f"Banned cliche found in docs/briefing.html: {cliche}"
+        assert cliche not in md_lower, f"Banned cliche found in reports/EXECUTIVE_BRIEFING.md: {cliche}"
+
+    # Dashboard links to briefing.html
+    assert 'href="briefing.html"' in dash_html
+    assert "Executive Briefing" in dash_html
