@@ -1,0 +1,1428 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Fortune 1000 Live AI Jobs Feed</title>
+  <subtitle>Live deduplicated AI, ML, and LLM job postings audited across public JSON ATS endpoints of the Fortune 1000.</subtitle>
+  <id>https://mehta-rohan.github.io/fortune-1000-ai-jobs/exports/fortune1000_ai_jobs_feed.xml</id>
+  <link href="https://mehta-rohan.github.io/fortune-1000-ai-jobs/exports/fortune1000_ai_jobs_feed.xml" rel="self" type="application/atom+xml" />
+  <link href="https://mehta-rohan.github.io/fortune-1000-ai-jobs/" rel="alternate" type="text/html" />
+  <updated>2026-12-26T18:28:51Z</updated>
+  <entry>
+    <title>AI Product Designer — Ford Motor</title>
+    <link href="https://efds.fa.em5.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:f617e8e73570be8a9096301c73839790</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>Ford Motor (Rank #9)</name>
+    </author>
+    <category term="Motor Vehicles &amp; Parts" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: Dearborn, MI, United States</summary>
+  </entry>
+  <entry>
+    <title>Cybersecurity AI Engineer — Ford Motor</title>
+    <link href="https://efds.fa.em5.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:b6674fb21379d96e72fb44eeac4484d5</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>Ford Motor (Rank #9)</name>
+    </author>
+    <category term="Motor Vehicles &amp; Parts" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: Allen Park, MI, United States</summary>
+  </entry>
+  <entry>
+    <title>Data Scientist — Ford Motor</title>
+    <link href="https://efds.fa.em5.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:ca8eb605c502868ed083e9636bf82bce</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>Ford Motor (Rank #9)</name>
+    </author>
+    <category term="Motor Vehicles &amp; Parts" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: Dearborn, MI, United States</summary>
+  </entry>
+  <entry>
+    <title>Data Scientist — Ford Motor</title>
+    <link href="https://efds.fa.em5.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:85f67273f1e64ad593138e81ec08e9a9</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>Ford Motor (Rank #9)</name>
+    </author>
+    <category term="Motor Vehicles &amp; Parts" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: Budapest, Kozep-Magyarorszag, Hungary</summary>
+  </entry>
+  <entry>
+    <title>Machine Learning Engineer — Ford Motor</title>
+    <link href="https://efds.fa.em5.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:4a8e894c215ea7175fcb959fd78d5e09</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>Ford Motor (Rank #9)</name>
+    </author>
+    <category term="Motor Vehicles &amp; Parts" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: Dearborn, MI, United States</summary>
+  </entry>
+  <entry>
+    <title>Machine Learning Engineer Data Scientist — Ford Motor</title>
+    <link href="https://efds.fa.em5.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:73293f8c3a98a84601954e1b5f93bd26</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>Ford Motor (Rank #9)</name>
+    </author>
+    <category term="Motor Vehicles &amp; Parts" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: Naucalpan de Juarez, MEX, Mexico</summary>
+  </entry>
+  <entry>
+    <title>Manufacturing Data Scientist — Ford Motor</title>
+    <link href="https://efds.fa.em5.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:7525b9cdaf54fc96754c980dcadfdc28</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>Ford Motor (Rank #9)</name>
+    </author>
+    <category term="Motor Vehicles &amp; Parts" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: Dunton, Essex, United Kingdom</summary>
+  </entry>
+  <entry>
+    <title>Senior AI Engineer — Ford Motor</title>
+    <link href="https://efds.fa.em5.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:ec89cc02e5f75b252cdcad4c42627ca9</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>Ford Motor (Rank #9)</name>
+    </author>
+    <category term="Motor Vehicles &amp; Parts" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Dearborn, MI, United States</summary>
+  </entry>
+  <entry>
+    <title>Senior Data Scientist / ML Engineer — Ford Motor</title>
+    <link href="https://efds.fa.em5.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:166e1f02de23c4abbc8efaaf4b7fba28</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>Ford Motor (Rank #9)</name>
+    </author>
+    <category term="Motor Vehicles &amp; Parts" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Redford, MI, United States</summary>
+  </entry>
+  <entry>
+    <title>Data Scientist — McKesson</title>
+    <link href="https://mckesson.wd3.myworkdayjobs.com/External_Careers/job/USA-Remote/Data-Scientist_JR0152158" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:ed6dfb16234000b101e544b3244c0159</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>McKesson (Rank #11)</name>
+    </author>
+    <category term="Wholesalers" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: USA, Remote | Disclosed Base Salary: $91,800–$153,000</summary>
+  </entry>
+  <entry>
+    <title>Director, AI Automation &amp; Agentic Solutions — McKesson</title>
+    <link href="https://mckesson.wd3.myworkdayjobs.com/job/Cork/Director--AI-Automation---Agentic-Solutions_JR0157241" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:93c5d4224d698b5ae3f39021a8a9406f</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>McKesson (Rank #11)</name>
+    </author>
+    <category term="Wholesalers" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF04 · Agents &amp; Autonomous Coding | Seniority: Exec / VP / Director | Location: Cork</summary>
+  </entry>
+  <entry>
+    <title>Lead Data Scientist – Commercial Intelligence &amp; ML Operations — McKesson</title>
+    <link href="https://mckesson.wd3.myworkdayjobs.com/External_Careers/job/USA-VA-Richmond/Lead-Data-Scientist---Commercial-Intelligence---ML-Operations_JR0155805" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:205bc65a8bc11a317b46d999f1056be8</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>McKesson (Rank #11)</name>
+    </author>
+    <category term="Wholesalers" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: USA, VA, Richmond | Disclosed Base Salary: $155,300–$258,800</summary>
+  </entry>
+  <entry>
+    <title>Senior Agentic Systems / AI Ops Admin — McKesson</title>
+    <link href="https://mckesson.wd3.myworkdayjobs.com/External_Careers/job/CAN-ON-Mississauga/Senior-Agentic-Systems---AI-Ops-Admin_JR0156021" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:e9c585265794bcd10019f306f727cdd7</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>McKesson (Rank #11)</name>
+    </author>
+    <category term="Wholesalers" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF04 · Agents &amp; Autonomous Coding | Seniority: Senior | Location: CAN, ON, Mississauga | Disclosed Base Salary: $99,100–$132,100</summary>
+  </entry>
+  <entry>
+    <title>Senior Specialist, Agentic AI Engineering — McKesson</title>
+    <link href="https://mckesson.wd3.myworkdayjobs.com/External_Careers/job/CAN-ON-Mississauga/Senior-Specialist--Agentic-AI-Engineering_JR0156022-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:d743fa243b9206043b8482d589067f30</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>McKesson (Rank #11)</name>
+    </author>
+    <category term="Wholesalers" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF04 · Agents &amp; Autonomous Coding | Seniority: Senior | Location: CAN, ON, Mississauga | Disclosed Base Salary: $99,100–$132,100</summary>
+  </entry>
+  <entry>
+    <title>Senior/Lead Data Scientist — McKesson</title>
+    <link href="https://mckesson.wd3.myworkdayjobs.com/External_Careers/job/Mississauga-ON-CAN---2300-Meadowvale-Blvd-MC74/Senior-Lead-Data-Scientist_JR0140831" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:13a7b7733dee65fb690291d84c2fd5ab</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>McKesson (Rank #11)</name>
+    </author>
+    <category term="Wholesalers" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: 2 Locations</summary>
+  </entry>
+  <entry>
+    <title>Spécialiste en adoption de l’IA générative / GenAI Enablement Specialist - Everyday AI — McKesson</title>
+    <link href="https://mckesson.wd3.myworkdayjobs.com/External_Careers/job/Saint-Laurent-QC-CAN---4705-Dobrin-Street-MC41/Scientifique-des-donnes---IA-gnrative---Data-Scientist-Gen-AI_JR0157361" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:fabc6705ba194f15e0bb0901d2c7ab93</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>McKesson (Rank #11)</name>
+    </author>
+    <category term="Wholesalers" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: 2 Locations</summary>
+  </entry>
+  <entry>
+    <title>Sr. AI/ML Engineer, AI Lab — McKesson</title>
+    <link href="https://mckesson.wd3.myworkdayjobs.com/External_Careers/job/Cork/Sr-AI-ML-Engineer--AI-Lab_JR0158993" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:9054d35be522a88ab2629ff406e7e36c</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>McKesson (Rank #11)</name>
+    </author>
+    <category term="Wholesalers" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF05 · Inference, Serving &amp; AI Platform | Seniority: Senior | Location: Cork</summary>
+  </entry>
+  <entry>
+    <title>Sr. Data Scientist — McKesson</title>
+    <link href="https://mckesson.wd3.myworkdayjobs.com/External_Careers/job/Cork/Sr-Data-Scientist_JR0158642" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:37d90138aaff3797e60700ce898fd984</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>McKesson (Rank #11)</name>
+    </author>
+    <category term="Wholesalers" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Cork</summary>
+  </entry>
+  <entry>
+    <title>Sr. Data Scientist (Finance) — McKesson</title>
+    <link href="https://mckesson.wd3.myworkdayjobs.com/job/CAN-ON-Mississauga/Sr-Data-Scientist--Finance-_JR0153900" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:cb65ff79c345940dcb5004078137da43</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>McKesson (Rank #11)</name>
+    </author>
+    <category term="Wholesalers" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: CAN, ON, Mississauga</summary>
+  </entry>
+  <entry>
+    <title>Sr. Data Scientist (Leads Opt) — McKesson</title>
+    <link href="https://mckesson.wd3.myworkdayjobs.com/job/CAN-ON-Mississauga/Sr-Data-Scientist--Leads-Opt-_JR0153902" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:d0e7cf3dc51b11ce3fec24f1ce764ee8</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>McKesson (Rank #11)</name>
+    </author>
+    <category term="Wholesalers" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: CAN, ON, Mississauga</summary>
+  </entry>
+  <entry>
+    <title>Sr. Specialist, Machine Learning Engineering — McKesson</title>
+    <link href="https://mckesson.wd3.myworkdayjobs.com/job/Cork/CONFIDENTIAL-Sr-Specialist--Machine-Learning-Engineering_JR0154797" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:9a24580b9512c88549fcecd78eaaf0c1</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>McKesson (Rank #11)</name>
+    </author>
+    <category term="Wholesalers" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Cork</summary>
+  </entry>
+  <entry>
+    <title>Sr. Specialist, Machine Learning Engineering — McKesson</title>
+    <link href="https://mckesson.wd3.myworkdayjobs.com/External_Careers/job/Cork/CONFIDENTIAL-Sr-Specialist--Machine-Learning-Engineering_JR0154794" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:fe56dfd66c4000536fafd29e8d1e0dea</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>McKesson (Rank #11)</name>
+    </author>
+    <category term="Wholesalers" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Cork</summary>
+  </entry>
+  <entry>
+    <title>Strategic Data Scientist — McKesson</title>
+    <link href="https://mckesson.wd3.myworkdayjobs.com/External_Careers/job/USA-OH-Columbus/Strategic-Data-Scientist_JR0158929-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:1befe4c9b4d7c47d2c737a00bb3ab668</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>McKesson (Rank #11)</name>
+    </author>
+    <category term="Wholesalers" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: USA, OH, Columbus | Disclosed Base Salary: $108,800–$181,300</summary>
+  </entry>
+  <entry>
+    <title>Strategic Data Scientist — McKesson</title>
+    <link href="https://mckesson.wd3.myworkdayjobs.com/job/USA-OH-Columbus/Strategic-Data-Scientist_JR0158933-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:dc0d68c713e0c57833eac733212938a1</id>
+    <updated>2026-12-26T08:34:09Z</updated>
+    <author>
+      <name>McKesson (Rank #11)</name>
+    </author>
+    <category term="Wholesalers" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: USA, OH, Columbus</summary>
+  </entry>
+  <entry>
+    <title>AI Engineer II — Honeywell International</title>
+    <link href="https://ibqbjb.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:3ab9ec1500469bf3ae35847910c9267e</id>
+    <updated>2026-12-26T08:35:11Z</updated>
+    <author>
+      <name>Honeywell International (Rank #74)</name>
+    </author>
+    <category term="Industrials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: Atlanta, GA, United States</summary>
+  </entry>
+  <entry>
+    <title>Artificial Intelligence/Machine Learning - Summer 2027 Intern — Honeywell International</title>
+    <link href="https://ibqbjb.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:6dfa84b19b790eb25193d557f45507d3</id>
+    <updated>2026-12-26T08:35:11Z</updated>
+    <author>
+      <name>Honeywell International (Rank #74)</name>
+    </author>
+    <category term="Industrials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Intern / Entry | Location: United States</summary>
+  </entry>
+  <entry>
+    <title>Lead AI Engineer — Honeywell International</title>
+    <link href="https://ibqbjb.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:803727ce163f7d31a243d9d965e9a39a</id>
+    <updated>2026-12-26T08:35:11Z</updated>
+    <author>
+      <name>Honeywell International (Rank #74)</name>
+    </author>
+    <category term="Industrials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: Atlanta, GA, United States</summary>
+  </entry>
+  <entry>
+    <title>Lead Software AI Engineer — Honeywell International</title>
+    <link href="https://ibqbjb.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:451c0d377c66e1cb5ea7b205b62d5c1b</id>
+    <updated>2026-12-26T08:35:11Z</updated>
+    <author>
+      <name>Honeywell International (Rank #74)</name>
+    </author>
+    <category term="Industrials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: Phoenix, AZ, United States</summary>
+  </entry>
+  <entry>
+    <title>Senior AI Engineer — Honeywell International</title>
+    <link href="https://ibqbjb.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:9d7e653e454dc6d3e09cbea255649898</id>
+    <updated>2026-12-26T08:35:11Z</updated>
+    <author>
+      <name>Honeywell International (Rank #74)</name>
+    </author>
+    <category term="Industrials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Dublin, Co. Dublin, Ireland</summary>
+  </entry>
+  <entry>
+    <title>Senior AI Platform Engineer – Agentic AI — Honeywell International</title>
+    <link href="https://ibqbjb.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:47c89f0f934f0a6ef3bcb48518733389</id>
+    <updated>2026-12-26T08:35:11Z</updated>
+    <author>
+      <name>Honeywell International (Rank #74)</name>
+    </author>
+    <category term="Industrials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF05 · Inference, Serving &amp; AI Platform | Seniority: Senior | Location: Atlanta, GA, United States</summary>
+  </entry>
+  <entry>
+    <title>Spring 2027 Artificial Intelligence/Machine Learning Co-Op — Honeywell International</title>
+    <link href="https://ibqbjb.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:567a4f51a4bb916413329a915ddc6d28</id>
+    <updated>2026-12-26T08:35:11Z</updated>
+    <author>
+      <name>Honeywell International (Rank #74)</name>
+    </author>
+    <category term="Industrials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Intern / Entry | Location: United States</summary>
+  </entry>
+  <entry>
+    <title>Sr Advanced Data Scientist — Honeywell International</title>
+    <link href="https://ibqbjb.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:3e414b184c9ba5c9aba000c520942ffd</id>
+    <updated>2026-12-26T08:35:11Z</updated>
+    <author>
+      <name>Honeywell International (Rank #74)</name>
+    </author>
+    <category term="Industrials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Bengaluru, Karnataka, India</summary>
+  </entry>
+  <entry>
+    <title>Sr Advanced Data Scientist — Honeywell International</title>
+    <link href="https://ibqbjb.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:ef2efc9c2df60d45fcb88f7a09fbf67a</id>
+    <updated>2026-12-26T08:35:11Z</updated>
+    <author>
+      <name>Honeywell International (Rank #74)</name>
+    </author>
+    <category term="Industrials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Bengaluru, Karnataka, India</summary>
+  </entry>
+  <entry>
+    <title>AI Engineer 4 (Gen AI Platform Services: Agentic Systems) — Capital One Financial</title>
+    <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/San-Francisco--CA/AI-Engineer-4--Gen-AI-Platform-Services--Agentic-Systems-_R1004590-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:d678a75dc7da08d1ee0dec5a657f38fa</id>
+    <updated>2026-12-26T08:35:56Z</updated>
+    <author>
+      <name>Capital One Financial (Rank #126)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF05 · Inference, Serving &amp; AI Platform | Seniority: Mid / IC | Location: 5 Locations | Disclosed Base Salary: $197,300–$225,100</summary>
+  </entry>
+  <entry>
+    <title>AI Engineer 4 (MLX, Agentic AI, Gen AI workflows) — Capital One Financial</title>
+    <link href="https://capitalone.wd12.myworkdayjobs.com/job/New-York-NY/AI-Engineer-4--MLX--Agentic-AI--Gen-AI-workflows--GraphRAG-_R1004621-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:7d1cfa7a7c30d972cf00c6c2c7c0a78a</id>
+    <updated>2026-12-26T08:35:56Z</updated>
+    <author>
+      <name>Capital One Financial (Rank #126)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF04 · Agents &amp; Autonomous Coding | Seniority: Mid / IC | Location: 5 Locations</summary>
+  </entry>
+  <entry>
+    <title>AI Engineer 5 (FM Hosting, LLM Inference) — Capital One Financial</title>
+    <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/San-Jose-CA/AI-Engineer-5--FM-Hosting--LLM-Inference-_R1007467-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:6fdcac3a23ce409d07049bdc360b2e0b</id>
+    <updated>2026-12-26T08:35:56Z</updated>
+    <author>
+      <name>Capital One Financial (Rank #126)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF05 · Inference, Serving &amp; AI Platform | Seniority: Mid / IC | Location: 5 Locations | Disclosed Base Salary: $229,900–$262,400</summary>
+  </entry>
+  <entry>
+    <title>AI Engineer 5 (Gen AI Platform Services: Agentic AI) — Capital One Financial</title>
+    <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/San-Jose-CA/AI-Engineer-5--Gen-AI-Platform-Services--Agentic-AI-_R1003179-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:2cc36d7cf5778efbbaa6361b3828dd1e</id>
+    <updated>2026-12-26T08:35:56Z</updated>
+    <author>
+      <name>Capital One Financial (Rank #126)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF05 · Inference, Serving &amp; AI Platform | Seniority: Mid / IC | Location: 5 Locations | Disclosed Base Salary: $229,900–$262,400</summary>
+  </entry>
+  <entry>
+    <title>AI Engineer 5 (MLX, Agentic AI, Gen AI platform Services) — Capital One Financial</title>
+    <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/San-Jose-CA/AI-Engineer-5--MLX--Agentic-AI--Gen-AI-platform-Services-_R1001094-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:506d2b785f7a687691edda1874db3e2a</id>
+    <updated>2026-12-26T08:35:56Z</updated>
+    <author>
+      <name>Capital One Financial (Rank #126)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF05 · Inference, Serving &amp; AI Platform | Seniority: Mid / IC | Location: 5 Locations | Disclosed Base Salary: $229,900–$262,400</summary>
+  </entry>
+  <entry>
+    <title>AI Engineer 5 (MLX, Agentic AI, Gen AI platform Services) — Capital One Financial</title>
+    <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/San-Jose-CA/AI-Engineer-5--MLX--Agentic-AI--Gen-AI-platform-Services-_R1007499-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:1790d41184556af1e938c92b90dc5909</id>
+    <updated>2026-12-26T08:35:56Z</updated>
+    <author>
+      <name>Capital One Financial (Rank #126)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF05 · Inference, Serving &amp; AI Platform | Seniority: Mid / IC | Location: 5 Locations | Disclosed Base Salary: $229,900–$262,400</summary>
+  </entry>
+  <entry>
+    <title>Distinguished Engineer - Machine Learning — Capital One Financial</title>
+    <link href="https://capitalone.wd12.myworkdayjobs.com/job/London-Eng/Distinguished-Engineer---Machine-Learning_R1006400-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:ff12e9bf884c18d81ce91537903c0996</id>
+    <updated>2026-12-26T08:35:56Z</updated>
+    <author>
+      <name>Capital One Financial (Rank #126)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Exec / VP / Director | Location: London, Eng</summary>
+  </entry>
+  <entry>
+    <title>Machine Learning Engineer 4 (Risk Tech) — Capital One Financial</title>
+    <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Machine-Learning-Engineer-4--Risk-Tech-_R1007117" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:89d4f9684b1b8f6beb34f8c5e0b3b6e4</id>
+    <updated>2026-12-26T08:35:56Z</updated>
+    <author>
+      <name>Capital One Financial (Rank #126)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: 4 Locations | Disclosed Base Salary: $197,300–$225,100</summary>
+  </entry>
+  <entry>
+    <title>Machine Learning Engineer 4 - Intelligent Foundations and Experiences (IFX) — Capital One Financial</title>
+    <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/New-York-NY/Machine-Learning-Engineer-4---Intelligent-Foundations-and-Experiences--IFX-_R1001617-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:2863ed7f6c8cfef13062444df5d08574</id>
+    <updated>2026-12-26T08:35:56Z</updated>
+    <author>
+      <name>Capital One Financial (Rank #126)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: New York, NY | Disclosed Base Salary: $215,200–$245,600</summary>
+  </entry>
+  <entry>
+    <title>Machine Learning Engineer 5 - Finance Tech — Capital One Financial</title>
+    <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/New-York-NY/Machine-Learning-Engineer-5---Finance-Tech_R1008048-2" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:b70e9f600e9d52925d91341de8ad60bb</id>
+    <updated>2026-12-26T08:35:56Z</updated>
+    <author>
+      <name>Capital One Financial (Rank #126)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: 4 Locations | Disclosed Base Salary: $229,900–$262,400</summary>
+  </entry>
+  <entry>
+    <title>Principal Associate, Data Scientist - Cash Flow Underwriting — Capital One Financial</title>
+    <link href="https://capitalone.wd12.myworkdayjobs.com/job/McLean-VA/Principal-Associate--Data-Scientist---Cash-Flow-Underwriting_R238000-2" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:839f3fb613c693273ad221101c8356be</id>
+    <updated>2026-12-26T08:35:56Z</updated>
+    <author>
+      <name>Capital One Financial (Rank #126)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: 4 Locations</summary>
+  </entry>
+  <entry>
+    <title>Principal Data Scientist - AI for Data and Assessment — Capital One Financial</title>
+    <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Principal-Data-Scientist---AI-for-Data-and-Assessment_R1008034-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:653808da9d65e8d695e7d250e25bce4f</id>
+    <updated>2026-12-26T08:35:56Z</updated>
+    <author>
+      <name>Capital One Financial (Rank #126)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: 3 Locations | Disclosed Base Salary: $161,800–$184,600</summary>
+  </entry>
+  <entry>
+    <title>Senior Associate, Data Scientist -  Alternative Data Strategy — Capital One Financial</title>
+    <link href="https://capitalone.wd12.myworkdayjobs.com/job/McLean-VA/Senior-Associate--Data-Scientist----Alternative-Data-Strategy_R1004239-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:9591aa40f7b14dee93994fcb6e0b11e3</id>
+    <updated>2026-12-26T08:35:56Z</updated>
+    <author>
+      <name>Capital One Financial (Rank #126)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: 2 Locations</summary>
+  </entry>
+  <entry>
+    <title>Senior Manager, Data Scientist — Capital One Financial</title>
+    <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Senior-Manager--Data-Scientist_R1008085-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:abfc9321d3cdcbb49ba54f33f0f61854</id>
+    <updated>2026-12-26T08:35:56Z</updated>
+    <author>
+      <name>Capital One Financial (Rank #126)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: 2 Locations | Disclosed Base Salary: $229,900–$262,400</summary>
+  </entry>
+  <entry>
+    <title>Senior Staff AI Engineer | EMP - Training — Capital One Financial</title>
+    <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Toronto-ON/Senior-Staff-AI-Engineer---EMP---Training_R1007084-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:a283e1632722a1dae32c6712bce6e5ea</id>
+    <updated>2026-12-26T08:35:56Z</updated>
+    <author>
+      <name>Capital One Financial (Rank #126)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: Toronto, ON | Disclosed Base Salary: $202,400–$231,000</summary>
+  </entry>
+  <entry>
+    <title>Senior Staff AI Engineer | GenAI Platform Services — Capital One Financial</title>
+    <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Toronto-ON/Senior-Staff-AI-Engineer---GenAI-Platform-Services_R1007088-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:3464e4a671a7526bd885f995532e221d</id>
+    <updated>2026-12-26T08:35:56Z</updated>
+    <author>
+      <name>Capital One Financial (Rank #126)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: Toronto, ON | Disclosed Base Salary: $202,400–$231,000</summary>
+  </entry>
+  <entry>
+    <title>Senior AI Engineer (Agentic Systems) — National Oilwell Varco</title>
+    <link href="https://egay.fa.us6.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:a00ce48ebe57d922d6aee935cf2dc4be</id>
+    <updated>2026-12-26T08:35:57Z</updated>
+    <author>
+      <name>National Oilwell Varco (Rank #127)</name>
+    </author>
+    <category term="Energy" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF04 · Agents &amp; Autonomous Coding | Seniority: Senior | Location: Cape Town, Western Cape, South Africa</summary>
+  </entry>
+  <entry>
+    <title>Senior Business Analyst – Agentic AI — National Oilwell Varco</title>
+    <link href="https://egay.fa.us6.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:c8562717fd6810142512a09ff977e1e2</id>
+    <updated>2026-12-26T08:35:57Z</updated>
+    <author>
+      <name>National Oilwell Varco (Rank #127)</name>
+    </author>
+    <category term="Energy" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF04 · Agents &amp; Autonomous Coding | Seniority: Senior | Location: Kochi, Kerala, India</summary>
+  </entry>
+  <entry>
+    <title>Senior Data Scientist — National Oilwell Varco</title>
+    <link href="https://egay.fa.us6.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:25a7678e75f4df61f6c5d17e01eac2bf</id>
+    <updated>2026-12-26T08:35:57Z</updated>
+    <author>
+      <name>National Oilwell Varco (Rank #127)</name>
+    </author>
+    <category term="Energy" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Houston, TX, United States</summary>
+  </entry>
+  <entry>
+    <title>Sr Data &amp; AI Architect II — Staples</title>
+    <link href="https://fa-exhh-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:c9f4e74a7ac5c0b26252dc3ebdd0fa25</id>
+    <updated>2026-12-26T08:36:02Z</updated>
+    <author>
+      <name>Staples (Rank #133)</name>
+    </author>
+    <category term="Retailing" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: Framingham, MA, United States</summary>
+  </entry>
+  <entry>
+    <title>AI Engineer — Cummins</title>
+    <link href="https://fa-espx-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:7cd3d25f9dcd4b977a4ca6432686f757</id>
+    <updated>2026-12-26T08:36:14Z</updated>
+    <author>
+      <name>Cummins (Rank #154)</name>
+    </author>
+    <category term="Industrials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: Pune, Maharashtra, India</summary>
+  </entry>
+  <entry>
+    <title>Data Scientist — Cummins</title>
+    <link href="https://fa-espx-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:5dd93424f9eb2a3ed291ba86734f2e95</id>
+    <updated>2026-12-26T08:36:14Z</updated>
+    <author>
+      <name>Cummins (Rank #154)</name>
+    </author>
+    <category term="Industrials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: Pune, Maharashtra, India</summary>
+  </entry>
+  <entry>
+    <title>Data Scientist — Cummins</title>
+    <link href="https://fa-espx-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:d133eab5ba7168354ae0e7f1f1fd7fb4</id>
+    <updated>2026-12-26T08:36:14Z</updated>
+    <author>
+      <name>Cummins (Rank #154)</name>
+    </author>
+    <category term="Industrials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: Pune, Maharashtra, India</summary>
+  </entry>
+  <entry>
+    <title>Data Scientist - Senior — Cummins</title>
+    <link href="https://fa-espx-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:de326bbbe731d5cd9a213752580ad451</id>
+    <updated>2026-12-26T08:36:14Z</updated>
+    <author>
+      <name>Cummins (Rank #154)</name>
+    </author>
+    <category term="Industrials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Pune, Maharashtra, India</summary>
+  </entry>
+  <entry>
+    <title>Lead AI Engineer — Cummins</title>
+    <link href="https://fa-espx-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:317fd613034835295b7daa01df227c87</id>
+    <updated>2026-12-26T08:36:14Z</updated>
+    <author>
+      <name>Cummins (Rank #154)</name>
+    </author>
+    <category term="Industrials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: Pune, Maharashtra, India</summary>
+  </entry>
+  <entry>
+    <title>Senior Data Scientist — Cummins</title>
+    <link href="https://fa-espx-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:bd4d5f37f56c081396b083f38169c74b</id>
+    <updated>2026-12-26T08:36:14Z</updated>
+    <author>
+      <name>Cummins (Rank #154)</name>
+    </author>
+    <category term="Industrials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Pune, Maharashtra, India</summary>
+  </entry>
+  <entry>
+    <title>DATA SCIENTIST — Dollar General</title>
+    <link href="https://ibxwjb.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:5e5f0786e89bc80eb5266199674556eb</id>
+    <updated>2026-12-26T08:36:20Z</updated>
+    <author>
+      <name>Dollar General (Rank #159)</name>
+    </author>
+    <category term="Retailing" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: TN, United States</summary>
+  </entry>
+  <entry>
+    <title>Machine Learning Engineer — Dollar General</title>
+    <link href="https://ibxwjb.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:1cb49f4f217fc0b587da66b97cdaa5df</id>
+    <updated>2026-12-26T08:36:20Z</updated>
+    <author>
+      <name>Dollar General (Rank #159)</name>
+    </author>
+    <category term="Retailing" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: TN, United States</summary>
+  </entry>
+  <entry>
+    <title>AI Engineer — Monsanto</title>
+    <link href="https://bayer.wd103.myworkdayjobs.com/Bayer_External_Career_Site/job/Warszawa-Poland/AI-Engineer_JR10001486" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:dfb0b154928648af2b5d61b781831b72</id>
+    <updated>2026-12-26T08:36:50Z</updated>
+    <author>
+      <name>Monsanto (Rank #197)</name>
+    </author>
+    <category term="Chemicals" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: Warszawa, Poland</summary>
+  </entry>
+  <entry>
+    <title>Behavioral Data Science Intern – Agentic AI &amp; People Analytics (m/f/d) — Monsanto</title>
+    <link href="https://bayer.wd103.myworkdayjobs.com/Bayer_External_Career_Site/job/Leverkusen-Germany/Behavioral-Data-Science-Intern---Agentic-AI---People-Analytics--m-f-d-_JR10002164" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:57d5ad60220341325434cbddde29986c</id>
+    <updated>2026-12-26T08:36:50Z</updated>
+    <author>
+      <name>Monsanto (Rank #197)</name>
+    </author>
+    <category term="Chemicals" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF04 · Agents &amp; Autonomous Coding | Seniority: Intern / Entry | Location: Leverkusen, Germany</summary>
+  </entry>
+  <entry>
+    <title>Head of Machine Learning Research — Monsanto</title>
+    <link href="https://bayer.wd103.myworkdayjobs.com/job/Cambridge-MA-USA/Head-of-Machine-Learning-Research_JR10000331" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:548c719abf5a6a789d7939ed64d57317</id>
+    <updated>2026-12-26T08:36:50Z</updated>
+    <author>
+      <name>Monsanto (Rank #197)</name>
+    </author>
+    <category term="Chemicals" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Exec / VP / Director | Location: 2 Locations</summary>
+  </entry>
+  <entry>
+    <title>Lead Software Engineer Agentic AI Platform — Monsanto</title>
+    <link href="https://bayer.wd103.myworkdayjobs.com/job/Warszawa-Poland/Lead-Software-Engineer-Agentic-AI-Platform_JR10001517" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:1b29e294a0e0f7cdbc9985872e6fc357</id>
+    <updated>2026-12-26T08:36:50Z</updated>
+    <author>
+      <name>Monsanto (Rank #197)</name>
+    </author>
+    <category term="Chemicals" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF05 · Inference, Serving &amp; AI Platform | Seniority: Staff / Principal / Lead | Location: Warszawa, Poland</summary>
+  </entry>
+  <entry>
+    <title>Principal AI Engineer — Monsanto</title>
+    <link href="https://bayer.wd103.myworkdayjobs.com/job/Bangalore-India/Principal-AI-Engineer_JR10000268" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:fe325310ef204660d313b1348be39ca3</id>
+    <updated>2026-12-26T08:36:50Z</updated>
+    <author>
+      <name>Monsanto (Rank #197)</name>
+    </author>
+    <category term="Chemicals" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: Bangalore, India</summary>
+  </entry>
+  <entry>
+    <title>Principal AI Engineer — Monsanto</title>
+    <link href="https://bayer.wd103.myworkdayjobs.com/job/Warszawa-Poland/Principal-AI-Engineer_JR10001481" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:76b464154dcf31c4e5a45e8aa3bf64be</id>
+    <updated>2026-12-26T08:36:50Z</updated>
+    <author>
+      <name>Monsanto (Rank #197)</name>
+    </author>
+    <category term="Chemicals" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: Warszawa, Poland</summary>
+  </entry>
+  <entry>
+    <title>SAP BTP Development Architect – AI &amp; Agentic — Monsanto</title>
+    <link href="https://bayer.wd103.myworkdayjobs.com/Bayer_External_Career_Site/job/Global/SAP-BTP-Development-Architect---AI---Agentic_JR10002603" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:2a858482d6e2766b1102ce95de7edb9a</id>
+    <updated>2026-12-26T08:36:50Z</updated>
+    <author>
+      <name>Monsanto (Rank #197)</name>
+    </author>
+    <category term="Chemicals" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF04 · Agents &amp; Autonomous Coding | Seniority: Staff / Principal / Lead | Location: 3 Locations</summary>
+  </entry>
+  <entry>
+    <title>Senior AI Engineer — Monsanto</title>
+    <link href="https://bayer.wd103.myworkdayjobs.com/Bayer_External_Career_Site/job/Warszawa-Poland/Senior-AI-Engineer_JR10001484" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:e5722f918e161b9ddcd7a7913baf9ead</id>
+    <updated>2026-12-26T08:36:50Z</updated>
+    <author>
+      <name>Monsanto (Rank #197)</name>
+    </author>
+    <category term="Chemicals" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Warszawa, Poland</summary>
+  </entry>
+  <entry>
+    <title>Senior AI Engineer — Monsanto</title>
+    <link href="https://bayer.wd103.myworkdayjobs.com/job/Warszawa-Poland/Senior-AI-Engineer_JR10001160" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:fb71fd7ebd295deb86372468bf015bfc</id>
+    <updated>2026-12-26T08:36:50Z</updated>
+    <author>
+      <name>Monsanto (Rank #197)</name>
+    </author>
+    <category term="Chemicals" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Warszawa, Poland</summary>
+  </entry>
+  <entry>
+    <title>Senior Data Scientist — Monsanto</title>
+    <link href="https://bayer.wd103.myworkdayjobs.com/job/Warszawa-Poland/Senior-Data-Scientist_JR10000073" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:effcf261f943d40a574630e54cb62e11</id>
+    <updated>2026-12-26T08:36:50Z</updated>
+    <author>
+      <name>Monsanto (Rank #197)</name>
+    </author>
+    <category term="Chemicals" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Warszawa, Poland</summary>
+  </entry>
+  <entry>
+    <title>AI Product Owner - Underwriting — Chubb</title>
+    <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:ee6e8b66db631e751d7cf2e8a30d303c</id>
+    <updated>2026-12-26T08:37:11Z</updated>
+    <author>
+      <name>Chubb (Rank #215)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: London, United Kingdom</summary>
+  </entry>
+  <entry>
+    <title>Claims Transformation AI Product Owner — Chubb</title>
+    <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:cb88ce6145786a7562ca692878ee236a</id>
+    <updated>2026-12-26T08:37:11Z</updated>
+    <author>
+      <name>Chubb (Rank #215)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: Philadelphia, PA, United States</summary>
+  </entry>
+  <entry>
+    <title>Lead AI/ML Engineer — Chubb</title>
+    <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:5dba66008124fbda7c6848a7f1d8a940</id>
+    <updated>2026-12-26T08:37:11Z</updated>
+    <author>
+      <name>Chubb (Rank #215)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: Bangalore, Karnataka, India</summary>
+  </entry>
+  <entry>
+    <title>Senior AI Engineer — Chubb</title>
+    <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:578308fedbe9f85badbe724e1b03e60f</id>
+    <updated>2026-12-26T08:37:11Z</updated>
+    <author>
+      <name>Chubb (Rank #215)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Canada</summary>
+  </entry>
+  <entry>
+    <title>Senior AI Engineer — Chubb</title>
+    <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:aa860dc118a465f5ff1207bc42390861</id>
+    <updated>2026-12-26T08:37:11Z</updated>
+    <author>
+      <name>Chubb (Rank #215)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: London, United Kingdom</summary>
+  </entry>
+  <entry>
+    <title>Senior AI/ML Engineer I — Chubb</title>
+    <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:278d718e3934129b5f2a1cdcc7fc8620</id>
+    <updated>2026-12-26T08:37:11Z</updated>
+    <author>
+      <name>Chubb (Rank #215)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Bangalore, Karnataka, India</summary>
+  </entry>
+  <entry>
+    <title>Sr. AI Engineer – Agentic Systems — Chubb</title>
+    <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:2dfbffab7bc92334e9721a125eddf68a</id>
+    <updated>2026-12-26T08:37:11Z</updated>
+    <author>
+      <name>Chubb (Rank #215)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF04 · Agents &amp; Autonomous Coding | Seniority: Senior | Location: Toronto, ON, Canada</summary>
+  </entry>
+  <entry>
+    <title>Sr. Data Scientist — Chubb</title>
+    <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:88439225b82dfcc6cbaa2164e6f1977c</id>
+    <updated>2026-12-26T08:37:11Z</updated>
+    <author>
+      <name>Chubb (Rank #215)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Jersey City, NJ, United States</summary>
+  </entry>
+  <entry>
+    <title>Sr. Data Scientist — Chubb</title>
+    <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:19cc68b8fe96b5e94f92307dbb7b13c6</id>
+    <updated>2026-12-26T08:37:11Z</updated>
+    <author>
+      <name>Chubb (Rank #215)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Jersey City, NJ, United States</summary>
+  </entry>
+  <entry>
+    <title>【TW Life】Senior AI Engineer — Chubb</title>
+    <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:e83b53cb2da4d02c2d31602a227744c7</id>
+    <updated>2026-12-26T08:37:11Z</updated>
+    <author>
+      <name>Chubb (Rank #215)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Taipei City, Taiwan</summary>
+  </entry>
+  <entry>
+    <title>【TW Life】Sub-Manager, AI Engineer — Chubb</title>
+    <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:e69c371cde61fffe0714d515354dcc81</id>
+    <updated>2026-12-26T08:37:11Z</updated>
+    <author>
+      <name>Chubb (Rank #215)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: Taiwan</summary>
+  </entry>
+  <entry>
+    <title>Director, Technical AI Product Manager — Marriott International</title>
+    <link href="https://ejwl.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:a75815687aa30ead27153a80c88ce025</id>
+    <updated>2026-12-26T08:37:19Z</updated>
+    <author>
+      <name>Marriott International (Rank #221)</name>
+    </author>
+    <category term="Hotels, Resturants &amp; Leisure" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF12 · AI Product, Design &amp; Governance Ops | Seniority: Exec / VP / Director | Location: Bethesda, MD, United States</summary>
+  </entry>
+  <entry>
+    <title>Senior Security Engineer, Agentic AI &amp; Automation (Hybrid - Seattle, WA) — Nordstrom</title>
+    <link href="https://nordstrom.wd501.myworkdayjobs.com/nordstrom_careers/job/Seattle-WA/Senior-Security-Engineer--Agentic-AI---Automation--Hybrid---Seattle--WA-_R-900409-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:82e386ff75280110bba600ef297ec832</id>
+    <updated>2026-12-26T08:37:22Z</updated>
+    <author>
+      <name>Nordstrom (Rank #224)</name>
+    </author>
+    <category term="Retailing" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF04 · Agents &amp; Autonomous Coding | Seniority: Senior | Location: Seattle, WA</summary>
+  </entry>
+  <entry>
+    <title>Sr. AI Architect Finance - (Hybrid- Seattle, WA) — Nordstrom</title>
+    <link href="https://nordstrom.wd501.myworkdayjobs.com/nordstrom_careers/job/Seattle-WA/Sr-AI-Architect-Finance----Hybrid--Seattle--WA-_R-893536" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:f5c81f02d75fb4c2920f876a3dccb5f7</id>
+    <updated>2026-12-26T08:37:22Z</updated>
+    <author>
+      <name>Nordstrom (Rank #224)</name>
+    </author>
+    <category term="Retailing" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF05 · Inference, Serving &amp; AI Platform | Seniority: Staff / Principal / Lead | Location: Seattle, WA</summary>
+  </entry>
+  <entry>
+    <title>Sr. Data Scientist — Bed Bath &amp; Beyond</title>
+    <link href="https://api.smartrecruiters.com/v1/companies/bedbathandbeyond/postings/77775501" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:73df19ed3f646bf9ba7fa3e2465d134f</id>
+    <updated>2026-12-26T08:37:49Z</updated>
+    <author>
+      <name>Bed Bath &amp; Beyond (Rank #260)</name>
+    </author>
+    <category term="Retailing" />
+    <summary type="text">ATS: SmartRecruiters | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Union, NJ, us</summary>
+  </entry>
+  <entry>
+    <title>Lead Data Scientist — Hilton Worldwide Holdings</title>
+    <link href="https://efet.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:836f921347c64c9f2e4eae21487aa5d3</id>
+    <updated>2026-12-26T08:38:07Z</updated>
+    <author>
+      <name>Hilton Worldwide Holdings (Rank #280)</name>
+    </author>
+    <category term="Hotels, Resturants &amp; Leisure" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: McLean, VA, United States</summary>
+  </entry>
+  <entry>
+    <title>Senior Architect, Artificial Intelligence Security - Azure Infrastructure - Remote — Molina Healthcare</title>
+    <link href="https://hckd.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:30dc8c4583065413283f9d5e6a462cdc</id>
+    <updated>2026-12-26T08:38:25Z</updated>
+    <author>
+      <name>Molina Healthcare (Rank #301)</name>
+    </author>
+    <category term="Health Care" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: United States</summary>
+  </entry>
+  <entry>
+    <title>Senior Azure Artificial Intelligence Security Architect - Remote — Molina Healthcare</title>
+    <link href="https://hckd.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:ff1eb9f1a09724f211235ef962966267</id>
+    <updated>2026-12-26T08:38:25Z</updated>
+    <author>
+      <name>Molina Healthcare (Rank #301)</name>
+    </author>
+    <category term="Health Care" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: Long Beach, CA, United States</summary>
+  </entry>
+  <entry>
+    <title>AI Engineer — Hormel Foods</title>
+    <link href="https://ekkh.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:7fa54590cd7489fd95e412f33d5fc746</id>
+    <updated>2026-12-26T08:38:31Z</updated>
+    <author>
+      <name>Hormel Foods (Rank #310)</name>
+    </author>
+    <category term="Food, Beverages &amp; Tobacco" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: Austin, MN, United States</summary>
+  </entry>
+  <entry>
+    <title>Senior AI Engineer — Hormel Foods</title>
+    <link href="https://ekkh.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:1eb2fdc93382a9e38444a3d47d5558e4</id>
+    <updated>2026-12-26T08:38:31Z</updated>
+    <author>
+      <name>Hormel Foods (Rank #310)</name>
+    </author>
+    <category term="Food, Beverages &amp; Tobacco" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Austin, MN, United States</summary>
+  </entry>
+  <entry>
+    <title>Senior Data Scientist — Caesars Entertainment</title>
+    <link href="https://edmn.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:c19b443556ca36613ecb242062e1b4ce</id>
+    <updated>2026-12-26T08:39:04Z</updated>
+    <author>
+      <name>Caesars Entertainment (Rank #328)</name>
+    </author>
+    <category term="Hotels, Resturants &amp; Leisure" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Las Vegas, NV, United States</summary>
+  </entry>
+  <entry>
+    <title>AI Platform DevOps Engineer — Clorox</title>
+    <link href="https://wd1.myworkdaysite.com/recruiting/clorox/Clorox/job/Dublin---Ireland/AI-Platform-DevOps-Engineer_JR23571" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:e420d5179265fdd83e7da41d1bff965e</id>
+    <updated>2026-12-26T18:24:45Z</updated>
+    <author>
+      <name>Clorox (Rank #469)</name>
+    </author>
+    <category term="Household Products" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF05 · Inference, Serving &amp; AI Platform | Seniority: Mid / IC | Location: Dublin - Ireland</summary>
+  </entry>
+  <entry>
+    <title>AI Platform Engineer - Integration &amp; HyperAutomation — Clorox</title>
+    <link href="https://wd1.myworkdaysite.com/recruiting/clorox/Clorox/job/Dublin---Ireland/AI-Platform-Engineer---Integration---HyperAutomation_JR23619" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:2397c17e7f68e33ac6c930565b99787c</id>
+    <updated>2026-12-26T18:24:45Z</updated>
+    <author>
+      <name>Clorox (Rank #469)</name>
+    </author>
+    <category term="Household Products" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF05 · Inference, Serving &amp; AI Platform | Seniority: Mid / IC | Location: Dublin - Ireland</summary>
+  </entry>
+  <entry>
+    <title>Expert Agent Builder, Forward Deployed Engineering — salesforce.com</title>
+    <link href="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Expert-Agent-Builder--Forward-Deployed-Engineering_JR360234" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:5553718adb130255c120bac67b8bec30</id>
+    <updated>2026-12-26T08:41:13Z</updated>
+    <author>
+      <name>salesforce.com (Rank #483)</name>
+    </author>
+    <category term="Technology" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF11 · Forward-Deployed &amp; AI Solutions/GTM | Seniority: Mid / IC | Location: California - San Francisco | Disclosed Base Salary: $157,640–$287,910</summary>
+  </entry>
+  <entry>
+    <title>Forward Deployed Engineer Senior — salesforce.com</title>
+    <link href="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Forward-Deployed-Engineer-Senior_JR373270" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:eef8dcbdd48382190318214a735db10a</id>
+    <updated>2026-12-26T08:41:13Z</updated>
+    <author>
+      <name>salesforce.com (Rank #483)</name>
+    </author>
+    <category term="Technology" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF11 · Forward-Deployed &amp; AI Solutions/GTM | Seniority: Senior | Location: California - San Francisco | Disclosed Base Salary: $148,500–$223,900</summary>
+  </entry>
+  <entry>
+    <title>Lead AI Engineer - Agent Optimization &amp; RL — salesforce.com</title>
+    <link href="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Lead-AI-Engineer---Agent-Optimization---RL_JR373421" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:b737acf10c550185e6ebac76960718ff</id>
+    <updated>2026-12-26T08:41:13Z</updated>
+    <author>
+      <name>salesforce.com (Rank #483)</name>
+    </author>
+    <category term="Technology" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: 3 Locations | Disclosed Base Salary: $172,500–$260,100</summary>
+  </entry>
+  <entry>
+    <title>Lead Forward Deployed Engineering - Data Science &amp; Integration — salesforce.com</title>
+    <link href="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Virginia---Herndon/Lead-Forward-Deployed-Engineering---Data-Science---Integration_JR358958" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:96d6336fc1be3fe1811f066ebc54187c</id>
+    <updated>2026-12-26T08:41:13Z</updated>
+    <author>
+      <name>salesforce.com (Rank #483)</name>
+    </author>
+    <category term="Technology" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF11 · Forward-Deployed &amp; AI Solutions/GTM | Seniority: Staff / Principal / Lead | Location: 2 Locations</summary>
+  </entry>
+  <entry>
+    <title>Research Scientist - Salesforce AI Research — salesforce.com</title>
+    <link href="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---Palo-Alto/Research-Scientist---Salesforce-AI-Research_JR365307-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:4991a55813a94121a1f47a1e5db1655c</id>
+    <updated>2026-12-26T08:41:13Z</updated>
+    <author>
+      <name>salesforce.com (Rank #483)</name>
+    </author>
+    <category term="Technology" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF01 · Frontier Research &amp; Pre-Training | Seniority: Mid / IC | Location: 2 Locations | Disclosed Base Salary: $117,200–$260,100</summary>
+  </entry>
+  <entry>
+    <title>Research Scientist - Salesforce AI Research — salesforce.com</title>
+    <link href="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---Palo-Alto/Research-Scientist---Salesforce-AI-Research_JR214107-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:364f3d5fb09790fc0ab389306825be63</id>
+    <updated>2026-12-26T08:41:13Z</updated>
+    <author>
+      <name>salesforce.com (Rank #483)</name>
+    </author>
+    <category term="Technology" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF01 · Frontier Research &amp; Pre-Training | Seniority: Mid / IC | Location: 2 Locations | Disclosed Base Salary: $117,200–$313,700</summary>
+  </entry>
+  <entry>
+    <title>Senior Data Scientist — salesforce.com</title>
+    <link href="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/United-Kingdom---London/Senior-Data-Scientist_JR372547" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:7261ac3175c3babac5a55bfcc73bf80f</id>
+    <updated>2026-12-26T08:41:13Z</updated>
+    <author>
+      <name>salesforce.com (Rank #483)</name>
+    </author>
+    <category term="Technology" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: United Kingdom - London</summary>
+  </entry>
+  <entry>
+    <title>Senior Member of Technical Staff: Autonomous AI Security — salesforce.com</title>
+    <link href="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Washington---Bellevue/Senior-Member-of-Technical-Staff--Autonomous-AI-Security_JR369641" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:772e5dcd00d55d3d20aa4568f8197522</id>
+    <updated>2026-12-26T08:41:13Z</updated>
+    <author>
+      <name>salesforce.com (Rank #483)</name>
+    </author>
+    <category term="Technology" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF09 · Security, Safety &amp; Model Risk | Seniority: Staff / Principal / Lead | Location: 2 Locations | Disclosed Base Salary: $148,500–$223,900</summary>
+  </entry>
+  <entry>
+    <title>Summer 2027 Intern - AI Research — salesforce.com</title>
+    <link href="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Singapore---Singapore/XMLNAME-2025-PhD-Intern---AI-Research--Singapore_JR267880-2" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:51f90c20638f051cc835b9afe2bf5d84</id>
+    <updated>2026-12-26T08:41:13Z</updated>
+    <author>
+      <name>salesforce.com (Rank #483)</name>
+    </author>
+    <category term="Technology" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF04 · Agents &amp; Autonomous Coding | Seniority: Intern / Entry | Location: Singapore - Singapore</summary>
+  </entry>
+  <entry>
+    <title>Summer 2027 Intern - AI Research — salesforce.com</title>
+    <link href="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---Palo-Alto/Summer-2027-Intern---AI-Research_JR365111-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:56a9940d5111c19f219da6c6a753e143</id>
+    <updated>2026-12-26T08:41:13Z</updated>
+    <author>
+      <name>salesforce.com (Rank #483)</name>
+    </author>
+    <category term="Technology" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF04 · Agents &amp; Autonomous Coding | Seniority: Intern / Entry | Location: California - Palo Alto</summary>
+  </entry>
+  <entry>
+    <title>Forward Deployed Engineer — Insight Enterprises</title>
+    <link href="https://job-boards.eu.greenhouse.io/insight/jobs/4965743101" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:1df8624e0ca3efa3e02a98a5ed3443e3</id>
+    <updated>2026-12-26T08:41:23Z</updated>
+    <author>
+      <name>Insight Enterprises (Rank #493)</name>
+    </author>
+    <category term="Wholesalers" />
+    <summary type="text">ATS: Greenhouse | Job Family: JF11 · Forward-Deployed &amp; AI Solutions/GTM | Seniority: Mid / IC | Location: Bristol, England, United Kingdom</summary>
+  </entry>
+  <entry>
+    <title>Solutions Architect — Insight Enterprises</title>
+    <link href="https://job-boards.eu.greenhouse.io/insight/jobs/5004907101" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:a54177df05195e90d70cc339576553da</id>
+    <updated>2026-12-26T08:41:23Z</updated>
+    <author>
+      <name>Insight Enterprises (Rank #493)</name>
+    </author>
+    <category term="Wholesalers" />
+    <summary type="text">ATS: Greenhouse | Job Family: JF11 · Forward-Deployed &amp; AI Solutions/GTM | Seniority: Staff / Principal / Lead | Location: Bristol, England, United Kingdom</summary>
+  </entry>
+  <entry>
+    <title>Principal Data Scientist — Oceaneering International</title>
+    <link href="https://ebfr.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:45b0b594274365ef7444ab67692a2655</id>
+    <updated>2026-12-26T08:43:47Z</updated>
+    <author>
+      <name>Oceaneering International (Rank #660)</name>
+    </author>
+    <category term="Energy" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: Chandigarh, India</summary>
+  </entry>
+  <entry>
+    <title>Senior Data Scientist Global Supply Chain — Cooper Tire &amp; Rubber</title>
+    <link href="https://goodyear.wd1.myworkdayjobs.com/job/CN-Shanghai/Senior-Data-Scientist-Global-Supply-Chain_JR-40114352" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:d5b2116716c77304298b12940fb66c88</id>
+    <updated>2026-12-26T18:25:02Z</updated>
+    <author>
+      <name>Cooper Tire &amp; Rubber (Rank #688)</name>
+    </author>
+    <category term="Motor Vehicles &amp; Parts" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: CN Shanghai</summary>
+  </entry>
+  <entry>
+    <title>Senior Director of Data &amp; AI Governance — Clean Harbors</title>
+    <link href="https://epyc.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:d191e6c238a2cda9e16c87b3a1e4e33f</id>
+    <updated>2026-12-26T08:44:11Z</updated>
+    <author>
+      <name>Clean Harbors (Rank #691)</name>
+    </author>
+    <category term="Business Services" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF12 · AI Product, Design &amp; Governance Ops | Seniority: Exec / VP / Director | Location: Norwell, MA, United States</summary>
+  </entry>
+  <entry>
+    <title>AI Solutions Engineer — ON Semiconductor</title>
+    <link href="https://hctz.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:b887121e24c0d9fd6e14f2041763a7cf</id>
+    <updated>2026-12-26T08:44:38Z</updated>
+    <author>
+      <name>ON Semiconductor (Rank #722)</name>
+    </author>
+    <category term="Technology" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: Scottsdale, AZ, United States</summary>
+  </entry>
+  <entry>
+    <title>Cybersecurity AI Architect — ON Semiconductor</title>
+    <link href="https://hctz.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:2a1e2086812d35998a2f5a596ff776eb</id>
+    <updated>2026-12-26T08:44:38Z</updated>
+    <author>
+      <name>ON Semiconductor (Rank #722)</name>
+    </author>
+    <category term="Technology" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: Bangalore, Karnataka, India</summary>
+  </entry>
+  <entry>
+    <title>Data Scientist and AI Engineer — ON Semiconductor</title>
+    <link href="https://hctz.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:fcf5cf69d23b7ef0b44a936632c27d54</id>
+    <updated>2026-12-26T08:44:38Z</updated>
+    <author>
+      <name>ON Semiconductor (Rank #722)</name>
+    </author>
+    <category term="Technology" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: Carmona, Cavite, Philippines, Philippines</summary>
+  </entry>
+  <entry>
+    <title>AI Scientist, Digital and Automation Collaborations — Varian Medical Systems</title>
+    <link href="https://onehealthineers.wd3.myworkdayjobs.com/SHSJB/job/CVG-A/AI-Scientist--Digital-and-Automation-Collaborations_R-32436" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:db99f1cc68a989f421c8a9eccb6fb4e5</id>
+    <updated>2026-12-26T08:44:56Z</updated>
+    <author>
+      <name>Varian Medical Systems (Rank #745)</name>
+    </author>
+    <category term="Health Care" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF10 · Clinical, Bio &amp; Regulated AI | Seniority: Mid / IC | Location: CVG A | Disclosed Base Salary: $177,780–$244,442</summary>
+  </entry>
+  <entry>
+    <title>AI/ML Scientist - Neuroclinical AI — Varian Medical Systems</title>
+    <link href="https://onehealthineers.wd3.myworkdayjobs.com/SHSJB/job/PCT/AI-ML-Engineer---Neuroclinical-AI_R-27447-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:a689f1ff0a077e6bc854eb0df28c571c</id>
+    <updated>2026-12-26T08:44:56Z</updated>
+    <author>
+      <name>Varian Medical Systems (Rank #745)</name>
+    </author>
+    <category term="Health Care" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: PCT | Disclosed Base Salary: $132,500–$182,182</summary>
+  </entry>
+  <entry>
+    <title>AI/ML Scientist - Physical AI, Autonomous Systems — Varian Medical Systems</title>
+    <link href="https://onehealthineers.wd3.myworkdayjobs.com/SHSJB/job/PCT/AI-ML-Scientist---Physical-AI--Autonomous-Systems_R-31821" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:c889e466bb272ad20b51378c046e8ba2</id>
+    <updated>2026-12-26T08:44:56Z</updated>
+    <author>
+      <name>Varian Medical Systems (Rank #745)</name>
+    </author>
+    <category term="Health Care" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF08 · Robotics &amp; Physical AI | Seniority: Mid / IC | Location: PCT | Disclosed Base Salary: $159,000–$218,625</summary>
+  </entry>
+  <entry>
+    <title>AI/ML Scientist – Reinforcement Learning, Simulation &amp; Optimization — Varian Medical Systems</title>
+    <link href="https://onehealthineers.wd3.myworkdayjobs.com/SHSJB/job/PCT/AI-ML-Scientist---Operational-Twinning---Healthcare-Optimization_R-28204-2" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:0929ab9747927c99dc28567ff9c5f955</id>
+    <updated>2026-12-26T08:44:56Z</updated>
+    <author>
+      <name>Varian Medical Systems (Rank #745)</name>
+    </author>
+    <category term="Health Care" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF02 · Post-Training, RL &amp; Alignment | Seniority: Mid / IC | Location: PCT | Disclosed Base Salary: $154,450–$212,366</summary>
+  </entry>
+  <entry>
+    <title>Associate Global Marketing Director, Autonomous Diagnostics — Varian Medical Systems</title>
+    <link href="https://onehealthineers.wd3.myworkdayjobs.com/SHSJB/job/TAR-B/PPM-Professional--Product-Portfolio-Manager-_R-31962" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:b8837f67e8ed61db6ae33ada69904017</id>
+    <updated>2026-12-26T08:44:56Z</updated>
+    <author>
+      <name>Varian Medical Systems (Rank #745)</name>
+    </author>
+    <category term="Health Care" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF08 · Robotics &amp; Physical AI | Seniority: Exec / VP / Director | Location: TAR B | Disclosed Base Salary: $177,780–$244,453</summary>
+  </entry>
+  <entry>
+    <title>Data Scientist — Varian Medical Systems</title>
+    <link href="https://onehealthineers.wd3.myworkdayjobs.com/job/MLV-LB/Data-Scientist_R-31573" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:e7bf806973ebf43c1aad9d44dd4c51cb</id>
+    <updated>2026-12-26T08:44:56Z</updated>
+    <author>
+      <name>Varian Medical Systems (Rank #745)</name>
+    </author>
+    <category term="Health Care" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: MLV LB</summary>
+  </entry>
+  <entry>
+    <title>Foundation AI Research Scientist — Varian Medical Systems</title>
+    <link href="https://onehealthineers.wd3.myworkdayjobs.com/SHSJB/job/PCT/Foundation-AI-Research-Scientist_R-29578" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:34f68a6a653854e0411f00d6c08fcc46</id>
+    <updated>2026-12-26T08:44:56Z</updated>
+    <author>
+      <name>Varian Medical Systems (Rank #745)</name>
+    </author>
+    <category term="Health Care" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF01 · Frontier Research &amp; Pre-Training | Seniority: Mid / IC | Location: PCT | Disclosed Base Salary: $132,500–$182,182</summary>
+  </entry>
+  <entry>
+    <title>Gen AI Engineer — Varian Medical Systems</title>
+    <link href="https://onehealthineers.wd3.myworkdayjobs.com/job/PUN-MIC-T-4/SW-AI-Engineer_R-31941" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:35d3af467dcfc9ff19b7c3567854345d</id>
+    <updated>2026-12-26T08:44:56Z</updated>
+    <author>
+      <name>Varian Medical Systems (Rank #745)</name>
+    </author>
+    <category term="Health Care" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: PUN MIC T 4</summary>
+  </entry>
+  <entry>
+    <title>Principal Robotics Scientist - Strategic Projects — Varian Medical Systems</title>
+    <link href="https://onehealthineers.wd3.myworkdayjobs.com/SHSJB/job/NTN-GR/Principal-Robotics-Scientist---Strategic-Projects_R-32706" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:30aaeb9645fe7e6fd0f580859f687bed</id>
+    <updated>2026-12-26T08:44:56Z</updated>
+    <author>
+      <name>Varian Medical Systems (Rank #745)</name>
+    </author>
+    <category term="Health Care" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF08 · Robotics &amp; Physical AI | Seniority: Staff / Principal / Lead | Location: NTN GR | Disclosed Base Salary: $170,380–$234,267</summary>
+  </entry>
+  <entry>
+    <title>Senior AI/ML Scientist – Cardiovascular AI — Varian Medical Systems</title>
+    <link href="https://onehealthineers.wd3.myworkdayjobs.com/SHSJB/job/PCT/Senior-AI-ML-Scientist---Cardiovascular-AI_R-28111-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:89ba2b7c8df11b99fbdf36106a6b40e9</id>
+    <updated>2026-12-26T08:44:56Z</updated>
+    <author>
+      <name>Varian Medical Systems (Rank #745)</name>
+    </author>
+    <category term="Health Care" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: PCT | Disclosed Base Salary: $154,450–$212,366</summary>
+  </entry>
+  <entry>
+    <title>Senior AI/ML Scientist – Neurointerventional — Varian Medical Systems</title>
+    <link href="https://onehealthineers.wd3.myworkdayjobs.com/SHSJB/job/PCT/Senior-AI-ML-Scientist---Neuroclinical_R-27443-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:d9e30a8b2ccafe7ceadab689331db769</id>
+    <updated>2026-12-26T08:44:56Z</updated>
+    <author>
+      <name>Varian Medical Systems (Rank #745)</name>
+    </author>
+    <category term="Health Care" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF02 · Post-Training, RL &amp; Alignment | Seniority: Senior | Location: PCT | Disclosed Base Salary: $185,340–$254,848</summary>
+  </entry>
+  <entry>
+    <title>Senior Research Scientist — Varian Medical Systems</title>
+    <link href="https://onehealthineers.wd3.myworkdayjobs.com/SHSJB/job/MSP-UM-6/Senior-Research-Scientist_R-30811" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:f02fe6ce8f8298423f0c0a3e9a2c238d</id>
+    <updated>2026-12-26T08:44:56Z</updated>
+    <author>
+      <name>Varian Medical Systems (Rank #745)</name>
+    </author>
+    <category term="Health Care" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF01 · Frontier Research &amp; Pre-Training | Seniority: Senior | Location: MSP UM 6 | Disclosed Base Salary: $109,920–$151,140</summary>
+  </entry>
+  <entry>
+    <title>Senior Research Scientist, Optimization Algorithms — Varian Medical Systems</title>
+    <link href="https://onehealthineers.wd3.myworkdayjobs.com/job/HEL-AA/Senior-Research-Scientist--Optimization-Algorithms_R-31898-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:da8f72370e92aeca6ee4cd75821d8b29</id>
+    <updated>2026-12-26T08:44:56Z</updated>
+    <author>
+      <name>Varian Medical Systems (Rank #745)</name>
+    </author>
+    <category term="Health Care" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF01 · Frontier Research &amp; Pre-Training | Seniority: Senior | Location: HEL AA</summary>
+  </entry>
+  <entry>
+    <title>Software Developer Computer Vision/ Intelligence Logic — Varian Medical Systems</title>
+    <link href="https://onehealthineers.wd3.myworkdayjobs.com/SHSJB/job/NTN-GR/Software-Developer-Computer-Vision--Intelligence-Logic_R-31097" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:1d029fd6e6247ac48d98bf2541c00715</id>
+    <updated>2026-12-26T08:44:56Z</updated>
+    <author>
+      <name>Varian Medical Systems (Rank #745)</name>
+    </author>
+    <category term="Health Care" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: NTN GR | Disclosed Base Salary: $118,300–$162,668</summary>
+  </entry>
+  <entry>
+    <title>Senior AI Engineer — Donaldson</title>
+    <link href="https://donaldson.wd115.myworkdayjobs.com/job/Gurgaon/Senior-AI-Engineer_JR-27919" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:617d73f0eaae23b6e778dccd5db730e1</id>
+    <updated>2026-12-26T08:46:53Z</updated>
+    <author>
+      <name>Donaldson (Rank #873)</name>
+    </author>
+    <category term="Industrials" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Gurgaon</summary>
+  </entry>
+  <entry>
+    <title>Senior AI Engineer — Donaldson</title>
+    <link href="https://donaldson.wd115.myworkdayjobs.com/job/Gurgaon/AI-Solution-Developer-Sr_JR-27338" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:81273a1058f9160bc74d3b52a5288624</id>
+    <updated>2026-12-26T08:46:53Z</updated>
+    <author>
+      <name>Donaldson (Rank #873)</name>
+    </author>
+    <category term="Industrials" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: Gurgaon</summary>
+  </entry>
+  <entry>
+    <title>Director, AI Platform, Architecture &amp; Governance — Ocwen Financial</title>
+    <link href="https://ebhz.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:dc2c990e1fc3edef0d58fc256f522480</id>
+    <updated>2026-12-26T08:47:53Z</updated>
+    <author>
+      <name>Ocwen Financial (Rank #951)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF05 · Inference, Serving &amp; AI Platform | Seniority: Exec / VP / Director | Location: Bangalore, India</summary>
+  </entry>
+</feed>

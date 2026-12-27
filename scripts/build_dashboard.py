@@ -605,11 +605,14 @@ def _render_open_data_bar(manifest: dict[str, Any] | None) -> str:
     rec_meta = by_name.get("fortune1000_receipts.csv") or {}
     post_meta = by_name.get("fortune1000_ai_postings.csv") or {}
     sum_meta = by_name.get("fortune1000_summary.json") or {}
+    atom_meta = by_name.get("fortune1000_ai_jobs_feed.xml") or {}
 
     def _meta_line(meta: dict[str, Any], fallback_label: str) -> str:
         parts: list[str] = []
         if meta.get("row_count") is not None and meta.get("format") == "csv":
             parts.append(f"{int(meta['row_count']):,} rows")
+        elif meta.get("row_count") is not None and meta.get("format") == "xml":
+            parts.append(f"{int(meta['row_count']):,} entries")
         else:
             parts.append(fallback_label)
         if meta.get("bytes") is not None:
@@ -640,10 +643,16 @@ def _render_open_data_bar(manifest: dict[str, Any] | None) -> str:
             _meta_line(sum_meta, "Summary JSON"),
         ),
         (
+            "exports/fortune1000_ai_jobs_feed.xml",
+            "ATOM RSS",
+            "Live AI Jobs Atom 1.0 Feed",
+            _meta_line(atom_meta, "Atom 1.0 entries"),
+        ),
+        (
             "exports/feed_manifest.json",
             "SHA-256",
             "Feed Checksum Manifest",
-            f"{schema_kicker} · {len(by_name) or 3} verified feeds",
+            f"{schema_kicker} · {len(by_name) or 4} verified feeds",
         ),
     ]
 
@@ -663,11 +672,127 @@ def _render_open_data_bar(manifest: dict[str, Any] | None) -> str:
     return f"""
     <section class="panel open-data-bar" id="openDataDownloads" aria-label="Open Data Downloads">
       <div class="panel-header">
-        <h2 class="panel-title">Open Data Downloads (CSV / JSON / SHA-256 Manifest)</h2>
+        <h2 class="panel-title">Open Data Downloads (CSV / JSON / Atom RSS / SHA-256 Manifest)</h2>
         <span class="panel-kicker">Public Static Feeds · {_esc(schema_kicker)}</span>
       </div>
       <div class="export-grid">
         {card_html}
+      </div>
+    </section>
+    """
+
+
+def _render_readiness_section(
+    analytics: dict[str, Any],
+    scorecard: dict[str, Any] | None,
+) -> str:
+    sectors = (scorecard or {}).get("sectors") or []
+    sector_opts = "".join(
+        f'<option value="{_esc(r.get("sector"))}">'
+        f'{_esc(r.get("sector"))} ({int(r.get("ai_postings") or 0)} live AI roles)</option>'
+        for r in sectors
+    )
+
+    cloud_skills = list((analytics.get("cloud_ai_stack_mentions") or {}).keys())
+    legacy_skills = list((analytics.get("legacy_enterprise_mentions") or {}).keys())
+    compliance_skills = list((analytics.get("compliance_mandate_mentions") or {}).keys())
+
+    def _chips(skills: list[str], cat: str) -> str:
+        return "".join(
+            f'<label class="skill-chip">'
+            f'<input type="checkbox" class="readiness-skill-cb" data-skill-cat="{cat}" value="{_esc(s)}" />'
+            f"<span>{_esc(s)}</span>"
+            f"</label>"
+            for s in skills
+        )
+
+    return f"""
+    <section class="panel readiness-panel" id="readiness" aria-label="Enterprise Readiness and Sector Fit Calculator">
+      <div class="panel-header">
+        <h2 class="panel-title">Enterprise Readiness &amp; Sector Fit Calculator</h2>
+        <span class="panel-kicker">Interactive 21-Sector Deterministic Scorer</span>
+      </div>
+
+      <div class="readiness-top-bar">
+        <div class="readiness-select-wrap">
+          <label class="kpi-label" for="readinessSectorSelect">Target Fortune 1000 Sector (All 21 Sectors)</label>
+          <select class="select" id="readinessSectorSelect" aria-label="Select target Fortune 1000 sector">
+            {sector_opts}
+          </select>
+        </div>
+        <div class="readiness-actions">
+          <button class="btn" id="readinessLoadTargetBtn" type="button">Load Sector Target Stack</button>
+          <button class="btn" id="readinessClearBtn" type="button">Clear Skills</button>
+        </div>
+      </div>
+
+      <div class="readiness-skill-groups">
+        <div class="skill-group">
+          <div class="kpi-label">Cloud &amp; AI Infrastructure Stack (45% Weight)</div>
+          <div class="skill-chips">{_chips(cloud_skills, "cloud")}</div>
+        </div>
+        <div class="skill-group">
+          <div class="kpi-label">Legacy Enterprise &amp; ERP Integration (25% Weight)</div>
+          <div class="skill-chips">{_chips(legacy_skills, "legacy")}</div>
+        </div>
+        <div class="skill-group">
+          <div class="kpi-label">Compliance &amp; Governance Mandates (30% Weight)</div>
+          <div class="skill-chips">{_chips(compliance_skills, "compliance")}</div>
+        </div>
+      </div>
+
+      <div class="readiness-results-grid">
+        <div class="readiness-card">
+          <div class="readiness-score-head">
+            <div>
+              <div class="kpi-label">Sector Readiness Score</div>
+              <div class="readiness-score-num" id="readinessScoreNum">0%</div>
+            </div>
+            <div class="readiness-badges">
+              <span class="status-pill status-skip" id="readinessBandPill">Select Skills</span>
+              <span class="tier-badge tier-high" id="readinessTierPill">High Signal</span>
+            </div>
+          </div>
+          <div class="bar-track" style="height:10px;margin:8px 0 10px;" role="presentation">
+            <div class="bar-fill bar-fill-primary" id="readinessScoreBar" style="width:0%"></div>
+          </div>
+          <div class="subline" id="readinessBasisNote"></div>
+
+          <div class="readiness-proof-box" id="readinessProofCard">
+            <div class="kpi-label">Recommended Flagship Proof Repo</div>
+            <div class="readiness-proof-head">
+              <span class="badge proof-badge" id="readinessProofBadge">—</span>
+              <span class="subline" id="readinessFamilyNote" style="margin:0;"></span>
+            </div>
+            <p class="readiness-proof-desc" id="readinessProofDesc"></p>
+          </div>
+
+          <div class="readiness-gaps-box">
+            <div class="gap-section">
+              <div class="kpi-label">Required Compliance &amp; Legacy Gaps</div>
+              <div class="gap-pills" id="readinessComplianceLegacyGaps"></div>
+            </div>
+            <div class="gap-section">
+              <div class="kpi-label">Cloud &amp; AI Stack Gaps</div>
+              <div class="gap-pills" id="readinessCloudGaps"></div>
+            </div>
+            <div class="gap-section">
+              <div class="kpi-label">Matched Target Skills</div>
+              <div class="gap-pills" id="readinessMatchedList"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="readiness-card">
+          <div class="readiness-postings-head">
+            <div>
+              <div class="kpi-label">Live F1000 Postings in Selected Sector</div>
+              <div class="readiness-postings-sub" id="readinessPostingsCount">0 live postings</div>
+            </div>
+            <button class="btn" id="readinessJumpBtn" type="button">Filter in Explorer ↓</button>
+          </div>
+          <div class="readiness-postings-list" id="readinessPostingsList"></div>
+        </div>
       </div>
     </section>
     """
@@ -850,6 +975,7 @@ def build_dashboard(
     status_labels_json = _safe_json_for_script(STATUS_LABELS)
     scorecard_html, scorecard_json = _render_scorecard_section(scorecard)
     open_data_html = _render_open_data_bar(manifest)
+    readiness_html = _render_readiness_section(analytics, scorecard)
     ats_lookup_html = _render_ats_lookup_section(receipts)
 
     html_doc = f"""<!DOCTYPE html>
@@ -859,6 +985,7 @@ def build_dashboard(
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Fortune 1000 Live AI Hiring Dashboard — Signal Desk Audit</title>
 <meta name="description" content="Full-universe multi-ATS audit of all 1,000 Fortune 1000 companies tracking live AI job postings, cloud stacks, legacy ERP integration, compliance mandates, and disclosed base salaries." />
+<link rel="alternate" type="application/atom+xml" title="Fortune 1000 Live AI Jobs Feed" href="exports/fortune1000_ai_jobs_feed.xml" />
 <style>
   :root {{
     --bg: #f6f4ef;
@@ -1524,15 +1651,238 @@ def build_dashboard(
 
   .export-grid {{
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 12px;
   }}
 
-  @media (max-width: 980px) {{
+  @media (max-width: 1120px) {{
     .export-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
   }}
   @media (max-width: 560px) {{
     .export-grid {{ grid-template-columns: 1fr; }}
+  }}
+
+  /* Enterprise Readiness & Sector Fit Calculator */
+  .readiness-panel {{
+    border-top: 3px solid var(--signal);
+  }}
+
+  .readiness-top-bar {{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }}
+
+  .readiness-select-wrap {{
+    flex: 1 1 320px;
+    max-width: 520px;
+  }}
+
+  .readiness-actions {{
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }}
+
+  .readiness-skill-groups {{
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+  }}
+
+  @media (max-width: 980px) {{
+    .readiness-skill-groups {{ grid-template-columns: 1fr; }}
+  }}
+
+  .skill-group {{
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }}
+
+  .skill-chips {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }}
+
+  .skill-chip {{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    font-size: 12px;
+    color: var(--ink);
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.12s ease, background 0.12s ease;
+  }}
+
+  .skill-chip:hover {{
+    border-color: var(--accent);
+  }}
+
+  .skill-chip input {{
+    margin: 0;
+    accent-color: var(--accent);
+  }}
+
+  .skill-chip.is-checked {{
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }}
+
+  .readiness-results-grid {{
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 16px;
+  }}
+
+  @media (max-width: 980px) {{
+    .readiness-results-grid {{ grid-template-columns: 1fr; }}
+  }}
+
+  .readiness-card {{
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+  }}
+
+  .readiness-score-head {{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }}
+
+  .readiness-score-num {{
+    font-family: var(--font-serif);
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }}
+
+  .readiness-badges {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: flex-end;
+  }}
+
+  .readiness-proof-box {{
+    margin-top: 14px;
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+  }}
+
+  .readiness-proof-head {{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+  }}
+
+  .readiness-proof-desc {{
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }}
+
+  .readiness-gaps-box {{
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }}
+
+  .gap-pills {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }}
+
+  .gap-pill {{
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }}
+
+  .gap-pill-alert {{
+    background: var(--signal-soft);
+    color: var(--signal);
+  }}
+
+  .gap-pill-cloud {{
+    background: rgba(3, 105, 161, 0.13);
+    color: var(--blue);
+  }}
+
+  .gap-pill-match {{
+    background: var(--accent-soft);
+    color: var(--accent);
+  }}
+
+  .readiness-postings-head {{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }}
+
+  .readiness-postings-sub {{
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+  }}
+
+  .readiness-postings-list {{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }}
+
+  .readiness-posting-item {{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }}
+
+  .readiness-posting-title {{
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 3px;
+  }}
+
+  .readiness-posting-meta {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    font-size: 11.5px;
+    color: var(--ink-muted);
   }}
 
   .export-card {{
@@ -1778,6 +2128,8 @@ def build_dashboard(
     {_render_trend_and_integrity_section(trends, audit)}
 
     {scorecard_html}
+
+    {readiness_html}
 
     <section class="panel" aria-label="Live Fortune 1000 AI Job Postings Explorer">
       <div class="panel-header">
@@ -2269,6 +2621,268 @@ def build_dashboard(
 
     renderLookup();
   }}
+
+  /* Enterprise Readiness & Sector Fit Calculator */
+  const rSelect = document.getElementById("readinessSectorSelect");
+  const rLoadBtn = document.getElementById("readinessLoadTargetBtn");
+  const rClearBtn = document.getElementById("readinessClearBtn");
+  const rScoreNum = document.getElementById("readinessScoreNum");
+  const rScoreBar = document.getElementById("readinessScoreBar");
+  const rBandPill = document.getElementById("readinessBandPill");
+  const rTierPill = document.getElementById("readinessTierPill");
+  const rBasisNote = document.getElementById("readinessBasisNote");
+  const rProofBadge = document.getElementById("readinessProofBadge");
+  const rFamilyNote = document.getElementById("readinessFamilyNote");
+  const rProofDesc = document.getElementById("readinessProofDesc");
+  const rCompLegGaps = document.getElementById("readinessComplianceLegacyGaps");
+  const rCloudGaps = document.getElementById("readinessCloudGaps");
+  const rMatchedList = document.getElementById("readinessMatchedList");
+  const rPostingsCount = document.getElementById("readinessPostingsCount");
+  const rPostingsList = document.getElementById("readinessPostingsList");
+  const rJumpBtn = document.getElementById("readinessJumpBtn");
+  const rCheckboxes = Array.prototype.slice.call(document.querySelectorAll(".readiness-skill-cb"));
+
+  if (rSelect && SCORECARD.length) {{
+    const PROOF_DESCRIPTIONS = {{
+      "trustplane-firewall": "Demonstrates policy-enforced LLM guardrails, PII/audit logging, and model-risk controls required by regulated finance, defense, and governance teams.",
+      "clinical-audit-workbench": "Demonstrates auditable clinical/regulatory AI workflows aligned with HIPAA/PHI, FDA 21 CFR Part 11, and high-stakes verification protocols.",
+      "ai-platform-mesh": "Demonstrates multi-cloud orchestration, enterprise ERP/data-bus integration (SAP, Kafka, OT/SCADA), and resilient production AI platform routing.",
+      "vericite-rag": "Demonstrates citation-grounded enterprise retrieval and deterministic evaluation over proprietary operational and product knowledge bases.",
+      "dataforge-align": "Demonstrates post-training data curation, fine-tuning/LoRA pipelines, and systematic alignment benchmarks for model engineering teams.",
+      "inferlens-bench": "Demonstrates GPU inference latency/throughput benchmarking, vLLM/TensorRT serving optimization, and cost-per-token observability."
+    }};
+
+    const SECTOR_FALLBACKS = {{
+      "Aerospace & Defense": {{
+        cloud: ["AWS / Bedrock", "PyTorch"],
+        legacy: ["SCADA / PLC / OT"],
+        compliance: ["FedRAMP / Clearance / CMMC", "SOC 2 / ISO 27001"]
+      }},
+      "Food & Drug Stores": {{
+        cloud: ["Azure / Azure OpenAI", "RAG / Vector Search"],
+        legacy: ["SAP / S4HANA"],
+        compliance: ["HIPAA / PHI", "GDPR / CCPA / Privacy"]
+      }},
+      "Energy": {{
+        cloud: ["Azure / Azure OpenAI", "AWS / Bedrock", "LangChain / LangGraph / MCP"],
+        legacy: ["SCADA / PLC / OT", "SAP / S4HANA"],
+        compliance: ["SOC 2 / ISO 27001"]
+      }},
+      "Transportation": {{
+        cloud: ["AWS / Bedrock", "Kubernetes / Docker"],
+        legacy: ["Kafka / Spark / Airflow", "SAP / S4HANA"],
+        compliance: ["SOC 2 / ISO 27001"]
+      }},
+      "Telecommunications": {{
+        cloud: ["PyTorch", "Kubernetes / Docker", "vLLM / SGLang / TensorRT"],
+        legacy: ["Kafka / Spark / Airflow", "ServiceNow"],
+        compliance: ["GDPR / CCPA / Privacy", "SOC 2 / ISO 27001"]
+      }},
+      "Media": {{
+        cloud: ["PyTorch", "Fine-Tuning / LoRA / RLHF", "AWS / Bedrock"],
+        legacy: ["Salesforce"],
+        compliance: ["GDPR / CCPA / Privacy"]
+      }},
+      "Business Services": {{
+        cloud: ["Azure / Azure OpenAI", "RAG / Vector Search"],
+        legacy: ["Salesforce", "ServiceNow"],
+        compliance: ["SOC 2 / ISO 27001", "GDPR / CCPA / Privacy"]
+      }}
+    }};
+
+    const DEFAULT_FALLBACK = {{
+      cloud: ["Azure / Azure OpenAI", "AWS / Bedrock", "RAG / Vector Search"],
+      legacy: ["SAP / S4HANA"],
+      compliance: ["GDPR / CCPA / Privacy", "SOC 2 / ISO 27001"]
+    }};
+
+    const scBySector = {{}};
+    SCORECARD.forEach(function (row) {{
+      scBySector[row.sector] = row;
+    }});
+
+    function getTargetProfile(sectorName) {{
+      const row = scBySector[sectorName] || SCORECARD[0];
+      const obsCloud = row.top_cloud_stacks || [];
+      const obsLegacy = row.top_legacy_systems || [];
+      const obsComp = row.top_compliance || [];
+      const hasObserved = obsCloud.length > 0 || obsLegacy.length > 0 || obsComp.length > 0;
+      if (hasObserved) {{
+        return {{
+          row: row,
+          cloud: obsCloud,
+          legacy: obsLegacy,
+          compliance: obsComp,
+          basis: "Observed F1000 JD Signal (" + (row.ai_postings || 0) + " live postings audited in " + row.sector + ")"
+        }};
+      }}
+      const fb = SECTOR_FALLBACKS[row.sector] || DEFAULT_FALLBACK;
+      return {{
+        row: row,
+        cloud: fb.cloud,
+        legacy: fb.legacy,
+        compliance: fb.compliance,
+        basis: "Sector Baseline Profile (0 full JDs parsed in current public ATS snapshot for " + row.sector + ")"
+      }};
+    }}
+
+    function syncChipStyles() {{
+      rCheckboxes.forEach(function (cb) {{
+        const lbl = cb.closest(".skill-chip");
+        if (lbl) lbl.classList.toggle("is-checked", cb.checked);
+      }});
+    }}
+
+    function renderReadiness() {{
+      syncChipStyles();
+      const sectorName = rSelect.value || SCORECARD[0].sector;
+      const profile = getTargetProfile(sectorName);
+      const row = profile.row;
+
+      const selected = {{}};
+      rCheckboxes.forEach(function (cb) {{
+        if (cb.checked) selected[cb.value] = true;
+      }});
+
+      const cats = [
+        {{ key: "cloud", req: profile.cloud, weight: 45 }},
+        {{ key: "legacy", req: profile.legacy, weight: 25 }},
+        {{ key: "compliance", req: profile.compliance, weight: 30 }}
+      ];
+
+      let activeWeightSum = 0;
+      cats.forEach(function (c) {{
+        if (c.req.length > 0) activeWeightSum += c.weight;
+      }});
+
+      let score = 0;
+      const matched = [];
+      const cloudGaps = [];
+      const compLegGaps = [];
+
+      cats.forEach(function (c) {{
+        if (!c.req.length) return;
+        let hits = 0;
+        c.req.forEach(function (skill) {{
+          if (selected[skill]) {{
+            hits += 1;
+            matched.push(skill);
+          }} else if (c.key === "cloud") {{
+            cloudGaps.push(skill);
+          }} else {{
+            compLegGaps.push((c.key === "compliance" ? "[Compliance] " : "[Legacy] ") + skill);
+          }}
+        }});
+        const normWeight = (c.weight / Math.max(activeWeightSum, 1)) * 100;
+        score += (hits / c.req.length) * normWeight;
+      }});
+
+      const rounded = Math.round(score);
+      rScoreNum.textContent = rounded + "%";
+      rScoreBar.style.width = rounded + "%";
+
+      if (rounded >= 80) {{
+        rBandPill.className = "status-pill status-pass";
+        rBandPill.textContent = "High Sector Fit";
+      }} else if (rounded >= 45) {{
+        rBandPill.className = "status-pill status-legacy";
+        rBandPill.textContent = "Partial Fit";
+      }} else {{
+        rBandPill.className = "status-pill status-fail";
+        rBandPill.textContent = "Skill Gaps Detected";
+      }}
+
+      const tier = row.opportunity_tier || "Opaque / Low Public ATS";
+      rTierPill.textContent = tier;
+      rTierPill.className =
+        "tier-badge " +
+        (tier === "High Signal" ? "tier-high" : (tier === "Emerging" ? "tier-emerging" : "tier-opaque"));
+      rBasisNote.textContent = profile.basis;
+
+      const proof = row.recommended_flagship_proof || "vericite-rag";
+      rProofBadge.textContent = proof;
+      rFamilyNote.textContent = row.top_job_family ? "Dominant Family: " + row.top_job_family : "ATS Openness: " + Number(row.ats_openness_pct || 0).toFixed(1) + "%";
+      rProofDesc.textContent = PROOF_DESCRIPTIONS[proof] || "Matches this sector's enterprise AI architecture requirements.";
+
+      rCompLegGaps.innerHTML = compLegGaps.length
+        ? compLegGaps.map(function (g) {{ return '<span class="gap-pill gap-pill-alert">' + esc(g) + "</span>"; }}).join("")
+        : '<span class="subline">No unresolved compliance or legacy ERP gaps for this sector.</span>';
+
+      rCloudGaps.innerHTML = cloudGaps.length
+        ? cloudGaps.map(function (g) {{ return '<span class="gap-pill gap-pill-cloud">' + esc(g) + "</span>"; }}).join("")
+        : '<span class="subline">All target cloud &amp; AI stack requirements covered.</span>';
+
+      rMatchedList.innerHTML = matched.length
+        ? matched.map(function (m) {{ return '<span class="gap-pill gap-pill-match">' + esc(m) + "</span>"; }}).join("")
+        : '<span class="subline">Toggle skills above to compute deterministic fit.</span>';
+
+      const sectorPostings = POSTINGS.filter(function (p) {{ return p.sector === row.sector; }});
+      rPostingsCount.textContent = sectorPostings.length + " live posting" + (sectorPostings.length === 1 ? "" : "s") + " in " + row.sector;
+      rJumpBtn.disabled = sectorPostings.length === 0;
+
+      if (!sectorPostings.length) {{
+        rPostingsList.innerHTML =
+          '<p class="empty-note">0 live AI postings indexed via public JSON ATS endpoints in ' + esc(row.sector) +
+          " (" + Number(row.public_ats_verified_companies || 0) + " of " + Number(row.total_f1000_companies || 0) +
+          " companies expose a verified public ATS). Lead with <strong>" + esc(proof) + "</strong> for direct enterprise outreach.</p>";
+      }} else {{
+        rPostingsList.innerHTML = sectorPostings.slice(0, 6).map(function (p) {{
+          const href = safeUrl(p.url);
+          const titleHtml = href
+            ? '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(p.title) + "</a>"
+            : esc(p.title);
+          const atsLabel = ATS_LABELS[p.ats] || p.ats;
+          const salText = p.salary_mid ? '<span class="badge badge-signal">' + esc(fmtSalary(p)) + "</span>" : "";
+          return (
+            '<div class="readiness-posting-item">' +
+              '<div class="readiness-posting-title">' + titleHtml + "</div>" +
+              '<div class="readiness-posting-meta">' +
+                "<strong>#" + p.rank + " " + esc(p.company) + "</strong>" +
+                '<span class="badge">' + esc(atsLabel) + "</span>" +
+                "<span>" + esc(p.seniority) + "</span>" +
+                salText +
+              "</div>" +
+            "</div>"
+          );
+        }}).join("");
+      }}
+    }}
+
+    rSelect.addEventListener("change", renderReadiness);
+    rCheckboxes.forEach(function (cb) {{
+      cb.addEventListener("change", renderReadiness);
+    }});
+
+    rLoadBtn.addEventListener("click", function () {{
+      const profile = getTargetProfile(rSelect.value || SCORECARD[0].sector);
+      const targetSet = {{}};
+      profile.cloud.concat(profile.legacy, profile.compliance).forEach(function (s) {{
+        targetSet[s] = true;
+      }});
+      rCheckboxes.forEach(function (cb) {{
+        cb.checked = !!targetSet[cb.value];
+      }});
+      renderReadiness();
+    }});
+
+    rClearBtn.addEventListener("click", function () {{
+      rCheckboxes.forEach(function (cb) {{
+        cb.checked = false;
+      }});
+      renderReadiness();
+    }});
+
+    rJumpBtn.addEventListener("click", function () {{
+      const sec = rSelect.value;
+      if (!sec) return;
+      sectorFilter.value = sec;
+      render();
+      const tbl = document.getElementById("postingsTable");
+      if (tbl && tbl.scrollIntoView) tbl.scrollIntoView({{ behavior: "smooth", block: "start" }});
+    }});
+
+    renderReadiness();
+  }}
 }})();
 </script>
 </body>
@@ -2276,7 +2890,7 @@ def build_dashboard(
 """
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(html_doc, encoding="utf-8")
+    out_path.write_text(html_doc, encoding="utf-8", newline="\n")
     print(f"[OK] Wrote {out_path} ({len(postings)} postings, {len(html_doc):,} bytes)")
     return out_path
 

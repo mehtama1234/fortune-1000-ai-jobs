@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -229,15 +230,19 @@ def test_dashboard_html_integrity_and_zero_cdn() -> None:
     for tier in OPPORTUNITY_TIERS:
         assert tier in html_text, f"Opportunity tier {tier} missing from dashboard scorecard"
 
-    # 1,000-company ATS lookup & Open Data Downloads links
+    # 1,000-company ATS lookup, Readiness Calculator & Open Data Downloads links
     assert "All 1,000 Fortune 1000 Companies ATS Lookup" in html_text
     assert "atsLookupTable" in html_text
     assert "const RECEIPTS = [" in html_text
-    assert "Open Data Downloads (CSV / JSON / SHA-256 Manifest)" in html_text
+    assert 'id="readiness"' in html_text
+    assert "Enterprise Readiness &amp; Sector Fit Calculator" in html_text
+    assert "readinessSectorSelect" in html_text
+    assert "Open Data Downloads (CSV / JSON / Atom RSS / SHA-256 Manifest)" in html_text
     for export_href in (
         "exports/fortune1000_receipts.csv",
         "exports/fortune1000_ai_postings.csv",
         "exports/fortune1000_summary.json",
+        "exports/fortune1000_ai_jobs_feed.xml",
         "exports/feed_manifest.json",
     ):
         assert export_href in html_text, f"Export link {export_href} missing from docs/index.html"
@@ -431,10 +436,12 @@ def test_public_feeds_csv_json_and_manifest_checksums() -> None:
     receipts_csv = exports_dir / "fortune1000_receipts.csv"
     postings_csv = exports_dir / "fortune1000_ai_postings.csv"
     summary_json = exports_dir / "fortune1000_summary.json"
+    atom_xml = exports_dir / "fortune1000_ai_jobs_feed.xml"
     manifest_json = exports_dir / "feed_manifest.json"
 
-    for path in (receipts_csv, postings_csv, summary_json, manifest_json):
+    for path in (receipts_csv, postings_csv, summary_json, atom_xml, manifest_json):
         assert path.is_file(), f"Expected exported feed file missing: {path}"
+        assert b"\r\n" not in path.read_bytes(), f"CRLF line endings found in {path.name}"
 
     analytics = json.loads((REPO_ROOT / "data" / "fortune1000_analytics.json").read_text(encoding="utf-8"))
     expected_postings = int(analytics["coverage"]["total_ai_postings"])
@@ -484,6 +491,29 @@ def test_public_feeds_csv_json_and_manifest_checksums() -> None:
     assert summary["coverage"]["total_ai_postings"] == expected_postings
     assert summary["sector_scorecard"]["total_sectors"] == 21
 
+    # Validate Atom 1.0 XML feed structure and entry count
+    atom_ns = "http://www.w3.org/2005/Atom"
+    ns = {"atom": atom_ns}
+    root = ET.parse(atom_xml).getroot()
+    assert root.tag == f"{{{atom_ns}}}feed"
+    assert root.findtext("atom:title", default="", namespaces=ns)
+    assert root.findtext("atom:id", default="", namespaces=ns)
+    assert root.findtext("atom:updated", default="", namespaces=ns)
+    entries = root.findall("atom:entry", namespaces=ns)
+    assert len(entries) == expected_postings
+    for entry in entries:
+        assert entry.findtext("atom:title", default="", namespaces=ns)
+        link_el = entry.find("atom:link", namespaces=ns)
+        assert link_el is not None and link_el.attrib.get("href", "").startswith("http")
+        assert entry.findtext("atom:id", default="", namespaces=ns).startswith("urn:fortune1000-ai-jobs:")
+        assert entry.findtext("atom:updated", default="", namespaces=ns)
+        author_name = entry.findtext("atom:author/atom:name", default="", namespaces=ns)
+        assert "(Rank #" in author_name
+        cat_el = entry.find("atom:category", namespaces=ns)
+        assert cat_el is not None and cat_el.attrib.get("term")
+        summary_text = entry.findtext("atom:summary", default="", namespaces=ns)
+        assert "ATS:" in summary_text and "Job Family:" in summary_text and "Seniority:" in summary_text
+
     manifest = json.loads(manifest_json.read_text(encoding="utf-8"))
     assert manifest["schema"] == "fortune1000.feeds.v1"
     assert manifest.get("generated_at_utc")
@@ -492,6 +522,7 @@ def test_public_feeds_csv_json_and_manifest_checksums() -> None:
         "fortune1000_receipts.csv",
         "fortune1000_ai_postings.csv",
         "fortune1000_summary.json",
+        "fortune1000_ai_jobs_feed.xml",
     }
 
     for entry in files:
@@ -502,5 +533,5 @@ def test_public_feeds_csv_json_and_manifest_checksums() -> None:
         assert entry["sha256"] == hashlib.sha256(raw).hexdigest()
         if entry["filename"] == "fortune1000_receipts.csv":
             assert entry["row_count"] == 1000
-        elif entry["filename"] == "fortune1000_ai_postings.csv":
+        elif entry["filename"] in ("fortune1000_ai_postings.csv", "fortune1000_ai_jobs_feed.xml"):
             assert entry["row_count"] == expected_postings

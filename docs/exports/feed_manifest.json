@@ -1,6 +1,6 @@
 {
   "schema": "fortune1000.feeds.v1",
-  "generated_at_utc": "2026-12-27T01:02:06.637296+00:00",
+  "generated_at_utc": "2026-12-27T02:46:42.780217+00:00",
   "source_analytics_generated_at_utc": "2026-12-26T18:28:51.845653+00:00",
   "files": [
     {
@@ -28,7 +28,16 @@
       "description": "API summary combining coverage, ATS topology, stacks, salaries, and 21-sector scorecard.",
       "row_count": 1,
       "bytes": 20310,
-      "sha256": "59e8aad1766489b8abd40762bf9e568a8c41e2806d073a505c8b5f5673700b81"
+      "sha256": "3e4abbae2f5143808ba4575b365d6077ac4d7d0443951341e21d4d1135eef3a7"
+    },
+    {
+      "filename": "fortune1000_ai_jobs_feed.xml",
+      "relative_path": "exports/fortune1000_ai_jobs_feed.xml",
+      "format": "xml",
+      "description": "Atom 1.0 syndication feed of all live Fortune 1000 AI job postings.",
+      "row_count": 129,
+      "bytes": 83400,
+      "sha256": "fb22c0ca8e8f1a6d63422cde5af341f23dac5c206183643b5cc7c297cc9e4dd8"
     }
   ]
 }

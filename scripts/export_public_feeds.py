@@ -1,10 +1,11 @@
-"""Export public CSV & JSON open-data feeds with SHA-256 manifest into docs/exports/."""
+"""Export public CSV, JSON & Atom 1.0 open-data feeds with SHA-256 manifest into docs/exports/."""
 from __future__ import annotations
 
 import csv
 import hashlib
 import json
 import sqlite3
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -17,6 +18,22 @@ EXPORTS_DIR = REPO_ROOT / "docs" / "exports"
 
 FEEDS_SCHEMA = "fortune1000.feeds.v1"
 SUMMARY_SCHEMA = "fortune1000.summary.v1"
+ATOM_NS = "http://www.w3.org/2005/Atom"
+FEED_BASE_URL = "https://mehta-rohan.github.io/fortune-1000-ai-jobs/"
+ATOM_SELF_URL = f"{FEED_BASE_URL}exports/fortune1000_ai_jobs_feed.xml"
+
+ATS_DISPLAY_NAMES: dict[str, str] = {
+    "workday": "Workday CXS",
+    "oracle_orc": "Oracle Recruiting Cloud",
+    "smartrecruiters": "SmartRecruiters",
+    "greenhouse": "Greenhouse",
+    "lever": "Lever",
+    "ashby": "Ashby",
+    "successfactors": "SAP SuccessFactors",
+    "phenom": "Phenom People",
+    "icims": "iCIMS",
+    "taleo": "Oracle Taleo",
+}
 
 RECEIPTS_COLUMNS = (
     "rank",
@@ -65,6 +82,111 @@ def _write_csv(path: Path, columns: tuple[str, ...], rows: list[sqlite3.Row]) ->
     return len(rows)
 
 
+def _normalize_rfc3339(raw: str | None, fallback: str) -> str:
+    val = (raw or "").strip()
+    if not val:
+        return fallback
+    try:
+        if len(val) == 10 and val[4] == "-" and val[7] == "-":
+            dt = datetime.strptime(val, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        else:
+            dt = datetime.fromisoformat(val.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            else:
+                dt = dt.astimezone(timezone.utc)
+        return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        return fallback
+
+
+def _format_salary_summary(salary_min: int | None, salary_max: int | None) -> str:
+    if salary_min is not None and salary_max is not None:
+        return f"${int(salary_min):,}–${int(salary_max):,}"
+    if salary_min is not None:
+        return f"${int(salary_min):,}+"
+    if salary_max is not None:
+        return f"Up to ${int(salary_max):,}"
+    return ""
+
+
+def _write_atom_feed(path: Path, rows: list[sqlite3.Row], updated_utc: str) -> int:
+    ET.register_namespace("", ATOM_NS)
+
+    def _tag(name: str) -> str:
+        return f"{{{ATOM_NS}}}{name}"
+
+    feed_updated = _normalize_rfc3339(updated_utc, datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    feed = ET.Element(_tag("feed"))
+    ET.SubElement(feed, _tag("title")).text = "Fortune 1000 Live AI Jobs Feed"
+    ET.SubElement(feed, _tag("subtitle")).text = (
+        "Live deduplicated AI, ML, and LLM job postings audited across public JSON ATS endpoints of the Fortune 1000."
+    )
+    ET.SubElement(feed, _tag("id")).text = ATOM_SELF_URL
+    ET.SubElement(
+        feed,
+        _tag("link"),
+        {"href": ATOM_SELF_URL, "rel": "self", "type": "application/atom+xml"},
+    )
+    ET.SubElement(
+        feed,
+        _tag("link"),
+        {"href": FEED_BASE_URL, "rel": "alternate", "type": "text/html"},
+    )
+    ET.SubElement(feed, _tag("updated")).text = feed_updated
+
+    for row in rows:
+        entry = ET.SubElement(feed, _tag("entry"))
+        company = str(row["company_name"])
+        rank = int(row["rank"])
+        title = str(row["title"])
+        sector = str(row["sector"])
+        ats_code = str(row["ats_provider"])
+        ats_label = ATS_DISPLAY_NAMES.get(ats_code, ats_code)
+        job_family = str(row["job_family"] or "Unspecified")
+        seniority = str(row["seniority"] or "Unspecified")
+        location = str(row["location"] or "").strip()
+        url = str(row["url"] or "").strip()
+        posting_hash = str(row["posting_hash"])
+
+        ET.SubElement(entry, _tag("title")).text = f"{title} — {company}"
+        href = url if url.startswith(("http://", "https://")) else FEED_BASE_URL
+        ET.SubElement(
+            entry,
+            _tag("link"),
+            {"href": href, "rel": "alternate", "type": "text/html"},
+        )
+        ET.SubElement(entry, _tag("id")).text = f"urn:fortune1000-ai-jobs:{posting_hash}"
+        entry_updated = _normalize_rfc3339(
+            row["collected_at_utc"] or row["posted_at"],
+            feed_updated,
+        )
+        ET.SubElement(entry, _tag("updated")).text = entry_updated
+
+        author = ET.SubElement(entry, _tag("author"))
+        ET.SubElement(author, _tag("name")).text = f"{company} (Rank #{rank})"
+
+        ET.SubElement(entry, _tag("category"), {"term": sector})
+
+        summary_parts = [
+            f"ATS: {ats_label}",
+            f"Job Family: {job_family}",
+            f"Seniority: {seniority}",
+        ]
+        if location:
+            summary_parts.append(f"Location: {location}")
+        salary_str = _format_salary_summary(row["salary_min"], row["salary_max"])
+        if salary_str:
+            summary_parts.append(f"Disclosed Base Salary: {salary_str}")
+        ET.SubElement(entry, _tag("summary"), {"type": "text"}).text = " | ".join(summary_parts)
+
+    ET.indent(feed, space="  ")
+    xml_body = ET.tostring(feed, encoding="unicode")
+    xml_text = '<?xml version="1.0" encoding="UTF-8"?>\n' + xml_body + "\n"
+    path.write_text(xml_text, encoding="utf-8", newline="\n")
+    return len(rows)
+
+
 def export_public_feeds(
     db_path: Path = DB_PATH,
     analytics_path: Path = ANALYTICS_PATH,
@@ -90,7 +212,7 @@ def export_public_feeds(
 
         posting_rows = conn.execute(
             f"""
-            SELECT {", ".join(POSTINGS_COLUMNS)}
+            SELECT {", ".join(POSTINGS_COLUMNS)}, posting_hash, posted_at, collected_at_utc
             FROM job_postings
             ORDER BY rank ASC, company_name ASC, title ASC
             """
@@ -133,6 +255,13 @@ def export_public_feeds(
         newline="\n",
     )
 
+    atom_path = exports_dir / "fortune1000_ai_jobs_feed.xml"
+    atom_count = _write_atom_feed(
+        atom_path,
+        posting_rows,
+        str(analytics.get("generated_at_utc") or generated_at_utc),
+    )
+
     exported_specs = [
         (
             receipts_path,
@@ -151,6 +280,12 @@ def export_public_feeds(
             "json",
             1,
             "API summary combining coverage, ATS topology, stacks, salaries, and 21-sector scorecard.",
+        ),
+        (
+            atom_path,
+            "xml",
+            atom_count,
+            "Atom 1.0 syndication feed of all live Fortune 1000 AI job postings.",
         ),
     ]
 
