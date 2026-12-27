@@ -130,6 +130,7 @@ def export_public_feeds(
     summary_path.write_text(
         json.dumps(summary_payload, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
 
     exported_specs = [
@@ -177,6 +178,7 @@ def export_public_feeds(
     manifest_path.write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
+        newline="\n",
     )
 
     print(

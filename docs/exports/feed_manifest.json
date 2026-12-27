@@ -1,6 +1,6 @@
 {
   "schema": "fortune1000.feeds.v1",
-  "generated_at_utc": "2026-12-26T23:53:21.435751+00:00",
+  "generated_at_utc": "2026-12-27T01:02:06.637296+00:00",
   "source_analytics_generated_at_utc": "2026-12-26T18:28:51.845653+00:00",
   "files": [
     {
@@ -27,8 +27,8 @@
       "format": "json",
       "description": "API summary combining coverage, ATS topology, stacks, salaries, and 21-sector scorecard.",
       "row_count": 1,
-      "bytes": 21006,
-      "sha256": "bcbd5fb348032f35e8fdacc403e5047b3fbc8263f4916b5d1ff7370a7fb3fae8"
+      "bytes": 20310,
+      "sha256": "59e8aad1766489b8abd40762bf9e568a8c41e2806d073a505c8b5f5673700b81"
     }
   ]
 }
