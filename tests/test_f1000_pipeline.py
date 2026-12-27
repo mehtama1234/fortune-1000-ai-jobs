@@ -11,6 +11,11 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
+from f1000_jobs.company_brief import (  # noqa: E402
+    BRIEF_SCHEMA,
+    build_company_brief,
+    format_company_brief_markdown,
+)
 from f1000_jobs.db import FortuneJobsDB, compute_posting_hash  # noqa: E402
 from f1000_jobs.discovery import (  # noqa: E402
     KNOWN_ATS_BY_DOMAIN,
@@ -576,3 +581,89 @@ def test_executive_briefing_artifacts_and_dashboard_link() -> None:
     # Dashboard links to briefing.html
     assert 'href="briefing.html"' in dash_html
     assert "Executive Briefing" in dash_html
+
+
+def test_company_brief_indexed_and_non_indexed_and_modal() -> None:
+    import sqlite3
+
+    db_path = REPO_ROOT / "data" / "fortune1000_jobs.sqlite"
+    sc_path = REPO_ROOT / "data" / "sector_scorecard.json"
+    scorecard = json.loads(sc_path.read_text(encoding="utf-8"))
+
+    conn = sqlite3.connect(str(db_path))
+    conn.row_factory = sqlite3.Row
+    try:
+        receipts = [dict(r) for r in conn.execute("SELECT * FROM company_receipts ORDER BY rank ASC").fetchall()]
+        postings = [dict(r) for r in conn.execute("SELECT * FROM job_postings ORDER BY rank ASC").fetchall()]
+    finally:
+        conn.close()
+
+    banned = ("revolutionary", "paradigm shift", "state-of-the-art", "holistic", "unlocks", "seamless")
+
+    # 1. Indexed hiring company: Capital One (rank #126) by rank and by substring
+    cap_by_rank = build_company_brief(126, receipts, postings, scorecard)
+    cap_by_name = build_company_brief("Capital One", receipts, postings, scorecard)
+    assert cap_by_rank["schema"] == BRIEF_SCHEMA
+    assert cap_by_rank["rank"] == 126
+    assert cap_by_name["rank"] == 126
+    assert "Capital One" in cap_by_rank["company_name"]
+    assert cap_by_rank["sector"] == "Financials"
+    assert cap_by_rank["ats_provider"] == "workday"
+    assert cap_by_rank["audit_status"] == "indexed"
+    assert cap_by_rank["ai_jobs_found"] > 0
+    assert cap_by_rank["jds_fetched"] > 0
+    assert len(cap_by_rank["live_postings"]) == cap_by_rank["ai_jobs_found"]
+    assert cap_by_rank["sector_opportunity_tier"] == "High Signal"
+    assert cap_by_rank["recommended_flagship_proof"] == "trustplane-firewall"
+    assert len(cap_by_rank["outreach_pitch_angles"]) == 3
+    for p in cap_by_rank["live_postings"]:
+        for key in ("title", "family", "seniority", "salary", "url"):
+            assert key in p
+
+    cap_md = format_company_brief_markdown(cap_by_rank)
+    assert "# Enterprise Target Brief: Capital One" in cap_md
+    assert "#126" in cap_md
+    assert "trustplane-firewall" in cap_md
+    assert "## Live AI Postings" in cap_md
+    assert "## Tailored Outreach Pitch Angles" in cap_md
+    for cliche in banned:
+        assert cliche not in cap_md.lower(), f"Banned cliche in Capital One brief: {cliche}"
+
+    # 2. Non-indexed F1000 company: Walmart (rank #1)
+    wmt_by_rank = build_company_brief(1, receipts, postings, scorecard)
+    wmt_by_name = build_company_brief("walmart", receipts, postings, scorecard)
+    assert wmt_by_rank["rank"] == 1
+    assert wmt_by_name["rank"] == 1
+    assert wmt_by_rank["company_name"] == "Walmart"
+    assert wmt_by_rank["audit_status"] != "indexed"
+    assert wmt_by_rank["ai_jobs_found"] == 0
+    assert wmt_by_rank["live_postings"] == []
+    assert wmt_by_rank["sector_opportunity_tier"] in OPPORTUNITY_TIERS
+    assert wmt_by_rank["recommended_flagship_proof"] in FLAGSHIP_PROOFS
+    assert len(wmt_by_rank["outreach_pitch_angles"]) == 3
+
+    wmt_md = format_company_brief_markdown(wmt_by_rank)
+    assert "# Enterprise Target Brief: Walmart (Fortune #1)" in wmt_md
+    assert "0 live AI postings indexed" in wmt_md
+    for cliche in banned:
+        assert cliche not in wmt_md.lower(), f"Banned cliche in Walmart brief: {cliche}"
+
+    # 3. Unknown company raises KeyError
+    try:
+        build_company_brief("Nonexistent MegaCorp 99999", receipts, postings, scorecard)
+        raise AssertionError("Expected KeyError for unknown company")
+    except KeyError:
+        pass
+
+    # 4. Interactive Company Brief modal renders in docs/index.html with zero external CDNs
+    dash_html = (REPO_ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    dash_lower = dash_html.lower()
+    assert '<script src="http' not in dash_lower
+    assert '<link href="http' not in dash_lower
+    assert 'id="companyBriefModal"' in dash_html
+    assert "Download Brief (.md)" in dash_html
+    assert "btn-brief" in dash_html
+    assert "openCompanyBrief" in dash_html
+    assert "formatCompanyBriefMarkdown" in dash_html
+    for cliche in banned:
+        assert cliche not in dash_lower, f"Banned cliche in docs/index.html: {cliche}"

@@ -313,12 +313,16 @@ def _load_sqlite_payload(
         receipt_rows = conn.execute(
             """
             SELECT
+                company_slug,
                 rank,
                 company_name,
                 sector,
+                industry,
+                domain,
                 ats_provider,
                 status,
-                ai_jobs_found
+                ai_jobs_found,
+                jds_fetched
             FROM company_receipts
             ORDER BY rank ASC, company_name ASC
             """
@@ -331,12 +335,16 @@ def _load_sqlite_payload(
             receipt_statuses[st] = receipt_statuses.get(st, 0) + 1
             receipts.append(
                 {
+                    "slug": str(r["company_slug"] or ""),
                     "rank": int(r["rank"]),
                     "name": str(r["company_name"]),
                     "sector": str(r["sector"]),
+                    "industry": str(r["industry"] or ""),
+                    "domain": str(r["domain"] or ""),
                     "ats_provider": str(r["ats_provider"]),
                     "status": st,
                     "ai_jobs_found": int(r["ai_jobs_found"] or 0),
+                    "jds_fetched": int(r["jds_fetched"] or 0),
                 }
             )
     finally:
@@ -853,6 +861,7 @@ def _render_ats_lookup_section(receipts: list[dict[str, Any]]) -> str:
               <th data-lu-sort="ats_provider">ATS Provider</th>
               <th data-lu-sort="status">Audit Status</th>
               <th data-lu-sort="ai_jobs_found">AI Roles</th>
+              <th>Target Brief</th>
             </tr>
           </thead>
           <tbody id="lookupBody"></tbody>
@@ -1968,6 +1977,157 @@ def build_dashboard(
   .status-blocked {{ background: rgba(185, 28, 28, 0.14); color: var(--danger); }}
   .status-other {{ background: var(--surface-alt); color: var(--ink-muted); border: 1px solid var(--border-strong); }}
 
+  .btn-brief {{
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-family: var(--font-mono);
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }}
+  .btn-brief:hover {{
+    background: var(--accent);
+    color: #ffffff;
+  }}
+
+  /* 1-Page Enterprise Target Brief Modal */
+  .brief-modal-backdrop {{
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(12, 15, 20, 0.62);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }}
+  .brief-modal-backdrop[hidden] {{
+    display: none;
+  }}
+  .brief-modal {{
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 820px;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }}
+  .brief-modal-head {{
+    padding: 18px 22px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    background: var(--surface-alt);
+  }}
+  .brief-modal-kicker {{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }}
+  .brief-modal-title {{
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    line-height: 1.2;
+  }}
+  .brief-modal-sub {{
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+  }}
+  .brief-modal-actions {{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }}
+  .brief-modal-body {{
+    padding: 18px 22px 22px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }}
+  .brief-meta-grid {{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }}
+  @media (max-width: 720px) {{
+    .brief-meta-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+    .brief-modal-head {{ flex-direction: column; }}
+  }}
+  .brief-meta-card {{
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }}
+  .brief-meta-val {{
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 600;
+  }}
+  .brief-section {{
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }}
+  .brief-section-title {{
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }}
+  .brief-angles {{
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+  }}
+  .brief-postings-list {{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 220px;
+    overflow-y: auto;
+  }}
+  .brief-posting-item {{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 11px;
+  }}
+  .brief-modal-foot {{
+    padding: 12px 22px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-alt);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11.5px;
+    font-family: var(--font-mono);
+    color: var(--ink-muted);
+  }}
+
   .footer {{
     margin-top: 32px;
     padding-top: 16px;
@@ -2197,6 +2357,70 @@ def build_dashboard(
       <span>fortune-1000-ai-jobs · Zero-CDN Static Build</span>
       <span>Data: fortune1000_analytics.json + fortune1000_jobs.sqlite · Generated {_esc(generated_raw)}</span>
     </footer>
+  </div>
+
+  <div class="brief-modal-backdrop" id="companyBriefModal" role="dialog" aria-modal="true" aria-labelledby="briefModalTitle" hidden>
+    <div class="brief-modal">
+      <div class="brief-modal-head">
+        <div>
+          <div class="brief-modal-kicker" id="briefModalKicker">1-Page Enterprise Target Brief</div>
+          <h2 class="brief-modal-title" id="briefModalTitle">Company Target Brief</h2>
+          <p class="brief-modal-sub" id="briefModalSub"></p>
+        </div>
+        <div class="brief-modal-actions">
+          <button class="btn btn-brief" id="briefDownloadBtn" type="button">Download Brief (.md)</button>
+          <button class="btn" id="briefCloseBtn" type="button" aria-label="Close company brief">Close</button>
+        </div>
+      </div>
+      <div class="brief-modal-body">
+        <div class="brief-meta-grid">
+          <div class="brief-meta-card">
+            <div class="kpi-label">ATS Provider</div>
+            <div class="brief-meta-val" id="briefAtsVal">—</div>
+          </div>
+          <div class="brief-meta-card">
+            <div class="kpi-label">Audit Status</div>
+            <div class="brief-meta-val" id="briefStatusVal">—</div>
+          </div>
+          <div class="brief-meta-card">
+            <div class="kpi-label">Sector Tier</div>
+            <div class="brief-meta-val" id="briefTierVal">—</div>
+          </div>
+          <div class="brief-meta-card">
+            <div class="kpi-label">Live AI Roles</div>
+            <div class="brief-meta-val" id="briefJobsVal">0</div>
+          </div>
+        </div>
+
+        <div class="brief-section">
+          <h3 class="brief-section-title">Recommended Flagship Proof Repo</h3>
+          <div class="readiness-proof-head">
+            <span class="badge proof-badge" id="briefProofBadge">—</span>
+            <span class="subline" id="briefSectorMeta" style="margin:0;"></span>
+          </div>
+          <p class="readiness-proof-desc" id="briefProofDesc"></p>
+        </div>
+
+        <div class="brief-section">
+          <h3 class="brief-section-title">Sector Technical &amp; Compliance Surface</h3>
+          <div class="gap-pills" id="briefSurfacePills"></div>
+        </div>
+
+        <div class="brief-section">
+          <h3 class="brief-section-title" id="briefPostingsTitle">Live AI Postings</h3>
+          <div class="brief-postings-list" id="briefPostingsList"></div>
+        </div>
+
+        <div class="brief-section">
+          <h3 class="brief-section-title">3 Tailored Outreach Pitch Angles</h3>
+          <ol class="brief-angles" id="briefAnglesList"></ol>
+        </div>
+      </div>
+      <div class="brief-modal-foot">
+        <span>Deterministic brief generated from SQLite receipts &amp; 21-sector scorecard</span>
+        <span id="briefFootDomain"></span>
+      </div>
+    </div>
   </div>
 
 <script>
@@ -2545,7 +2769,7 @@ def build_dashboard(
         luPageInfo.textContent = "Page 0 of 0";
         luPrev.disabled = true;
         luNext.disabled = true;
-        luBody.innerHTML = '<tr><td colspan="6" class="empty-note">No companies match the active filters.</td></tr>';
+        luBody.innerHTML = '<tr><td colspan="7" class="empty-note">No companies match the active filters.</td></tr>';
         return;
       }}
 
@@ -2571,6 +2795,7 @@ def build_dashboard(
             '<td><span class="badge">' + esc(atsLabel) + "</span></td>" +
             '<td><span class="status-pill ' + statusPillClass(r.status) + '">' + esc(stLabel) + "</span></td>" +
             '<td class="num">' + jobsCell + "</td>" +
+            '<td><button class="btn btn-brief" type="button" data-brief-rank="' + r.rank + '">Brief</button></td>' +
           "</tr>"
         );
       }}).join("");
@@ -2625,6 +2850,334 @@ def build_dashboard(
     }});
 
     renderLookup();
+
+    /* 1-Page Enterprise Target Brief Modal */
+    const briefModal = document.getElementById("companyBriefModal");
+    const briefCloseBtn = document.getElementById("briefCloseBtn");
+    const briefDownloadBtn = document.getElementById("briefDownloadBtn");
+    const briefModalKicker = document.getElementById("briefModalKicker");
+    const briefModalTitle = document.getElementById("briefModalTitle");
+    const briefModalSub = document.getElementById("briefModalSub");
+    const briefAtsVal = document.getElementById("briefAtsVal");
+    const briefStatusVal = document.getElementById("briefStatusVal");
+    const briefTierVal = document.getElementById("briefTierVal");
+    const briefJobsVal = document.getElementById("briefJobsVal");
+    const briefProofBadge = document.getElementById("briefProofBadge");
+    const briefSectorMeta = document.getElementById("briefSectorMeta");
+    const briefProofDesc = document.getElementById("briefProofDesc");
+    const briefSurfacePills = document.getElementById("briefSurfacePills");
+    const briefPostingsTitle = document.getElementById("briefPostingsTitle");
+    const briefPostingsList = document.getElementById("briefPostingsList");
+    const briefAnglesList = document.getElementById("briefAnglesList");
+    const briefFootDomain = document.getElementById("briefFootDomain");
+
+    const BRIEF_PROOF_DESC = {{
+      "trustplane-firewall": "Policy-enforced LLM guardrails, PII redaction, and model-risk audit trails.",
+      "clinical-audit-workbench": "Auditable clinical and regulatory AI verification aligned with HIPAA/PHI and GxP controls.",
+      "ai-platform-mesh": "Multi-cloud LLM routing and enterprise ERP/data-bus integration across legacy systems.",
+      "vericite-rag": "Citation-grounded retrieval and deterministic evaluation over internal enterprise corpora.",
+      "dataforge-align": "Post-training dataset curation, fine-tuning/LoRA pipelines, and evaluation harnesses.",
+      "inferlens-bench": "GPU inference latency/throughput benchmarking and cost-per-token serving optimization."
+    }};
+
+    const receiptsByRank = {{}};
+    RECEIPTS.forEach(function (r) {{
+      receiptsByRank[r.rank] = r;
+    }});
+    const scMapForBrief = {{}};
+    SCORECARD.forEach(function (s) {{
+      scMapForBrief[s.sector] = s;
+    }});
+
+    let activeBrief = null;
+
+    function fmtBriefSalary(p) {{
+      if (p.salary_min && p.salary_max) {{
+        return "$" + Number(p.salary_min).toLocaleString() + " - $" + Number(p.salary_max).toLocaleString();
+      }}
+      if (p.salary_min) return "$" + Number(p.salary_min).toLocaleString() + "+";
+      if (p.salary_max) return "Up to $" + Number(p.salary_max).toLocaleString();
+      return "Not disclosed";
+    }}
+
+    function buildCompanyBriefData(rec) {{
+      const sc = scMapForBrief[rec.sector] || {{}};
+      const atsLabel = ATS_LABELS[rec.ats_provider] || rec.ats_provider;
+      const statusLabel = STATUS_LABELS[rec.status] || rec.status;
+      const tier = sc.opportunity_tier || "Opaque / Low Public ATS";
+      const proof = sc.recommended_flagship_proof || "vericite-rag";
+      const stacks = sc.top_cloud_stacks || [];
+      const legacy = sc.top_legacy_systems || [];
+      const compliance = sc.top_compliance || [];
+      const livePostings = POSTINGS.filter(function (p) {{
+        return p.rank === rec.rank;
+      }}).map(function (p) {{
+        return {{
+          title: p.title,
+          family: p.family,
+          seniority: p.seniority,
+          salary: fmtBriefSalary(p),
+          salary_mid: p.salary_mid,
+          url: p.url
+        }};
+      }});
+
+      const angles = [];
+      if (rec.status === "indexed" && livePostings.length) {{
+        const fams = [];
+        livePostings.forEach(function (p) {{
+          if (p.family && fams.indexOf(p.family) === -1) fams.push(p.family);
+        }});
+        fams.sort();
+        const leadFam = fams[0] || "Applied AI";
+        const sampleTitles = livePostings.slice(0, 2).map(function (p) {{ return p.title; }}).join(", ");
+        const disclosedCount = livePostings.filter(function (p) {{ return p.salary !== "Not disclosed"; }}).length;
+        const compNote = disclosedCount ? " (" + disclosedCount + " of " + livePostings.length + " roles disclose base ranges)" : "";
+        angles.push(
+          "Active Public Hiring Signal: " + rec.name + " (Fortune #" + rec.rank + ") has " + livePostings.length +
+          " live AI requisition" + (livePostings.length === 1 ? "" : "s") + " verified on " + atsLabel +
+          ", led by " + leadFam + " — including " + sampleTitles + compNote + ". Anchor outreach directly to those open specs."
+        );
+      }} else if (rec.status === "zero_ai_roles") {{
+        angles.push(
+          "Early-Pipeline Entry Window: " + rec.name + " (Fortune #" + rec.rank + ") runs a verified public " + atsLabel +
+          " endpoint with 0 open AI requisitions in the current audit snapshot. Engage engineering leadership early before headcount opens in " +
+          rec.sector + " (" + tier + " sector)."
+        );
+      }} else if (rec.status === "blocked_antibot") {{
+        angles.push(
+          "WAF-Gated Careers Surface: " + rec.name + " (Fortune #" + rec.rank + ") returned an anti-bot/WAF challenge during passive ATS auditing (respected without bypass). " +
+          "Use direct technical outreach and architecture artifacts rather than public job-board inbound channels."
+        );
+      }} else if (rec.status === "unsupported_ats") {{
+        angles.push(
+          "Legacy ATS Footprint (" + atsLabel + "): " + rec.name + " (Fortune #" + rec.rank + ") operates a non-JSON legacy recruiting portal outside public API feeds. " +
+          "Pair direct engineering introductions with " + rec.sector + " peer benchmarks (" + tier + " tier)."
+        );
+      }} else {{
+        angles.push(
+          "Private / Custom Careers Portal: " + rec.name + " (Fortune #" + rec.rank + ") does not expose a public JSON ATS feed (" + statusLabel + "). " +
+          "Approach via direct technical referrals backed by " + rec.sector + " hiring benchmarks (" + tier + " tier)."
+        );
+      }}
+
+      const stackStr = stacks.length ? stacks.slice(0, 3).join(", ") : "cloud LLM inference and retrieval";
+      const legacyStr = legacy.length ? legacy.slice(0, 2).join(", ") : "";
+      const compStr = compliance.length ? compliance.slice(0, 3).join(", ") : "";
+      if (compStr && legacyStr) {{
+        angles.push(
+          "Sector Stack & Governance Fit: Audited " + rec.sector + " AI JDs concentrate on " + stackStr +
+          ", integrating with " + legacyStr + " under " + compStr + " mandates. Frame technical discussions around deterministic controls and enterprise integration depth."
+        );
+      }} else if (compStr) {{
+        angles.push(
+          "Sector Stack & Compliance Surface: Audited " + rec.sector + " AI JDs emphasize " + stackStr +
+          " alongside " + compStr + " requirements. Highlight reproducible evaluation, audit logging, and policy enforcement from day one."
+        );
+      }} else if (legacyStr) {{
+        angles.push(
+          "Enterprise Integration Surface: Audited " + rec.sector + " AI JDs prioritize " + stackStr +
+          " connected to " + legacyStr + ". Emphasize production data pipelines, schema reliability, and measurable latency."
+        );
+      }} else {{
+        angles.push(
+          "Sector Technical Baseline: In " + rec.sector + " (" + tier + " tier), position around " + stackStr +
+          " with deterministic evaluation harnesses and clear production cost/latency telemetry."
+        );
+      }}
+
+      const proofDesc = BRIEF_PROOF_DESC[proof] || "production AI architecture, deterministic evaluation, and governance controls.";
+      const totalJobs = Math.max(rec.ai_jobs_found || 0, livePostings.length);
+      const roleTie = totalJobs > 0
+        ? "as a concrete walk-through for " + rec.name + "'s " + totalJobs + " open AI role" + (totalJobs === 1 ? "" : "s")
+        : "as a concrete technical proof point for " + rec.name + "'s " + rec.sector + " engineering leaders";
+      angles.push(
+        "Lead With `" + proof + "`: Open the technical conversation with `" + proof + "`, which demonstrates " +
+        proofDesc.charAt(0).toLowerCase() + proofDesc.slice(1).replace(/\\.$/, "") + " — tailored " + roleTie + "."
+      );
+
+      return {{
+        rank: rec.rank,
+        slug: rec.slug || ("rank-" + rec.rank),
+        company_name: rec.name,
+        sector: rec.sector,
+        industry: rec.industry || "—",
+        domain: rec.domain || "—",
+        ats_provider: rec.ats_provider,
+        ats_label: atsLabel,
+        audit_status: rec.status,
+        audit_status_label: statusLabel,
+        ai_jobs_found: rec.ai_jobs_found || 0,
+        jds_fetched: rec.jds_fetched || 0,
+        sector_opportunity_tier: tier,
+        sector_top_stacks: stacks,
+        sector_top_legacy_systems: legacy,
+        sector_compliance: compliance,
+        recommended_flagship_proof: proof,
+        live_postings: livePostings,
+        outreach_pitch_angles: angles
+      }};
+    }}
+
+    function formatCompanyBriefMarkdown(b) {{
+      const lines = [
+        "# Enterprise Target Brief: " + b.company_name + " (Fortune #" + b.rank + ")",
+        "",
+        "## Account & ATS Audit Snapshot",
+        "",
+        "| Field | Value |",
+        "| --- | --- |",
+        "| Fortune 1000 Rank | #" + b.rank + " |",
+        "| Sector / Industry | " + b.sector + " · " + b.industry + " |",
+        "| Primary Domain | `" + b.domain + "` |",
+        "| ATS Provider | " + b.ats_label + " (`" + b.ats_provider + "`) |",
+        "| Audit Status | " + b.audit_status_label + " (`" + b.audit_status + "`) |",
+        "| Live AI Roles Indexed | " + b.ai_jobs_found + " (" + b.jds_fetched + " full JDs parsed) |",
+        "| Sector Opportunity Tier | " + b.sector_opportunity_tier + " |",
+        "| Recommended Flagship Proof | `" + b.recommended_flagship_proof + "` |",
+        "",
+        "## Sector Technical & Compliance Surface",
+        "",
+        "- **Top Cloud & AI Stacks:** " + (b.sector_top_stacks.length ? b.sector_top_stacks.join(", ") : "No public JD stack mentions in current snapshot")
+      ];
+      if (b.sector_top_legacy_systems.length) {{
+        lines.push("- **Legacy / ERP Integration Surface:** " + b.sector_top_legacy_systems.join(", "));
+      }}
+      lines.push("- **Compliance & Governance Mandates:** " + (b.sector_compliance.length ? b.sector_compliance.join(", ") : "No explicit mandates parsed in current sector JDs"));
+      lines.push("", "## Live AI Postings", "");
+      if (b.live_postings.length) {{
+        lines.push("| Role Title | Job Family | Seniority | Disclosed Base | Link |");
+        lines.push("| --- | --- | --- | --- | --- |");
+        b.live_postings.forEach(function (p) {{
+          const link = safeUrl(p.url) ? "[View](" + p.url + ")" : "—";
+          lines.push("| " + p.title.replace(/\\|/g, "\\\\|") + " | " + (p.family || "—") + " | " + (p.seniority || "—") + " | " + p.salary + " | " + link + " |");
+        }});
+      }} else {{
+        lines.push(
+          "0 live AI postings indexed via public JSON ATS endpoints for " + b.company_name +
+          " (audit status: **" + b.audit_status_label + "**). Public JSON ATS counts represent a verified lower bound and do not attempt to bypass WAFs or private portals."
+        );
+      }}
+      lines.push("", "## Tailored Outreach Pitch Angles", "");
+      b.outreach_pitch_angles.forEach(function (a, i) {{
+        lines.push((i + 1) + ". " + a);
+      }});
+      lines.push("", "---", "*Generated deterministically from `fortune1000_jobs.sqlite` and `sector_scorecard.json`.*", "");
+      return lines.join("\\n");
+    }}
+
+    function openCompanyBrief(rank) {{
+      const rec = receiptsByRank[rank];
+      if (!rec || !briefModal) return;
+      const b = buildCompanyBriefData(rec);
+      activeBrief = b;
+
+      briefModalKicker.textContent = "1-Page Enterprise Target Brief · Fortune #" + b.rank;
+      briefModalTitle.textContent = b.company_name;
+      briefModalSub.textContent = b.sector + " · " + b.industry + " · " + b.domain;
+      briefAtsVal.innerHTML = '<span class="badge">' + esc(b.ats_label) + "</span>";
+      briefStatusVal.innerHTML = '<span class="status-pill ' + statusPillClass(b.audit_status) + '">' + esc(b.audit_status_label) + "</span>";
+
+      const tierCls = b.sector_opportunity_tier === "High Signal"
+        ? "tier-high"
+        : (b.sector_opportunity_tier === "Emerging" ? "tier-emerging" : "tier-opaque");
+      briefTierVal.innerHTML = '<span class="tier-badge ' + tierCls + '">' + esc(b.sector_opportunity_tier) + "</span>";
+      briefJobsVal.textContent = b.ai_jobs_found.toLocaleString() + " (" + b.jds_fetched.toLocaleString() + " full JDs)";
+
+      briefProofBadge.textContent = b.recommended_flagship_proof;
+      briefSectorMeta.textContent = b.sector + " · " + b.sector_opportunity_tier;
+      briefProofDesc.textContent = BRIEF_PROOF_DESC[b.recommended_flagship_proof] || "Matches this sector's enterprise AI requirements.";
+
+      const pills = [];
+      b.sector_top_stacks.forEach(function (s) {{
+        pills.push('<span class="gap-pill gap-pill-cloud">' + esc(s) + "</span>");
+      }});
+      b.sector_top_legacy_systems.forEach(function (s) {{
+        pills.push('<span class="gap-pill gap-pill-match">Legacy: ' + esc(s) + "</span>");
+      }});
+      b.sector_compliance.forEach(function (s) {{
+        pills.push('<span class="gap-pill gap-pill-alert">' + esc(s) + "</span>");
+      }});
+      briefSurfacePills.innerHTML = pills.length
+        ? pills.join("")
+        : '<span class="subline">No public JD stack or compliance mentions parsed in current snapshot for ' + esc(b.sector) + ".</span>";
+
+      briefPostingsTitle.textContent = "Live AI Postings (" + b.live_postings.length + ")";
+      if (b.live_postings.length) {{
+        briefPostingsList.innerHTML = b.live_postings.map(function (p) {{
+          const href = safeUrl(p.url);
+          const titleHtml = href
+            ? '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(p.title) + "</a>"
+            : esc(p.title);
+          const salHtml = p.salary !== "Not disclosed" ? '<span class="badge badge-signal">' + esc(p.salary) + "</span>" : "";
+          return (
+            '<div class="brief-posting-item">' +
+              '<div class="readiness-posting-title">' + titleHtml + "</div>" +
+              '<div class="readiness-posting-meta">' +
+                "<span>" + esc(p.family) + "</span>" +
+                "<span>· " + esc(p.seniority) + "</span>" +
+                salHtml +
+              "</div>" +
+            "</div>"
+          );
+        }}).join("");
+      }} else {{
+        briefPostingsList.innerHTML =
+          '<p class="empty-note">0 live AI postings indexed via public JSON ATS endpoints for ' + esc(b.company_name) +
+          " (" + esc(b.audit_status_label) + "). Public ATS counts represent a verified lower bound.</p>";
+      }}
+
+      briefAnglesList.innerHTML = b.outreach_pitch_angles.map(function (a) {{
+        return "<li>" + esc(a) + "</li>";
+      }}).join("");
+      briefFootDomain.textContent = b.domain;
+
+      briefModal.hidden = false;
+      document.body.style.overflow = "hidden";
+      if (briefCloseBtn) briefCloseBtn.focus();
+    }}
+
+    function closeCompanyBrief() {{
+      if (!briefModal) return;
+      briefModal.hidden = true;
+      document.body.style.overflow = "";
+    }}
+
+    luBody.addEventListener("click", function (ev) {{
+      const btn = ev.target && ev.target.closest ? ev.target.closest(".btn-brief") : null;
+      if (!btn) return;
+      const rank = parseInt(btn.getAttribute("data-brief-rank"), 10);
+      if (rank) openCompanyBrief(rank);
+    }});
+
+    if (briefCloseBtn) {{
+      briefCloseBtn.addEventListener("click", closeCompanyBrief);
+    }}
+    if (briefModal) {{
+      briefModal.addEventListener("click", function (ev) {{
+        if (ev.target === briefModal) closeCompanyBrief();
+      }});
+    }}
+    document.addEventListener("keydown", function (ev) {{
+      if (ev.key === "Escape" && briefModal && !briefModal.hidden) {{
+        closeCompanyBrief();
+      }}
+    }});
+    if (briefDownloadBtn) {{
+      briefDownloadBtn.addEventListener("click", function () {{
+        if (!activeBrief) return;
+        const md = formatCompanyBriefMarkdown(activeBrief);
+        const blob = new Blob([md], {{ type: "text/markdown;charset=utf-8" }});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = activeBrief.slug + "-f1000-brief.md";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }});
+    }}
   }}
 
   /* Enterprise Readiness & Sector Fit Calculator */
