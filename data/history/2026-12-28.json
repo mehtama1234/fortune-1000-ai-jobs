@@ -1,0 +1,126 @@
+{
+  "schema": "fortune1000.snapshot.v1",
+  "date": "2026-12-28",
+  "generated_at_utc": "2026-12-28T15:08:53.831727+00:00",
+  "coverage": {
+    "total_companies_audited": 1000,
+    "companies_with_verified_public_ats": 216,
+    "companies_with_ai_postings": 91,
+    "companies_zero_ai_roles": 125,
+    "companies_workday_maintenance": 0,
+    "companies_blocked_antibot": 146,
+    "companies_unsupported_ats": 172,
+    "companies_no_public_ats_found": 466,
+    "companies_http_error": 0,
+    "total_ai_postings": 577,
+    "postings_with_full_jd": 420
+  },
+  "by_ats_provider": {
+    "unknown": 611,
+    "workday": 151,
+    "successfactors": 92,
+    "phenom": 55,
+    "oracle_orc": 34,
+    "smartrecruiters": 23,
+    "icims": 13,
+    "taleo": 12,
+    "greenhouse": 9
+  },
+  "by_job_family": {
+    "JF03 \u00b7 Applied AI, RAG & Data Science": 350,
+    "JF04 \u00b7 Agents & Autonomous Coding": 70,
+    "JF05 \u00b7 Inference, Serving & AI Platform": 35,
+    "JF01 \u00b7 Frontier Research & Pre-Training": 30,
+    "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM": 28,
+    "JF09 \u00b7 Security, Safety & Model Risk": 19,
+    "JF08 \u00b7 Robotics & Physical AI": 17,
+    "JF12 \u00b7 AI Product, Design & Governance Ops": 12,
+    "JF06 \u00b7 GPU Kernels, Compilers & Training Infra": 6,
+    "JF02 \u00b7 Post-Training, RL & Alignment": 5,
+    "JF07 \u00b7 AI Hardware & Custom Silicon": 3,
+    "JF10 \u00b7 Clinical, Bio & Regulated AI": 2
+  },
+  "cloud_ai_stack_mentions": {
+    "AWS / Bedrock": 162,
+    "RAG / Vector Search": 138,
+    "Azure / Azure OpenAI": 133,
+    "GCP / Vertex AI": 117,
+    "LangChain / LangGraph / MCP": 94,
+    "PyTorch": 94,
+    "Databricks": 83,
+    "TensorFlow / JAX": 72,
+    "Kubernetes / Docker": 63,
+    "Hugging Face": 36,
+    "Anthropic / Claude": 36,
+    "OpenAI / GPT": 28,
+    "Snowflake": 25,
+    "CUDA / Triton Kernels": 22,
+    "vLLM / SGLang / TensorRT": 16,
+    "Fine-Tuning / LoRA / RLHF": 12
+  },
+  "legacy_enterprise_mentions": {
+    "Kafka / Spark / Airflow": 45,
+    "SharePoint / M365": 28,
+    "Salesforce": 14,
+    "SAP / S4HANA": 12,
+    "Epic / HL7 / FHIR": 12,
+    "ServiceNow": 6,
+    "SCADA / PLC / OT": 3,
+    "Mainframe / COBOL": 1
+  },
+  "compliance_mandate_mentions": {
+    "GDPR / CCPA / Privacy": 36,
+    "FedRAMP / Clearance / CMMC": 23,
+    "FDA / 21 CFR Part 11 / GxP": 12,
+    "SR 11-7 / Model Risk": 10,
+    "SOC 2 / ISO 27001": 10,
+    "NIST AI RMF": 8,
+    "HIPAA / PHI": 6,
+    "EU AI Act": 5,
+    "PCI-DSS / SOX": 1
+  },
+  "salary_summary": {
+    "postings_with_salary": 98,
+    "median_midpoint_usd": 168750,
+    "p25_midpoint_usd": 137188,
+    "p75_midpoint_usd": 211112,
+    "by_job_family_median_usd": {
+      "JF03 \u00b7 Applied AI, RAG & Data Science": {
+        "count": 51,
+        "median_usd": 157500
+      },
+      "JF04 \u00b7 Agents & Autonomous Coding": {
+        "count": 10,
+        "median_usd": 131150
+      },
+      "JF01 \u00b7 Frontier Research & Pre-Training": {
+        "count": 10,
+        "median_usd": 164620
+      },
+      "JF05 \u00b7 Inference, Serving & AI Platform": {
+        "count": 8,
+        "median_usd": 228675
+      },
+      "JF12 \u00b7 AI Product, Design & Governance Ops": {
+        "count": 6,
+        "median_usd": 163037
+      },
+      "JF09 \u00b7 Security, Safety & Model Risk": {
+        "count": 4,
+        "median_usd": 144800
+      },
+      "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM": {
+        "count": 3,
+        "median_usd": 222775
+      },
+      "JF08 \u00b7 Robotics & Physical AI": {
+        "count": 3,
+        "median_usd": 202323
+      },
+      "JF02 \u00b7 Post-Training, RL & Alignment": {
+        "count": 2,
+        "median_usd": 201751
+      }
+    }
+  }
+}
