@@ -1,7 +1,7 @@
 {
   "schema": "fortune1000.sector_scorecard.v1",
-  "generated_at_utc": "2026-12-26T22:28:35.490750+00:00",
-  "source_analytics_generated_at_utc": "2026-12-26T18:28:51.845653+00:00",
+  "generated_at_utc": "2026-12-29T23:46:15.027389+00:00",
+  "source_analytics_generated_at_utc": "2026-12-29T23:46:14.005133+00:00",
   "total_sectors": 21,
   "tier_counts": {
     "High Signal": 7,
@@ -22,8 +22,8 @@
       "total_f1000_companies": 137,
       "public_ats_verified_companies": 11,
       "ats_openness_pct": 8.0,
-      "ai_postings": 28,
-      "postings_per_verified_company": 2.55,
+      "ai_postings": 29,
+      "postings_per_verified_company": 2.64,
       "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
       "top_cloud_stacks": [
         "AWS / Bedrock",
@@ -38,12 +38,28 @@
       "opportunity_tier": "High Signal"
     },
     {
+      "sector": "Industrials",
+      "total_f1000_companies": 46,
+      "public_ats_verified_companies": 4,
+      "ats_openness_pct": 8.7,
+      "ai_postings": 18,
+      "postings_per_verified_company": 4.5,
+      "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
+      "top_cloud_stacks": [
+        "RAG / Vector Search"
+      ],
+      "top_legacy_systems": [],
+      "top_compliance": [],
+      "recommended_flagship_proof": "vericite-rag",
+      "opportunity_tier": "High Signal"
+    },
+    {
       "sector": "Wholesalers",
       "total_f1000_companies": 44,
-      "public_ats_verified_companies": 6,
-      "ats_openness_pct": 13.6,
+      "public_ats_verified_companies": 4,
+      "ats_openness_pct": 9.1,
       "ai_postings": 17,
-      "postings_per_verified_company": 2.83,
+      "postings_per_verified_company": 4.25,
       "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
       "top_cloud_stacks": [
         "Azure / Azure OpenAI",
@@ -60,22 +76,6 @@
         "HIPAA / PHI"
       ],
       "recommended_flagship_proof": "ai-platform-mesh",
-      "opportunity_tier": "High Signal"
-    },
-    {
-      "sector": "Industrials",
-      "total_f1000_companies": 46,
-      "public_ats_verified_companies": 6,
-      "ats_openness_pct": 13.0,
-      "ai_postings": 17,
-      "postings_per_verified_company": 2.83,
-      "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
-      "top_cloud_stacks": [
-        "RAG / Vector Search"
-      ],
-      "top_legacy_systems": [],
-      "top_compliance": [],
-      "recommended_flagship_proof": "vericite-rag",
       "opportunity_tier": "High Signal"
     },
     {
@@ -105,8 +105,8 @@
       "total_f1000_companies": 92,
       "public_ats_verified_companies": 4,
       "ats_openness_pct": 4.3,
-      "ai_postings": 13,
-      "postings_per_verified_company": 3.25,
+      "ai_postings": 15,
+      "postings_per_verified_company": 3.75,
       "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
       "top_cloud_stacks": [
         "PyTorch",
@@ -269,8 +269,8 @@
     {
       "sector": "Transportation",
       "total_f1000_companies": 34,
-      "public_ats_verified_companies": 8,
-      "ats_openness_pct": 23.5,
+      "public_ats_verified_companies": 7,
+      "ats_openness_pct": 20.6,
       "ai_postings": 0,
       "postings_per_verified_company": 0.0,
       "top_job_family": null,
@@ -309,20 +309,6 @@
       "opportunity_tier": "Opaque / Low Public ATS"
     },
     {
-      "sector": "Telecommunications",
-      "total_f1000_companies": 17,
-      "public_ats_verified_companies": 2,
-      "ats_openness_pct": 11.8,
-      "ai_postings": 0,
-      "postings_per_verified_company": 0.0,
-      "top_job_family": null,
-      "top_cloud_stacks": [],
-      "top_legacy_systems": [],
-      "top_compliance": [],
-      "recommended_flagship_proof": "inferlens-bench",
-      "opportunity_tier": "Opaque / Low Public ATS"
-    },
-    {
       "sector": "Engineering & Construction",
       "total_f1000_companies": 24,
       "public_ats_verified_companies": 2,
@@ -337,10 +323,24 @@
       "opportunity_tier": "Opaque / Low Public ATS"
     },
     {
+      "sector": "Telecommunications",
+      "total_f1000_companies": 17,
+      "public_ats_verified_companies": 1,
+      "ats_openness_pct": 5.9,
+      "ai_postings": 0,
+      "postings_per_verified_company": 0.0,
+      "top_job_family": null,
+      "top_cloud_stacks": [],
+      "top_legacy_systems": [],
+      "top_compliance": [],
+      "recommended_flagship_proof": "inferlens-bench",
+      "opportunity_tier": "Opaque / Low Public ATS"
+    },
+    {
       "sector": "Materials",
       "total_f1000_companies": 41,
-      "public_ats_verified_companies": 2,
-      "ats_openness_pct": 4.9,
+      "public_ats_verified_companies": 1,
+      "ats_openness_pct": 2.4,
       "ai_postings": 0,
       "postings_per_verified_company": 0.0,
       "top_job_family": null,

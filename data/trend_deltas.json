@@ -1,10 +1,10 @@
 {
   "schema": "fortune1000.trends.v1",
-  "generated_at_utc": "2026-12-26T20:56:51.767846+00:00",
-  "mode": "baseline_established",
-  "snapshot_count": 1,
-  "latest_date": "2026-12-26",
-  "previous_date": null,
+  "generated_at_utc": "2026-12-29T23:46:14.559710+00:00",
+  "mode": "week_over_week",
+  "snapshot_count": 2,
+  "latest_date": "2026-12-29",
+  "previous_date": "2026-12-26",
   "series": [
     {
       "date": "2026-12-26",
@@ -15,7 +15,67 @@
       "postings_with_full_jd": 80,
       "median_midpoint_usd": 209080,
       "postings_with_salary": 34
+    },
+    {
+      "date": "2026-12-29",
+      "total_companies_audited": 1000,
+      "companies_with_verified_public_ats": 88,
+      "companies_with_ai_postings": 21,
+      "total_ai_postings": 133,
+      "postings_with_full_jd": 84,
+      "median_midpoint_usd": 207050,
+      "postings_with_salary": 37
     }
   ],
-  "deltas": null
+  "deltas": {
+    "postings_delta": 4,
+    "indexed_companies_delta": -4,
+    "verified_ats_delta": -7,
+    "full_jd_delta": 4,
+    "median_usd_delta": -2030,
+    "rising_stacks": [
+      {
+        "name": "AWS / Bedrock",
+        "previous": 22,
+        "current": 23,
+        "delta": 1
+      }
+    ],
+    "rising_legacy_systems": [
+      {
+        "name": "Salesforce",
+        "previous": 11,
+        "current": 13,
+        "delta": 2
+      }
+    ],
+    "rising_compliance": [
+      {
+        "name": "SR 11-7 / Model Risk",
+        "previous": 1,
+        "current": 2,
+        "delta": 1
+      }
+    ],
+    "rising_job_families": [
+      {
+        "name": "JF03 \u00b7 Applied AI, RAG & Data Science",
+        "previous": 86,
+        "current": 89,
+        "delta": 3
+      },
+      {
+        "name": "JF04 \u00b7 Agents & Autonomous Coding",
+        "previous": 12,
+        "current": 14,
+        "delta": 2
+      },
+      {
+        "name": "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM",
+        "previous": 5,
+        "current": 6,
+        "delta": 1
+      }
+    ]
+  }
 }

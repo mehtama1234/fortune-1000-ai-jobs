@@ -5,12 +5,12 @@
   <id>https://mehta-rohan.github.io/fortune-1000-ai-jobs/exports/fortune1000_ai_jobs_feed.xml</id>
   <link href="https://mehta-rohan.github.io/fortune-1000-ai-jobs/exports/fortune1000_ai_jobs_feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://mehta-rohan.github.io/fortune-1000-ai-jobs/" rel="alternate" type="text/html" />
-  <updated>2026-12-26T18:28:51Z</updated>
+  <updated>2026-12-29T23:46:14Z</updated>
   <entry>
     <title>AI Product Designer — Ford Motor</title>
     <link href="https://efds.fa.em5.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:f617e8e73570be8a9096301c73839790</id>
-    <updated>2026-12-26T08:34:09Z</updated>
+    <updated>2026-12-29T23:36:04Z</updated>
     <author>
       <name>Ford Motor (Rank #9)</name>
     </author>
@@ -32,7 +32,7 @@
     <title>Data Scientist — Ford Motor</title>
     <link href="https://efds.fa.em5.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:ca8eb605c502868ed083e9636bf82bce</id>
-    <updated>2026-12-26T08:34:09Z</updated>
+    <updated>2026-12-29T23:36:04Z</updated>
     <author>
       <name>Ford Motor (Rank #9)</name>
     </author>
@@ -43,7 +43,7 @@
     <title>Data Scientist — Ford Motor</title>
     <link href="https://efds.fa.em5.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:85f67273f1e64ad593138e81ec08e9a9</id>
-    <updated>2026-12-26T08:34:09Z</updated>
+    <updated>2026-12-29T23:36:04Z</updated>
     <author>
       <name>Ford Motor (Rank #9)</name>
     </author>
@@ -54,7 +54,7 @@
     <title>Machine Learning Engineer — Ford Motor</title>
     <link href="https://efds.fa.em5.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:4a8e894c215ea7175fcb959fd78d5e09</id>
-    <updated>2026-12-26T08:34:09Z</updated>
+    <updated>2026-12-29T23:36:04Z</updated>
     <author>
       <name>Ford Motor (Rank #9)</name>
     </author>
@@ -65,7 +65,7 @@
     <title>Machine Learning Engineer Data Scientist — Ford Motor</title>
     <link href="https://efds.fa.em5.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:73293f8c3a98a84601954e1b5f93bd26</id>
-    <updated>2026-12-26T08:34:09Z</updated>
+    <updated>2026-12-29T23:36:04Z</updated>
     <author>
       <name>Ford Motor (Rank #9)</name>
     </author>
@@ -76,7 +76,7 @@
     <title>Manufacturing Data Scientist — Ford Motor</title>
     <link href="https://efds.fa.em5.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:7525b9cdaf54fc96754c980dcadfdc28</id>
-    <updated>2026-12-26T08:34:09Z</updated>
+    <updated>2026-12-29T23:36:04Z</updated>
     <author>
       <name>Ford Motor (Rank #9)</name>
     </author>
@@ -87,7 +87,7 @@
     <title>Senior AI Engineer — Ford Motor</title>
     <link href="https://efds.fa.em5.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:ec89cc02e5f75b252cdcad4c42627ca9</id>
-    <updated>2026-12-26T08:34:09Z</updated>
+    <updated>2026-12-29T23:36:04Z</updated>
     <author>
       <name>Ford Motor (Rank #9)</name>
     </author>
@@ -98,7 +98,7 @@
     <title>Senior Data Scientist / ML Engineer — Ford Motor</title>
     <link href="https://efds.fa.em5.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:166e1f02de23c4abbc8efaaf4b7fba28</id>
-    <updated>2026-12-26T08:34:09Z</updated>
+    <updated>2026-12-29T23:36:04Z</updated>
     <author>
       <name>Ford Motor (Rank #9)</name>
     </author>
@@ -274,7 +274,7 @@
     <title>AI Engineer II — Honeywell International</title>
     <link href="https://ibqbjb.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:3ab9ec1500469bf3ae35847910c9267e</id>
-    <updated>2026-12-26T08:35:11Z</updated>
+    <updated>2026-12-29T23:36:04Z</updated>
     <author>
       <name>Honeywell International (Rank #74)</name>
     </author>
@@ -282,10 +282,21 @@
     <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: Atlanta, GA, United States</summary>
   </entry>
   <entry>
+    <title>AI Product Operations Lead — Honeywell International</title>
+    <link href="https://ibqbjb.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:22550934defa433869edc55ccf5f40bd</id>
+    <updated>2026-12-29T23:36:04Z</updated>
+    <author>
+      <name>Honeywell International (Rank #74)</name>
+    </author>
+    <category term="Industrials" />
+    <summary type="text">ATS: Oracle Recruiting Cloud | Job Family: JF04 · Agents &amp; Autonomous Coding | Seniority: Staff / Principal / Lead | Location: Atlanta, GA, United States</summary>
+  </entry>
+  <entry>
     <title>Artificial Intelligence/Machine Learning - Summer 2027 Intern — Honeywell International</title>
     <link href="https://ibqbjb.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:6dfa84b19b790eb25193d557f45507d3</id>
-    <updated>2026-12-26T08:35:11Z</updated>
+    <updated>2026-12-29T23:36:04Z</updated>
     <author>
       <name>Honeywell International (Rank #74)</name>
     </author>
@@ -296,7 +307,7 @@
     <title>Lead AI Engineer — Honeywell International</title>
     <link href="https://ibqbjb.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:803727ce163f7d31a243d9d965e9a39a</id>
-    <updated>2026-12-26T08:35:11Z</updated>
+    <updated>2026-12-29T23:36:04Z</updated>
     <author>
       <name>Honeywell International (Rank #74)</name>
     </author>
@@ -307,7 +318,7 @@
     <title>Lead Software AI Engineer — Honeywell International</title>
     <link href="https://ibqbjb.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:451c0d377c66e1cb5ea7b205b62d5c1b</id>
-    <updated>2026-12-26T08:35:11Z</updated>
+    <updated>2026-12-29T23:36:04Z</updated>
     <author>
       <name>Honeywell International (Rank #74)</name>
     </author>
@@ -318,7 +329,7 @@
     <title>Senior AI Engineer — Honeywell International</title>
     <link href="https://ibqbjb.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:9d7e653e454dc6d3e09cbea255649898</id>
-    <updated>2026-12-26T08:35:11Z</updated>
+    <updated>2026-12-29T23:36:04Z</updated>
     <author>
       <name>Honeywell International (Rank #74)</name>
     </author>
@@ -329,7 +340,7 @@
     <title>Senior AI Platform Engineer – Agentic AI — Honeywell International</title>
     <link href="https://ibqbjb.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:47c89f0f934f0a6ef3bcb48518733389</id>
-    <updated>2026-12-26T08:35:11Z</updated>
+    <updated>2026-12-29T23:36:04Z</updated>
     <author>
       <name>Honeywell International (Rank #74)</name>
     </author>
@@ -340,7 +351,7 @@
     <title>Spring 2027 Artificial Intelligence/Machine Learning Co-Op — Honeywell International</title>
     <link href="https://ibqbjb.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:567a4f51a4bb916413329a915ddc6d28</id>
-    <updated>2026-12-26T08:35:11Z</updated>
+    <updated>2026-12-29T23:36:04Z</updated>
     <author>
       <name>Honeywell International (Rank #74)</name>
     </author>
@@ -373,7 +384,7 @@
     <title>AI Engineer 4 (Gen AI Platform Services: Agentic Systems) — Capital One Financial</title>
     <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/San-Francisco--CA/AI-Engineer-4--Gen-AI-Platform-Services--Agentic-Systems-_R1004590-1" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:d678a75dc7da08d1ee0dec5a657f38fa</id>
-    <updated>2026-12-26T08:35:56Z</updated>
+    <updated>2026-12-29T23:36:05Z</updated>
     <author>
       <name>Capital One Financial (Rank #126)</name>
     </author>
@@ -384,7 +395,7 @@
     <title>AI Engineer 4 (MLX, Agentic AI, Gen AI workflows) — Capital One Financial</title>
     <link href="https://capitalone.wd12.myworkdayjobs.com/job/New-York-NY/AI-Engineer-4--MLX--Agentic-AI--Gen-AI-workflows--GraphRAG-_R1004621-1" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:7d1cfa7a7c30d972cf00c6c2c7c0a78a</id>
-    <updated>2026-12-26T08:35:56Z</updated>
+    <updated>2026-12-29T23:36:05Z</updated>
     <author>
       <name>Capital One Financial (Rank #126)</name>
     </author>
@@ -395,7 +406,7 @@
     <title>AI Engineer 5 (FM Hosting, LLM Inference) — Capital One Financial</title>
     <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/San-Jose-CA/AI-Engineer-5--FM-Hosting--LLM-Inference-_R1007467-1" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:6fdcac3a23ce409d07049bdc360b2e0b</id>
-    <updated>2026-12-26T08:35:56Z</updated>
+    <updated>2026-12-29T23:36:05Z</updated>
     <author>
       <name>Capital One Financial (Rank #126)</name>
     </author>
@@ -406,7 +417,7 @@
     <title>AI Engineer 5 (Gen AI Platform Services: Agentic AI) — Capital One Financial</title>
     <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/San-Jose-CA/AI-Engineer-5--Gen-AI-Platform-Services--Agentic-AI-_R1003179-1" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:2cc36d7cf5778efbbaa6361b3828dd1e</id>
-    <updated>2026-12-26T08:35:56Z</updated>
+    <updated>2026-12-29T23:36:05Z</updated>
     <author>
       <name>Capital One Financial (Rank #126)</name>
     </author>
@@ -417,7 +428,7 @@
     <title>AI Engineer 5 (MLX, Agentic AI, Gen AI platform Services) — Capital One Financial</title>
     <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/San-Jose-CA/AI-Engineer-5--MLX--Agentic-AI--Gen-AI-platform-Services-_R1001094-1" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:506d2b785f7a687691edda1874db3e2a</id>
-    <updated>2026-12-26T08:35:56Z</updated>
+    <updated>2026-12-29T23:36:05Z</updated>
     <author>
       <name>Capital One Financial (Rank #126)</name>
     </author>
@@ -428,7 +439,7 @@
     <title>AI Engineer 5 (MLX, Agentic AI, Gen AI platform Services) — Capital One Financial</title>
     <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/San-Jose-CA/AI-Engineer-5--MLX--Agentic-AI--Gen-AI-platform-Services-_R1007499-1" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:1790d41184556af1e938c92b90dc5909</id>
-    <updated>2026-12-26T08:35:56Z</updated>
+    <updated>2026-12-29T23:36:05Z</updated>
     <author>
       <name>Capital One Financial (Rank #126)</name>
     </author>
@@ -439,7 +450,7 @@
     <title>Distinguished Engineer - Machine Learning — Capital One Financial</title>
     <link href="https://capitalone.wd12.myworkdayjobs.com/job/London-Eng/Distinguished-Engineer---Machine-Learning_R1006400-1" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:ff12e9bf884c18d81ce91537903c0996</id>
-    <updated>2026-12-26T08:35:56Z</updated>
+    <updated>2026-12-29T23:36:05Z</updated>
     <author>
       <name>Capital One Financial (Rank #126)</name>
     </author>
@@ -450,7 +461,7 @@
     <title>Machine Learning Engineer 4 (Risk Tech) — Capital One Financial</title>
     <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Machine-Learning-Engineer-4--Risk-Tech-_R1007117" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:89d4f9684b1b8f6beb34f8c5e0b3b6e4</id>
-    <updated>2026-12-26T08:35:56Z</updated>
+    <updated>2026-12-29T23:36:05Z</updated>
     <author>
       <name>Capital One Financial (Rank #126)</name>
     </author>
@@ -461,7 +472,7 @@
     <title>Machine Learning Engineer 4 - Intelligent Foundations and Experiences (IFX) — Capital One Financial</title>
     <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/New-York-NY/Machine-Learning-Engineer-4---Intelligent-Foundations-and-Experiences--IFX-_R1001617-1" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:2863ed7f6c8cfef13062444df5d08574</id>
-    <updated>2026-12-26T08:35:56Z</updated>
+    <updated>2026-12-29T23:36:05Z</updated>
     <author>
       <name>Capital One Financial (Rank #126)</name>
     </author>
@@ -472,7 +483,7 @@
     <title>Machine Learning Engineer 5 - Finance Tech — Capital One Financial</title>
     <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/New-York-NY/Machine-Learning-Engineer-5---Finance-Tech_R1008048-2" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:b70e9f600e9d52925d91341de8ad60bb</id>
-    <updated>2026-12-26T08:35:56Z</updated>
+    <updated>2026-12-29T23:36:05Z</updated>
     <author>
       <name>Capital One Financial (Rank #126)</name>
     </author>
@@ -483,7 +494,7 @@
     <title>Principal Associate, Data Scientist - Cash Flow Underwriting — Capital One Financial</title>
     <link href="https://capitalone.wd12.myworkdayjobs.com/job/McLean-VA/Principal-Associate--Data-Scientist---Cash-Flow-Underwriting_R238000-2" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:839f3fb613c693273ad221101c8356be</id>
-    <updated>2026-12-26T08:35:56Z</updated>
+    <updated>2026-12-29T23:36:05Z</updated>
     <author>
       <name>Capital One Financial (Rank #126)</name>
     </author>
@@ -494,7 +505,7 @@
     <title>Principal Data Scientist - AI for Data and Assessment — Capital One Financial</title>
     <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Principal-Data-Scientist---AI-for-Data-and-Assessment_R1008034-1" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:653808da9d65e8d695e7d250e25bce4f</id>
-    <updated>2026-12-26T08:35:56Z</updated>
+    <updated>2026-12-29T23:36:05Z</updated>
     <author>
       <name>Capital One Financial (Rank #126)</name>
     </author>
@@ -505,7 +516,7 @@
     <title>Senior Associate, Data Scientist -  Alternative Data Strategy — Capital One Financial</title>
     <link href="https://capitalone.wd12.myworkdayjobs.com/job/McLean-VA/Senior-Associate--Data-Scientist----Alternative-Data-Strategy_R1004239-1" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:9591aa40f7b14dee93994fcb6e0b11e3</id>
-    <updated>2026-12-26T08:35:56Z</updated>
+    <updated>2026-12-29T23:36:05Z</updated>
     <author>
       <name>Capital One Financial (Rank #126)</name>
     </author>
@@ -524,10 +535,21 @@
     <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: 2 Locations | Disclosed Base Salary: $229,900–$262,400</summary>
   </entry>
   <entry>
+    <title>Senior Manager, Data Scientist - Credit &amp; Sales Intelligence — Capital One Financial</title>
+    <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Senior-Manager--Data-Scientist_R1008085-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:ce225b5875722dbd968358b32dfced91</id>
+    <updated>2026-12-29T23:36:05Z</updated>
+    <author>
+      <name>Capital One Financial (Rank #126)</name>
+    </author>
+    <category term="Financials" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Staff / Principal / Lead | Location: 2 Locations | Disclosed Base Salary: $229,900–$262,400</summary>
+  </entry>
+  <entry>
     <title>Senior Staff AI Engineer | EMP - Training — Capital One Financial</title>
     <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Toronto-ON/Senior-Staff-AI-Engineer---EMP---Training_R1007084-1" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:a283e1632722a1dae32c6712bce6e5ea</id>
-    <updated>2026-12-26T08:35:56Z</updated>
+    <updated>2026-12-29T23:36:05Z</updated>
     <author>
       <name>Capital One Financial (Rank #126)</name>
     </author>
@@ -538,7 +560,7 @@
     <title>Senior Staff AI Engineer | GenAI Platform Services — Capital One Financial</title>
     <link href="https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Toronto-ON/Senior-Staff-AI-Engineer---GenAI-Platform-Services_R1007088-1" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:3464e4a671a7526bd885f995532e221d</id>
-    <updated>2026-12-26T08:35:56Z</updated>
+    <updated>2026-12-29T23:36:05Z</updated>
     <author>
       <name>Capital One Financial (Rank #126)</name>
     </author>
@@ -549,7 +571,7 @@
     <title>Senior AI Engineer (Agentic Systems) — National Oilwell Varco</title>
     <link href="https://egay.fa.us6.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:a00ce48ebe57d922d6aee935cf2dc4be</id>
-    <updated>2026-12-26T08:35:57Z</updated>
+    <updated>2026-12-29T23:36:06Z</updated>
     <author>
       <name>National Oilwell Varco (Rank #127)</name>
     </author>
@@ -560,7 +582,7 @@
     <title>Senior Business Analyst – Agentic AI — National Oilwell Varco</title>
     <link href="https://egay.fa.us6.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:c8562717fd6810142512a09ff977e1e2</id>
-    <updated>2026-12-26T08:35:57Z</updated>
+    <updated>2026-12-29T23:36:06Z</updated>
     <author>
       <name>National Oilwell Varco (Rank #127)</name>
     </author>
@@ -571,7 +593,7 @@
     <title>Senior Data Scientist — National Oilwell Varco</title>
     <link href="https://egay.fa.us6.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:25a7678e75f4df61f6c5d17e01eac2bf</id>
-    <updated>2026-12-26T08:35:57Z</updated>
+    <updated>2026-12-29T23:36:06Z</updated>
     <author>
       <name>National Oilwell Varco (Rank #127)</name>
     </author>
@@ -582,7 +604,7 @@
     <title>Sr Data &amp; AI Architect II — Staples</title>
     <link href="https://fa-exhh-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:c9f4e74a7ac5c0b26252dc3ebdd0fa25</id>
-    <updated>2026-12-26T08:36:02Z</updated>
+    <updated>2026-12-29T23:36:06Z</updated>
     <author>
       <name>Staples (Rank #133)</name>
     </author>
@@ -659,7 +681,7 @@
     <title>DATA SCIENTIST — Dollar General</title>
     <link href="https://ibxwjb.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:5e5f0786e89bc80eb5266199674556eb</id>
-    <updated>2026-12-26T08:36:20Z</updated>
+    <updated>2026-12-29T23:36:16Z</updated>
     <author>
       <name>Dollar General (Rank #159)</name>
     </author>
@@ -670,7 +692,7 @@
     <title>Machine Learning Engineer — Dollar General</title>
     <link href="https://ibxwjb.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:1cb49f4f217fc0b587da66b97cdaa5df</id>
-    <updated>2026-12-26T08:36:20Z</updated>
+    <updated>2026-12-29T23:36:16Z</updated>
     <author>
       <name>Dollar General (Rank #159)</name>
     </author>
@@ -791,7 +813,7 @@
     <title>AI Product Owner - Underwriting — Chubb</title>
     <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:ee6e8b66db631e751d7cf2e8a30d303c</id>
-    <updated>2026-12-26T08:37:11Z</updated>
+    <updated>2026-12-29T23:36:22Z</updated>
     <author>
       <name>Chubb (Rank #215)</name>
     </author>
@@ -802,7 +824,7 @@
     <title>Claims Transformation AI Product Owner — Chubb</title>
     <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:cb88ce6145786a7562ca692878ee236a</id>
-    <updated>2026-12-26T08:37:11Z</updated>
+    <updated>2026-12-29T23:36:22Z</updated>
     <author>
       <name>Chubb (Rank #215)</name>
     </author>
@@ -813,7 +835,7 @@
     <title>Lead AI/ML Engineer — Chubb</title>
     <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:5dba66008124fbda7c6848a7f1d8a940</id>
-    <updated>2026-12-26T08:37:11Z</updated>
+    <updated>2026-12-29T23:36:22Z</updated>
     <author>
       <name>Chubb (Rank #215)</name>
     </author>
@@ -824,7 +846,7 @@
     <title>Senior AI Engineer — Chubb</title>
     <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:578308fedbe9f85badbe724e1b03e60f</id>
-    <updated>2026-12-26T08:37:11Z</updated>
+    <updated>2026-12-29T23:36:22Z</updated>
     <author>
       <name>Chubb (Rank #215)</name>
     </author>
@@ -835,7 +857,7 @@
     <title>Senior AI Engineer — Chubb</title>
     <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:aa860dc118a465f5ff1207bc42390861</id>
-    <updated>2026-12-26T08:37:11Z</updated>
+    <updated>2026-12-29T23:36:22Z</updated>
     <author>
       <name>Chubb (Rank #215)</name>
     </author>
@@ -846,7 +868,7 @@
     <title>Senior AI/ML Engineer I — Chubb</title>
     <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:278d718e3934129b5f2a1cdcc7fc8620</id>
-    <updated>2026-12-26T08:37:11Z</updated>
+    <updated>2026-12-29T23:36:22Z</updated>
     <author>
       <name>Chubb (Rank #215)</name>
     </author>
@@ -857,7 +879,7 @@
     <title>Sr. AI Engineer – Agentic Systems — Chubb</title>
     <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:2dfbffab7bc92334e9721a125eddf68a</id>
-    <updated>2026-12-26T08:37:11Z</updated>
+    <updated>2026-12-29T23:36:22Z</updated>
     <author>
       <name>Chubb (Rank #215)</name>
     </author>
@@ -868,7 +890,7 @@
     <title>Sr. Data Scientist — Chubb</title>
     <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:88439225b82dfcc6cbaa2164e6f1977c</id>
-    <updated>2026-12-26T08:37:11Z</updated>
+    <updated>2026-12-29T23:36:22Z</updated>
     <author>
       <name>Chubb (Rank #215)</name>
     </author>
@@ -879,7 +901,7 @@
     <title>Sr. Data Scientist — Chubb</title>
     <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:19cc68b8fe96b5e94f92307dbb7b13c6</id>
-    <updated>2026-12-26T08:37:11Z</updated>
+    <updated>2026-12-29T23:36:22Z</updated>
     <author>
       <name>Chubb (Rank #215)</name>
     </author>
@@ -890,7 +912,7 @@
     <title>【TW Life】Senior AI Engineer — Chubb</title>
     <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:e83b53cb2da4d02c2d31602a227744c7</id>
-    <updated>2026-12-26T08:37:11Z</updated>
+    <updated>2026-12-29T23:36:22Z</updated>
     <author>
       <name>Chubb (Rank #215)</name>
     </author>
@@ -901,7 +923,7 @@
     <title>【TW Life】Sub-Manager, AI Engineer — Chubb</title>
     <link href="https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:e69c371cde61fffe0714d515354dcc81</id>
-    <updated>2026-12-26T08:37:11Z</updated>
+    <updated>2026-12-29T23:36:22Z</updated>
     <author>
       <name>Chubb (Rank #215)</name>
     </author>
@@ -912,7 +934,7 @@
     <title>Director, Technical AI Product Manager — Marriott International</title>
     <link href="https://ejwl.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:a75815687aa30ead27153a80c88ce025</id>
-    <updated>2026-12-26T08:37:19Z</updated>
+    <updated>2026-12-29T23:36:22Z</updated>
     <author>
       <name>Marriott International (Rank #221)</name>
     </author>
@@ -923,7 +945,7 @@
     <title>Senior Security Engineer, Agentic AI &amp; Automation (Hybrid - Seattle, WA) — Nordstrom</title>
     <link href="https://nordstrom.wd501.myworkdayjobs.com/nordstrom_careers/job/Seattle-WA/Senior-Security-Engineer--Agentic-AI---Automation--Hybrid---Seattle--WA-_R-900409-1" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:82e386ff75280110bba600ef297ec832</id>
-    <updated>2026-12-26T08:37:22Z</updated>
+    <updated>2026-12-29T23:36:23Z</updated>
     <author>
       <name>Nordstrom (Rank #224)</name>
     </author>
@@ -934,7 +956,7 @@
     <title>Sr. AI Architect Finance - (Hybrid- Seattle, WA) — Nordstrom</title>
     <link href="https://nordstrom.wd501.myworkdayjobs.com/nordstrom_careers/job/Seattle-WA/Sr-AI-Architect-Finance----Hybrid--Seattle--WA-_R-893536" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:f5c81f02d75fb4c2920f876a3dccb5f7</id>
-    <updated>2026-12-26T08:37:22Z</updated>
+    <updated>2026-12-29T23:36:23Z</updated>
     <author>
       <name>Nordstrom (Rank #224)</name>
     </author>
@@ -956,7 +978,7 @@
     <title>Lead Data Scientist — Hilton Worldwide Holdings</title>
     <link href="https://efet.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:836f921347c64c9f2e4eae21487aa5d3</id>
-    <updated>2026-12-26T08:38:07Z</updated>
+    <updated>2026-12-29T23:36:29Z</updated>
     <author>
       <name>Hilton Worldwide Holdings (Rank #280)</name>
     </author>
@@ -967,7 +989,7 @@
     <title>Senior Architect, Artificial Intelligence Security - Azure Infrastructure - Remote — Molina Healthcare</title>
     <link href="https://hckd.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:30dc8c4583065413283f9d5e6a462cdc</id>
-    <updated>2026-12-26T08:38:25Z</updated>
+    <updated>2026-12-29T23:36:31Z</updated>
     <author>
       <name>Molina Healthcare (Rank #301)</name>
     </author>
@@ -978,7 +1000,7 @@
     <title>Senior Azure Artificial Intelligence Security Architect - Remote — Molina Healthcare</title>
     <link href="https://hckd.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:ff1eb9f1a09724f211235ef962966267</id>
-    <updated>2026-12-26T08:38:25Z</updated>
+    <updated>2026-12-29T23:36:31Z</updated>
     <author>
       <name>Molina Healthcare (Rank #301)</name>
     </author>
@@ -989,7 +1011,7 @@
     <title>AI Engineer — Hormel Foods</title>
     <link href="https://ekkh.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:7fa54590cd7489fd95e412f33d5fc746</id>
-    <updated>2026-12-26T08:38:31Z</updated>
+    <updated>2026-12-29T23:36:32Z</updated>
     <author>
       <name>Hormel Foods (Rank #310)</name>
     </author>
@@ -1000,7 +1022,7 @@
     <title>Senior AI Engineer — Hormel Foods</title>
     <link href="https://ekkh.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:1eb2fdc93382a9e38444a3d47d5558e4</id>
-    <updated>2026-12-26T08:38:31Z</updated>
+    <updated>2026-12-29T23:36:32Z</updated>
     <author>
       <name>Hormel Foods (Rank #310)</name>
     </author>
@@ -1011,7 +1033,7 @@
     <title>Senior Data Scientist — Caesars Entertainment</title>
     <link href="https://edmn.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:c19b443556ca36613ecb242062e1b4ce</id>
-    <updated>2026-12-26T08:39:04Z</updated>
+    <updated>2026-12-29T23:36:34Z</updated>
     <author>
       <name>Caesars Entertainment (Rank #328)</name>
     </author>
@@ -1022,7 +1044,7 @@
     <title>AI Platform DevOps Engineer — Clorox</title>
     <link href="https://wd1.myworkdaysite.com/recruiting/clorox/Clorox/job/Dublin---Ireland/AI-Platform-DevOps-Engineer_JR23571" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:e420d5179265fdd83e7da41d1bff965e</id>
-    <updated>2026-12-26T18:24:45Z</updated>
+    <updated>2026-12-29T23:36:51Z</updated>
     <author>
       <name>Clorox (Rank #469)</name>
     </author>
@@ -1033,7 +1055,7 @@
     <title>AI Platform Engineer - Integration &amp; HyperAutomation — Clorox</title>
     <link href="https://wd1.myworkdaysite.com/recruiting/clorox/Clorox/job/Dublin---Ireland/AI-Platform-Engineer---Integration---HyperAutomation_JR23619" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:2397c17e7f68e33ac6c930565b99787c</id>
-    <updated>2026-12-26T18:24:45Z</updated>
+    <updated>2026-12-29T23:36:51Z</updated>
     <author>
       <name>Clorox (Rank #469)</name>
     </author>
@@ -1041,10 +1063,21 @@
     <summary type="text">ATS: Workday CXS | Job Family: JF05 · Inference, Serving &amp; AI Platform | Seniority: Mid / IC | Location: Dublin - Ireland</summary>
   </entry>
   <entry>
+    <title>Agentic Customer Success Manager/Senior Manager — salesforce.com</title>
+    <link href="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Agentic-Customer-Success-Manager-Senior-Manager_JR373330-1" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:dd24d1eedbe1475062453408c02c7dc5</id>
+    <updated>2026-12-29T23:36:51Z</updated>
+    <author>
+      <name>salesforce.com (Rank #483)</name>
+    </author>
+    <category term="Technology" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF04 · Agents &amp; Autonomous Coding | Seniority: Staff / Principal / Lead | Location: 9 Locations | Disclosed Base Salary: $123,100–$227,000</summary>
+  </entry>
+  <entry>
     <title>Expert Agent Builder, Forward Deployed Engineering — salesforce.com</title>
     <link href="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Expert-Agent-Builder--Forward-Deployed-Engineering_JR360234" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:5553718adb130255c120bac67b8bec30</id>
-    <updated>2026-12-26T08:41:13Z</updated>
+    <updated>2026-12-29T23:36:51Z</updated>
     <author>
       <name>salesforce.com (Rank #483)</name>
     </author>
@@ -1055,7 +1088,7 @@
     <title>Forward Deployed Engineer Senior — salesforce.com</title>
     <link href="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Forward-Deployed-Engineer-Senior_JR373270" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:eef8dcbdd48382190318214a735db10a</id>
-    <updated>2026-12-26T08:41:13Z</updated>
+    <updated>2026-12-29T23:36:51Z</updated>
     <author>
       <name>salesforce.com (Rank #483)</name>
     </author>
@@ -1066,7 +1099,7 @@
     <title>Lead AI Engineer - Agent Optimization &amp; RL — salesforce.com</title>
     <link href="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Lead-AI-Engineer---Agent-Optimization---RL_JR373421" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:b737acf10c550185e6ebac76960718ff</id>
-    <updated>2026-12-26T08:41:13Z</updated>
+    <updated>2026-12-29T23:36:51Z</updated>
     <author>
       <name>salesforce.com (Rank #483)</name>
     </author>
@@ -1077,7 +1110,7 @@
     <title>Lead Forward Deployed Engineering - Data Science &amp; Integration — salesforce.com</title>
     <link href="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Virginia---Herndon/Lead-Forward-Deployed-Engineering---Data-Science---Integration_JR358958" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:96d6336fc1be3fe1811f066ebc54187c</id>
-    <updated>2026-12-26T08:41:13Z</updated>
+    <updated>2026-12-29T23:36:51Z</updated>
     <author>
       <name>salesforce.com (Rank #483)</name>
     </author>
@@ -1088,7 +1121,7 @@
     <title>Research Scientist - Salesforce AI Research — salesforce.com</title>
     <link href="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---Palo-Alto/Research-Scientist---Salesforce-AI-Research_JR365307-1" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:4991a55813a94121a1f47a1e5db1655c</id>
-    <updated>2026-12-26T08:41:13Z</updated>
+    <updated>2026-12-29T23:36:51Z</updated>
     <author>
       <name>salesforce.com (Rank #483)</name>
     </author>
@@ -1099,7 +1132,7 @@
     <title>Research Scientist - Salesforce AI Research — salesforce.com</title>
     <link href="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---Palo-Alto/Research-Scientist---Salesforce-AI-Research_JR214107-1" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:364f3d5fb09790fc0ab389306825be63</id>
-    <updated>2026-12-26T08:41:13Z</updated>
+    <updated>2026-12-29T23:36:51Z</updated>
     <author>
       <name>salesforce.com (Rank #483)</name>
     </author>
@@ -1118,10 +1151,21 @@
     <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Senior | Location: United Kingdom - London</summary>
   </entry>
   <entry>
+    <title>Senior Forward Deployed Engineer — salesforce.com</title>
+    <link href="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Senior-Forward-Deployed-Engineer_JR373887" rel="alternate" type="text/html" />
+    <id>urn:fortune1000-ai-jobs:80d2caffd93f1c36135eb2c76f3a8008</id>
+    <updated>2026-12-29T23:36:51Z</updated>
+    <author>
+      <name>salesforce.com (Rank #483)</name>
+    </author>
+    <category term="Technology" />
+    <summary type="text">ATS: Workday CXS | Job Family: JF11 · Forward-Deployed &amp; AI Solutions/GTM | Seniority: Senior | Location: California - San Francisco | Disclosed Base Salary: $148,500–$223,900</summary>
+  </entry>
+  <entry>
     <title>Senior Member of Technical Staff: Autonomous AI Security — salesforce.com</title>
     <link href="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Washington---Bellevue/Senior-Member-of-Technical-Staff--Autonomous-AI-Security_JR369641" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:772e5dcd00d55d3d20aa4568f8197522</id>
-    <updated>2026-12-26T08:41:13Z</updated>
+    <updated>2026-12-29T23:36:51Z</updated>
     <author>
       <name>salesforce.com (Rank #483)</name>
     </author>
@@ -1132,7 +1176,7 @@
     <title>Summer 2027 Intern - AI Research — salesforce.com</title>
     <link href="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Singapore---Singapore/XMLNAME-2025-PhD-Intern---AI-Research--Singapore_JR267880-2" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:51f90c20638f051cc835b9afe2bf5d84</id>
-    <updated>2026-12-26T08:41:13Z</updated>
+    <updated>2026-12-29T23:36:51Z</updated>
     <author>
       <name>salesforce.com (Rank #483)</name>
     </author>
@@ -1143,7 +1187,7 @@
     <title>Summer 2027 Intern - AI Research — salesforce.com</title>
     <link href="https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---Palo-Alto/Summer-2027-Intern---AI-Research_JR365111-1" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:56a9940d5111c19f219da6c6a753e143</id>
-    <updated>2026-12-26T08:41:13Z</updated>
+    <updated>2026-12-29T23:36:51Z</updated>
     <author>
       <name>salesforce.com (Rank #483)</name>
     </author>
@@ -1154,7 +1198,7 @@
     <title>Forward Deployed Engineer — Insight Enterprises</title>
     <link href="https://job-boards.eu.greenhouse.io/insight/jobs/4965743101" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:1df8624e0ca3efa3e02a98a5ed3443e3</id>
-    <updated>2026-12-26T08:41:23Z</updated>
+    <updated>2026-12-29T23:36:55Z</updated>
     <author>
       <name>Insight Enterprises (Rank #493)</name>
     </author>
@@ -1165,7 +1209,7 @@
     <title>Solutions Architect — Insight Enterprises</title>
     <link href="https://job-boards.eu.greenhouse.io/insight/jobs/5004907101" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:a54177df05195e90d70cc339576553da</id>
-    <updated>2026-12-26T08:41:23Z</updated>
+    <updated>2026-12-29T23:36:55Z</updated>
     <author>
       <name>Insight Enterprises (Rank #493)</name>
     </author>
@@ -1176,7 +1220,7 @@
     <title>Principal Data Scientist — Oceaneering International</title>
     <link href="https://ebfr.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:45b0b594274365ef7444ab67692a2655</id>
-    <updated>2026-12-26T08:43:47Z</updated>
+    <updated>2026-12-29T23:37:13Z</updated>
     <author>
       <name>Oceaneering International (Rank #660)</name>
     </author>
@@ -1198,7 +1242,7 @@
     <title>Senior Director of Data &amp; AI Governance — Clean Harbors</title>
     <link href="https://epyc.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:d191e6c238a2cda9e16c87b3a1e4e33f</id>
-    <updated>2026-12-26T08:44:11Z</updated>
+    <updated>2026-12-29T23:37:18Z</updated>
     <author>
       <name>Clean Harbors (Rank #691)</name>
     </author>
@@ -1209,7 +1253,7 @@
     <title>AI Solutions Engineer — ON Semiconductor</title>
     <link href="https://hctz.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:b887121e24c0d9fd6e14f2041763a7cf</id>
-    <updated>2026-12-26T08:44:38Z</updated>
+    <updated>2026-12-29T23:37:22Z</updated>
     <author>
       <name>ON Semiconductor (Rank #722)</name>
     </author>
@@ -1220,7 +1264,7 @@
     <title>Cybersecurity AI Architect — ON Semiconductor</title>
     <link href="https://hctz.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:2a1e2086812d35998a2f5a596ff776eb</id>
-    <updated>2026-12-26T08:44:38Z</updated>
+    <updated>2026-12-29T23:37:22Z</updated>
     <author>
       <name>ON Semiconductor (Rank #722)</name>
     </author>
@@ -1231,7 +1275,7 @@
     <title>Data Scientist and AI Engineer — ON Semiconductor</title>
     <link href="https://hctz.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:fcf5cf69d23b7ef0b44a936632c27d54</id>
-    <updated>2026-12-26T08:44:38Z</updated>
+    <updated>2026-12-29T23:37:22Z</updated>
     <author>
       <name>ON Semiconductor (Rank #722)</name>
     </author>
@@ -1242,18 +1286,18 @@
     <title>AI Scientist, Digital and Automation Collaborations — Varian Medical Systems</title>
     <link href="https://onehealthineers.wd3.myworkdayjobs.com/SHSJB/job/CVG-A/AI-Scientist--Digital-and-Automation-Collaborations_R-32436" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:db99f1cc68a989f421c8a9eccb6fb4e5</id>
-    <updated>2026-12-26T08:44:56Z</updated>
+    <updated>2026-12-29T23:37:25Z</updated>
     <author>
       <name>Varian Medical Systems (Rank #745)</name>
     </author>
     <category term="Health Care" />
-    <summary type="text">ATS: Workday CXS | Job Family: JF10 · Clinical, Bio &amp; Regulated AI | Seniority: Mid / IC | Location: CVG A | Disclosed Base Salary: $177,780–$244,442</summary>
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: CVG A | Disclosed Base Salary: $177,780–$244,442</summary>
   </entry>
   <entry>
     <title>AI/ML Scientist - Neuroclinical AI — Varian Medical Systems</title>
     <link href="https://onehealthineers.wd3.myworkdayjobs.com/SHSJB/job/PCT/AI-ML-Engineer---Neuroclinical-AI_R-27447-1" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:a689f1ff0a077e6bc854eb0df28c571c</id>
-    <updated>2026-12-26T08:44:56Z</updated>
+    <updated>2026-12-29T23:37:25Z</updated>
     <author>
       <name>Varian Medical Systems (Rank #745)</name>
     </author>
@@ -1264,12 +1308,12 @@
     <title>AI/ML Scientist - Physical AI, Autonomous Systems — Varian Medical Systems</title>
     <link href="https://onehealthineers.wd3.myworkdayjobs.com/SHSJB/job/PCT/AI-ML-Scientist---Physical-AI--Autonomous-Systems_R-31821" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:c889e466bb272ad20b51378c046e8ba2</id>
-    <updated>2026-12-26T08:44:56Z</updated>
+    <updated>2026-12-29T23:37:25Z</updated>
     <author>
       <name>Varian Medical Systems (Rank #745)</name>
     </author>
     <category term="Health Care" />
-    <summary type="text">ATS: Workday CXS | Job Family: JF08 · Robotics &amp; Physical AI | Seniority: Mid / IC | Location: PCT | Disclosed Base Salary: $159,000–$218,625</summary>
+    <summary type="text">ATS: Workday CXS | Job Family: JF03 · Applied AI, RAG &amp; Data Science | Seniority: Mid / IC | Location: PCT | Disclosed Base Salary: $159,000–$218,625</summary>
   </entry>
   <entry>
     <title>AI/ML Scientist – Reinforcement Learning, Simulation &amp; Optimization — Varian Medical Systems</title>
@@ -1297,7 +1341,7 @@
     <title>Data Scientist — Varian Medical Systems</title>
     <link href="https://onehealthineers.wd3.myworkdayjobs.com/job/MLV-LB/Data-Scientist_R-31573" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:e7bf806973ebf43c1aad9d44dd4c51cb</id>
-    <updated>2026-12-26T08:44:56Z</updated>
+    <updated>2026-12-29T23:37:25Z</updated>
     <author>
       <name>Varian Medical Systems (Rank #745)</name>
     </author>
@@ -1308,7 +1352,7 @@
     <title>Foundation AI Research Scientist — Varian Medical Systems</title>
     <link href="https://onehealthineers.wd3.myworkdayjobs.com/SHSJB/job/PCT/Foundation-AI-Research-Scientist_R-29578" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:34f68a6a653854e0411f00d6c08fcc46</id>
-    <updated>2026-12-26T08:44:56Z</updated>
+    <updated>2026-12-29T23:37:25Z</updated>
     <author>
       <name>Varian Medical Systems (Rank #745)</name>
     </author>
@@ -1319,7 +1363,7 @@
     <title>Gen AI Engineer — Varian Medical Systems</title>
     <link href="https://onehealthineers.wd3.myworkdayjobs.com/job/PUN-MIC-T-4/SW-AI-Engineer_R-31941" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:35d3af467dcfc9ff19b7c3567854345d</id>
-    <updated>2026-12-26T08:44:56Z</updated>
+    <updated>2026-12-29T23:37:25Z</updated>
     <author>
       <name>Varian Medical Systems (Rank #745)</name>
     </author>
@@ -1330,7 +1374,7 @@
     <title>Principal Robotics Scientist - Strategic Projects — Varian Medical Systems</title>
     <link href="https://onehealthineers.wd3.myworkdayjobs.com/SHSJB/job/NTN-GR/Principal-Robotics-Scientist---Strategic-Projects_R-32706" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:30aaeb9645fe7e6fd0f580859f687bed</id>
-    <updated>2026-12-26T08:44:56Z</updated>
+    <updated>2026-12-29T23:37:25Z</updated>
     <author>
       <name>Varian Medical Systems (Rank #745)</name>
     </author>
@@ -1341,7 +1385,7 @@
     <title>Senior AI/ML Scientist – Cardiovascular AI — Varian Medical Systems</title>
     <link href="https://onehealthineers.wd3.myworkdayjobs.com/SHSJB/job/PCT/Senior-AI-ML-Scientist---Cardiovascular-AI_R-28111-1" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:89ba2b7c8df11b99fbdf36106a6b40e9</id>
-    <updated>2026-12-26T08:44:56Z</updated>
+    <updated>2026-12-29T23:37:25Z</updated>
     <author>
       <name>Varian Medical Systems (Rank #745)</name>
     </author>
@@ -1352,7 +1396,7 @@
     <title>Senior AI/ML Scientist – Neurointerventional — Varian Medical Systems</title>
     <link href="https://onehealthineers.wd3.myworkdayjobs.com/SHSJB/job/PCT/Senior-AI-ML-Scientist---Neuroclinical_R-27443-1" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:d9e30a8b2ccafe7ceadab689331db769</id>
-    <updated>2026-12-26T08:44:56Z</updated>
+    <updated>2026-12-29T23:37:25Z</updated>
     <author>
       <name>Varian Medical Systems (Rank #745)</name>
     </author>
@@ -1374,7 +1418,7 @@
     <title>Senior Research Scientist, Optimization Algorithms — Varian Medical Systems</title>
     <link href="https://onehealthineers.wd3.myworkdayjobs.com/job/HEL-AA/Senior-Research-Scientist--Optimization-Algorithms_R-31898-1" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:da8f72370e92aeca6ee4cd75821d8b29</id>
-    <updated>2026-12-26T08:44:56Z</updated>
+    <updated>2026-12-29T23:37:25Z</updated>
     <author>
       <name>Varian Medical Systems (Rank #745)</name>
     </author>
@@ -1385,7 +1429,7 @@
     <title>Software Developer Computer Vision/ Intelligence Logic — Varian Medical Systems</title>
     <link href="https://onehealthineers.wd3.myworkdayjobs.com/SHSJB/job/NTN-GR/Software-Developer-Computer-Vision--Intelligence-Logic_R-31097" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:1d029fd6e6247ac48d98bf2541c00715</id>
-    <updated>2026-12-26T08:44:56Z</updated>
+    <updated>2026-12-29T23:37:25Z</updated>
     <author>
       <name>Varian Medical Systems (Rank #745)</name>
     </author>
@@ -1418,7 +1462,7 @@
     <title>Director, AI Platform, Architecture &amp; Governance — Ocwen Financial</title>
     <link href="https://ebhz.fa.us2.oraclecloud.com" rel="alternate" type="text/html" />
     <id>urn:fortune1000-ai-jobs:dc2c990e1fc3edef0d58fc256f522480</id>
-    <updated>2026-12-26T08:47:53Z</updated>
+    <updated>2026-12-29T23:37:47Z</updated>
     <author>
       <name>Ocwen Financial (Rank #951)</name>
     </author>

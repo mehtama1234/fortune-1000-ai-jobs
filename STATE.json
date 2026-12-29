@@ -1,31 +1,31 @@
 {
   "project": "fortune-1000-ai-jobs",
-  "updated_at_utc": "2026-12-26T18:25:47.897441+00:00",
+  "updated_at_utc": "2026-12-29T23:38:29.119383+00:00",
   "range_requested": [
     1,
     1000
   ],
-  "elapsed_seconds": 104.1,
+  "elapsed_seconds": 144.3,
   "companies_checked": 1000,
   "companies_with_ai_jobs": 27,
-  "total_ai_postings": 129,
-  "postings_with_full_jd": 80,
+  "total_ai_postings": 133,
+  "postings_with_full_jd": 84,
   "by_status": {
-    "blocked_antibot": 188,
-    "indexed": 25,
-    "no_public_ats_found": 543,
+    "blocked_antibot": 192,
+    "indexed": 21,
+    "no_public_ats_found": 546,
     "unsupported_ats": 174,
-    "zero_ai_roles": 70
+    "zero_ai_roles": 67
   },
   "by_provider": {
     "greenhouse": 9,
     "icims": 13,
-    "oracle_orc": 34,
+    "oracle_orc": 33,
     "phenom": 56,
-    "smartrecruiters": 26,
+    "smartrecruiters": 25,
     "successfactors": 93,
     "taleo": 12,
-    "unknown": 727,
-    "workday": 30
+    "unknown": 732,
+    "workday": 27
   }
 }
