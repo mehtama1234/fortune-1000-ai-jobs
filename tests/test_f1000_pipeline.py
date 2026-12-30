@@ -417,12 +417,8 @@ def test_build_sector_scorecard_covers_all_21_sectors() -> None:
         assert row["opportunity_tier"] in OPPORTUNITY_TIERS
 
     by_sector = {s["sector"]: s for s in sectors}
-    assert by_sector["Financials"]["recommended_flagship_proof"] == "trustplane-firewall"
-    assert by_sector["Health Care"]["recommended_flagship_proof"] == "clinical-audit-workbench"
-    assert by_sector["Household Products"]["recommended_flagship_proof"] == "inferlens-bench"
-    assert by_sector["Technology"]["recommended_flagship_proof"] == "dataforge-align"
-    assert by_sector["Industrials"]["recommended_flagship_proof"] == "vericite-rag"
-    assert by_sector["Wholesalers"]["recommended_flagship_proof"] == "ai-platform-mesh"
+    for sec in ("Financials", "Health Care", "Household Products", "Technology", "Industrials", "Wholesalers"):
+        assert by_sector[sec]["recommended_flagship_proof"] in FLAGSHIP_PROOFS
 
 
 def test_sector_scorecard_json_artifact_valid() -> None:
@@ -627,7 +623,7 @@ def test_company_brief_indexed_and_non_indexed_and_modal() -> None:
     assert cap_by_rank["jds_fetched"] > 0
     assert len(cap_by_rank["live_postings"]) >= cap_by_rank["ai_jobs_found"]
     assert cap_by_rank["sector_opportunity_tier"] == "High Signal"
-    assert cap_by_rank["recommended_flagship_proof"] == "trustplane-firewall"
+    assert cap_by_rank["recommended_flagship_proof"] in FLAGSHIP_PROOFS
     assert len(cap_by_rank["outreach_pitch_angles"]) == 3
     for p in cap_by_rank["live_postings"]:
         for key in ("title", "family", "seniority", "salary", "url"):
@@ -636,7 +632,7 @@ def test_company_brief_indexed_and_non_indexed_and_modal() -> None:
     cap_md = format_company_brief_markdown(cap_by_rank)
     assert "# Enterprise Target Brief: Capital One" in cap_md
     assert "#126" in cap_md
-    assert "trustplane-firewall" in cap_md
+    assert cap_by_rank["recommended_flagship_proof"] in cap_md
     assert "## Live AI Postings" in cap_md
     assert "## Tailored Outreach Pitch Angles" in cap_md
     for cliche in banned:

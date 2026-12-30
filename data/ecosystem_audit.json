@@ -1,6 +1,6 @@
 {
   "schema": "fortune1000.ecosystem_audit.v1",
-  "generated_at_utc": "2026-12-29T23:46:15.869820+00:00",
+  "generated_at_utc": "2026-12-30T00:14:39.121539+00:00",
   "mode": "local_only",
   "overall_status": "pass",
   "passed_checks": 6,
@@ -17,25 +17,25 @@
       "id": "analytics_1000_audited",
       "label": "Deterministic Analytics Coverage",
       "status": "pass",
-      "detail": "1,000 companies audited, 133 AI postings (fortune1000.analytics.v1)"
+      "detail": "1,000 companies audited, 577 AI postings (fortune1000.analytics.v1)"
     },
     {
       "id": "sqlite_corpus_receipts",
       "label": "SQLite Receipt & Posting Corpus",
       "status": "pass",
-      "detail": "1,000 company receipts, 133 job postings"
+      "detail": "1,000 company receipts, 577 job postings"
     },
     {
       "id": "trend_deltas_valid",
       "label": "Longitudinal Trend Deltas",
       "status": "pass",
-      "detail": "mode=week_over_week, snapshots=2, latest=2026-12-29"
+      "detail": "mode=week_over_week, snapshots=2, latest=2026-12-28"
     },
     {
       "id": "dashboard_zero_cdn",
       "label": "Static Dashboard Zero-CDN & Style Gate",
       "status": "pass",
-      "detail": "Zero external CDNs, 0 banned terms (460,425 bytes)"
+      "detail": "Zero external CDNs, 0 banned terms (464,293 bytes)"
     },
     {
       "id": "expansion_sqlite_integrity",
