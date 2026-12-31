@@ -638,24 +638,27 @@ def test_company_brief_indexed_and_non_indexed_and_modal() -> None:
     for cliche in banned:
         assert cliche not in cap_md.lower(), f"Banned cliche in Capital One brief: {cliche}"
 
-    # 2. Non-indexed F1000 company: Walmart (rank #1)
-    wmt_by_rank = build_company_brief(1, receipts, postings, scorecard)
-    wmt_by_name = build_company_brief("walmart", receipts, postings, scorecard)
-    assert wmt_by_rank["rank"] == 1
-    assert wmt_by_name["rank"] == 1
-    assert wmt_by_rank["company_name"] == "Walmart"
-    assert wmt_by_rank["audit_status"] != "indexed"
-    assert wmt_by_rank["ai_jobs_found"] == 0
-    assert wmt_by_rank["live_postings"] == []
-    assert wmt_by_rank["sector_opportunity_tier"] in OPPORTUNITY_TIERS
-    assert wmt_by_rank["recommended_flagship_proof"] in FLAGSHIP_PROOFS
-    assert len(wmt_by_rank["outreach_pitch_angles"]) == 3
+    # 2. Non-hiring F1000 company (dynamically selected from zero_ai_roles receipts)
+    zero_rec = next(r for r in receipts if r["status"] != "indexed" and int(r["ai_jobs_found"]) == 0)
+    z_rank = int(zero_rec["rank"])
+    z_name = str(zero_rec["company_name"])
+    z_by_rank = build_company_brief(z_rank, receipts, postings, scorecard)
+    z_by_name = build_company_brief(z_name, receipts, postings, scorecard)
+    assert z_by_rank["rank"] == z_rank
+    assert z_by_name["rank"] == z_rank
+    assert z_by_rank["company_name"] == z_name
+    assert z_by_rank["audit_status"] != "indexed"
+    assert z_by_rank["ai_jobs_found"] == 0
+    assert z_by_rank["live_postings"] == []
+    assert z_by_rank["sector_opportunity_tier"] in OPPORTUNITY_TIERS
+    assert z_by_rank["recommended_flagship_proof"] in FLAGSHIP_PROOFS
+    assert len(z_by_rank["outreach_pitch_angles"]) == 3
 
-    wmt_md = format_company_brief_markdown(wmt_by_rank)
-    assert "# Enterprise Target Brief: Walmart (Fortune #1)" in wmt_md
-    assert "0 live AI postings indexed" in wmt_md
+    z_md = format_company_brief_markdown(z_by_rank)
+    assert f"# Enterprise Target Brief: {z_name} (Fortune #{z_rank})" in z_md
+    assert "0 live AI postings indexed" in z_md
     for cliche in banned:
-        assert cliche not in wmt_md.lower(), f"Banned cliche in Walmart brief: {cliche}"
+        assert cliche not in z_md.lower(), f"Banned cliche in {z_name} brief: {cliche}"
 
     # 3. Unknown company raises KeyError
     try:

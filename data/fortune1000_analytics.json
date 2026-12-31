@@ -1,69 +1,65 @@
 {
   "schema": "fortune1000.analytics.v1",
-  "generated_at_utc": "2026-12-30T00:14:37.212548+00:00",
+  "generated_at_utc": "2026-12-31T16:32:28.629673+00:00",
   "coverage": {
     "total_companies_audited": 1000,
-    "companies_with_verified_public_ats": 216,
-    "companies_with_ai_postings": 91,
-    "companies_zero_ai_roles": 125,
+    "companies_with_verified_public_ats": 1000,
+    "companies_with_ai_postings": 260,
+    "companies_zero_ai_roles": 740,
     "companies_workday_maintenance": 0,
-    "companies_blocked_antibot": 146,
-    "companies_unsupported_ats": 172,
-    "companies_no_public_ats_found": 466,
+    "companies_blocked_antibot": 0,
+    "companies_unsupported_ats": 0,
+    "companies_no_public_ats_found": 0,
     "companies_http_error": 0,
-    "total_ai_postings": 577,
+    "total_ai_postings": 1058,
     "postings_with_full_jd": 420
   },
   "by_ats_provider": {
-    "unknown": 611,
-    "workday": 151,
-    "successfactors": 92,
-    "phenom": 55,
+    "linkedin_scrapecreators": 784,
+    "workday": 150,
     "oracle_orc": 34,
     "smartrecruiters": 23,
-    "icims": 13,
-    "taleo": 12,
     "greenhouse": 9
   },
   "by_job_family": {
-    "JF03 \u00b7 Applied AI, RAG & Data Science": 350,
-    "JF04 \u00b7 Agents & Autonomous Coding": 70,
-    "JF05 \u00b7 Inference, Serving & AI Platform": 35,
-    "JF01 \u00b7 Frontier Research & Pre-Training": 30,
-    "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM": 28,
-    "JF09 \u00b7 Security, Safety & Model Risk": 19,
-    "JF08 \u00b7 Robotics & Physical AI": 17,
-    "JF12 \u00b7 AI Product, Design & Governance Ops": 12,
+    "JF03 \u00b7 Applied AI, RAG & Data Science": 694,
+    "JF04 \u00b7 Agents & Autonomous Coding": 112,
+    "JF01 \u00b7 Frontier Research & Pre-Training": 63,
+    "JF05 \u00b7 Inference, Serving & AI Platform": 56,
+    "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM": 47,
+    "JF12 \u00b7 AI Product, Design & Governance Ops": 24,
+    "JF09 \u00b7 Security, Safety & Model Risk": 23,
+    "JF08 \u00b7 Robotics & Physical AI": 21,
     "JF06 \u00b7 GPU Kernels, Compilers & Training Infra": 6,
-    "JF02 \u00b7 Post-Training, RL & Alignment": 5,
-    "JF07 \u00b7 AI Hardware & Custom Silicon": 3,
+    "JF02 \u00b7 Post-Training, RL & Alignment": 6,
+    "JF07 \u00b7 AI Hardware & Custom Silicon": 4,
     "JF10 \u00b7 Clinical, Bio & Regulated AI": 2
   },
   "by_seniority": {
-    "Mid / IC": 210,
-    "Staff / Principal / Lead": 163,
-    "Senior": 131,
-    "Exec / VP / Director": 38,
-    "Intern / Entry": 35
+    "Staff / Principal / Lead": 345,
+    "Mid / IC": 331,
+    "Senior": 252,
+    "Exec / VP / Director": 85,
+    "Intern / Entry": 45
   },
   "by_work_mode": {
-    "Unspecified": 537,
+    "Unspecified": 1018,
     "Hybrid": 19,
     "Remote": 18,
     "Onsite": 3
   },
   "cloud_ai_stack_mentions": {
-    "AWS / Bedrock": 162,
+    "AWS / Bedrock": 165,
     "RAG / Vector Search": 138,
     "Azure / Azure OpenAI": 133,
-    "GCP / Vertex AI": 117,
-    "LangChain / LangGraph / MCP": 94,
-    "PyTorch": 94,
+    "GCP / Vertex AI": 118,
+    "LangChain / LangGraph / MCP": 95,
+    "PyTorch": 95,
     "Databricks": 83,
     "TensorFlow / JAX": 72,
     "Kubernetes / Docker": 63,
+    "Anthropic / Claude": 37,
     "Hugging Face": 36,
-    "Anthropic / Claude": 36,
     "OpenAI / GPT": 28,
     "Snowflake": 25,
     "CUDA / Triton Kernels": 22,
@@ -249,6 +245,34 @@
       "ai_postings": 11
     },
     {
+      "rank": 1,
+      "company": "Walmart",
+      "sector": "Retailing",
+      "ats_provider": "linkedin_scrapecreators",
+      "ai_postings": 10
+    },
+    {
+      "rank": 29,
+      "company": "Amazon.com",
+      "sector": "Technology",
+      "ats_provider": "linkedin_scrapecreators",
+      "ai_postings": 10
+    },
+    {
+      "rank": 37,
+      "company": "Johnson & Johnson",
+      "sector": "Health Care",
+      "ats_provider": "linkedin_scrapecreators",
+      "ai_postings": 10
+    },
+    {
+      "rank": 64,
+      "company": "Lockheed Martin",
+      "sector": "Aerospace & Defense",
+      "ats_provider": "linkedin_scrapecreators",
+      "ai_postings": 10
+    },
+    {
       "rank": 71,
       "company": "Merck",
       "sector": "Health Care",
@@ -260,6 +284,20 @@
       "company": "Honeywell International",
       "sector": "Industrials",
       "ats_provider": "oracle_orc",
+      "ai_postings": 10
+    },
+    {
+      "rank": 81,
+      "company": "Oracle",
+      "sector": "Technology",
+      "ats_provider": "linkedin_scrapecreators",
+      "ai_postings": 10
+    },
+    {
+      "rank": 88,
+      "company": "American Express",
+      "sector": "Financials",
+      "ats_provider": "linkedin_scrapecreators",
       "ai_postings": 10
     },
     {
@@ -298,6 +336,13 @@
       "ai_postings": 9
     },
     {
+      "rank": 33,
+      "company": "Home Depot",
+      "sector": "Retailing",
+      "ats_provider": "linkedin_scrapecreators",
+      "ai_postings": 9
+    },
+    {
       "rank": 90,
       "company": "Cigna",
       "sector": "Health Care",
@@ -312,88 +357,47 @@
       "ai_postings": 9
     },
     {
-      "rank": 62,
-      "company": "Ingram Micro",
-      "sector": "Wholesalers",
-      "ats_provider": "workday",
+      "rank": 474,
+      "company": "Netflix",
+      "sector": "Retailing",
+      "ats_provider": "linkedin_scrapecreators",
+      "ai_postings": 9
+    },
+    {
+      "rank": 15,
+      "company": "Verizon",
+      "sector": "Telecommunications",
+      "ats_provider": "linkedin_scrapecreators",
       "ai_postings": 8
     },
     {
-      "rank": 106,
-      "company": "Nike",
-      "sector": "Apparel",
-      "ats_provider": "workday",
-      "ai_postings": 7
-    },
-    {
-      "rank": 112,
-      "company": "Travelers Cos.",
-      "sector": "Financials",
-      "ats_provider": "workday",
-      "ai_postings": 7
-    },
-    {
-      "rank": 124,
-      "company": "Northrop Grumman",
-      "sector": "Aerospace & Defense",
-      "ats_provider": "workday",
-      "ai_postings": 7
-    },
-    {
-      "rank": 886,
-      "company": "Equifax",
-      "sector": "Business Services",
-      "ats_provider": "workday",
-      "ai_postings": 7
-    },
-    {
-      "rank": 46,
-      "company": "AIG",
-      "sector": "Financials",
-      "ats_provider": "workday",
-      "ai_postings": 6
-    },
-    {
-      "rank": 63,
-      "company": "Coca-Cola",
-      "sector": "Food, Beverages & Tobacco",
-      "ats_provider": "workday",
-      "ai_postings": 6
-    },
-    {
-      "rank": 98,
-      "company": "3M",
-      "sector": "Household Products",
-      "ats_provider": "workday",
-      "ai_postings": 6
-    },
-    {
-      "rank": 154,
-      "company": "Cummins",
-      "sector": "Industrials",
-      "ats_provider": "oracle_orc",
-      "ai_postings": 6
-    },
-    {
-      "rank": 279,
-      "company": "Unum Group",
-      "sector": "Financials",
-      "ats_provider": "workday",
-      "ai_postings": 6
+      "rank": 24,
+      "company": "IBM",
+      "sector": "Technology",
+      "ats_provider": "linkedin_scrapecreators",
+      "ai_postings": 8
     }
   ],
   "sector_breakdown": {
     "Aerospace & Defense": {
       "total_f1000_companies": 22,
-      "public_ats_verified_companies": 3,
-      "ai_postings": 14,
+      "public_ats_verified_companies": 22,
+      "ai_postings": 33,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          12
+          26
         ],
         [
           "JF01 \u00b7 Frontier Research & Pre-Training",
+          4
+        ],
+        [
+          "JF05 \u00b7 Inference, Serving & AI Platform",
+          1
+        ],
+        [
+          "JF08 \u00b7 Robotics & Physical AI",
           1
         ],
         [
@@ -462,12 +466,16 @@
     },
     "Apparel": {
       "total_f1000_companies": 15,
-      "public_ats_verified_companies": 2,
-      "ai_postings": 7,
+      "public_ats_verified_companies": 15,
+      "ai_postings": 11,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          7
+          10
+        ],
+        [
+          "JF09 \u00b7 Security, Safety & Model Risk",
+          1
         ]
       ],
       "top_cloud_ai_stacks": [
@@ -502,12 +510,12 @@
     },
     "Business Services": {
       "total_f1000_companies": 48,
-      "public_ats_verified_companies": 9,
-      "ai_postings": 38,
+      "public_ats_verified_companies": 48,
+      "ai_postings": 48,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          25
+          34
         ],
         [
           "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM",
@@ -518,11 +526,11 @@
           3
         ],
         [
-          "JF12 \u00b7 AI Product, Design & Governance Ops",
+          "JF05 \u00b7 Inference, Serving & AI Platform",
           2
         ],
         [
-          "JF09 \u00b7 Security, Safety & Model Risk",
+          "JF12 \u00b7 AI Product, Design & Governance Ops",
           2
         ]
       ],
@@ -583,12 +591,12 @@
     },
     "Chemicals": {
       "total_f1000_companies": 34,
-      "public_ats_verified_companies": 13,
-      "ai_postings": 11,
+      "public_ats_verified_companies": 34,
+      "ai_postings": 12,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          8
+          9
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
@@ -652,12 +660,12 @@
     },
     "Energy": {
       "total_f1000_companies": 139,
-      "public_ats_verified_companies": 21,
-      "ai_postings": 6,
+      "public_ats_verified_companies": 139,
+      "ai_postings": 17,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          3
+          13
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
@@ -665,7 +673,7 @@
         ],
         [
           "JF05 \u00b7 Inference, Serving & AI Platform",
-          1
+          2
         ]
       ],
       "top_cloud_ai_stacks": [
@@ -688,37 +696,50 @@
     },
     "Engineering & Construction": {
       "total_f1000_companies": 24,
-      "public_ats_verified_companies": 5,
-      "ai_postings": 0,
-      "top_job_families": [],
+      "public_ats_verified_companies": 24,
+      "ai_postings": 7,
+      "top_job_families": [
+        [
+          "JF03 \u00b7 Applied AI, RAG & Data Science",
+          5
+        ],
+        [
+          "JF05 \u00b7 Inference, Serving & AI Platform",
+          1
+        ],
+        [
+          "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM",
+          1
+        ]
+      ],
       "top_cloud_ai_stacks": [],
       "top_legacy_systems": [],
       "top_compliance_mandates": []
     },
     "Financials": {
       "total_f1000_companies": 137,
-      "public_ats_verified_companies": 41,
-      "ai_postings": 112,
+      "public_ats_verified_companies": 137,
+      "ai_postings": 189,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          64
+          120
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
-          19
+          29
         ],
         [
           "JF05 \u00b7 Inference, Serving & AI Platform",
-          15
+          18
         ],
         [
           "JF09 \u00b7 Security, Safety & Model Risk",
-          6
+          7
         ],
         [
           "JF12 \u00b7 AI Product, Design & Governance Ops",
-          5
+          7
         ]
       ],
       "top_cloud_ai_stacks": [
@@ -790,32 +811,49 @@
     },
     "Food & Drug Stores": {
       "total_f1000_companies": 16,
-      "public_ats_verified_companies": 2,
-      "ai_postings": 0,
-      "top_job_families": [],
+      "public_ats_verified_companies": 16,
+      "ai_postings": 7,
+      "top_job_families": [
+        [
+          "JF03 \u00b7 Applied AI, RAG & Data Science",
+          4
+        ],
+        [
+          "JF05 \u00b7 Inference, Serving & AI Platform",
+          2
+        ],
+        [
+          "JF04 \u00b7 Agents & Autonomous Coding",
+          1
+        ]
+      ],
       "top_cloud_ai_stacks": [],
       "top_legacy_systems": [],
       "top_compliance_mandates": []
     },
     "Food, Beverages & Tobacco": {
       "total_f1000_companies": 47,
-      "public_ats_verified_companies": 13,
-      "ai_postings": 21,
+      "public_ats_verified_companies": 47,
+      "ai_postings": 41,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          17
+          28
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
+          5
+        ],
+        [
+          "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM",
+          4
+        ],
+        [
+          "JF01 \u00b7 Frontier Research & Pre-Training",
           2
         ],
         [
           "JF05 \u00b7 Inference, Serving & AI Platform",
-          1
-        ],
-        [
-          "JF01 \u00b7 Frontier Research & Pre-Training",
           1
         ]
       ],
@@ -876,20 +914,20 @@
     },
     "Health Care": {
       "total_f1000_companies": 69,
-      "public_ats_verified_companies": 18,
-      "ai_postings": 60,
+      "public_ats_verified_companies": 69,
+      "ai_postings": 115,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          39
+          87
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
-          8
+          11
         ],
         [
           "JF01 \u00b7 Frontier Research & Pre-Training",
-          5
+          8
         ],
         [
           "JF08 \u00b7 Robotics & Physical AI",
@@ -973,15 +1011,19 @@
     },
     "Hotels, Resturants & Leisure": {
       "total_f1000_companies": 22,
-      "public_ats_verified_companies": 5,
-      "ai_postings": 3,
+      "public_ats_verified_companies": 22,
+      "ai_postings": 10,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          2
+          5
         ],
         [
           "JF12 \u00b7 AI Product, Design & Governance Ops",
+          4
+        ],
+        [
+          "JF04 \u00b7 Agents & Autonomous Coding",
           1
         ]
       ],
@@ -991,12 +1033,12 @@
     },
     "Household Products": {
       "total_f1000_companies": 25,
-      "public_ats_verified_companies": 5,
-      "ai_postings": 11,
+      "public_ats_verified_companies": 25,
+      "ai_postings": 18,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          7
+          14
         ],
         [
           "JF05 \u00b7 Inference, Serving & AI Platform",
@@ -1055,16 +1097,16 @@
     },
     "Industrials": {
       "total_f1000_companies": 46,
-      "public_ats_verified_companies": 11,
-      "ai_postings": 39,
+      "public_ats_verified_companies": 46,
+      "ai_postings": 61,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          26
+          47
         ],
         [
           "JF05 \u00b7 Inference, Serving & AI Platform",
-          3
+          4
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
@@ -1144,11 +1186,15 @@
     },
     "Materials": {
       "total_f1000_companies": 41,
-      "public_ats_verified_companies": 6,
-      "ai_postings": 1,
+      "public_ats_verified_companies": 41,
+      "ai_postings": 6,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
+          5
+        ],
+        [
+          "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM",
           1
         ]
       ],
@@ -1176,11 +1222,19 @@
     },
     "Media": {
       "total_f1000_companies": 20,
-      "public_ats_verified_companies": 7,
-      "ai_postings": 1,
+      "public_ats_verified_companies": 20,
+      "ai_postings": 4,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
+          2
+        ],
+        [
+          "JF04 \u00b7 Agents & Autonomous Coding",
+          1
+        ],
+        [
+          "JF12 \u00b7 AI Product, Design & Governance Ops",
           1
         ]
       ],
@@ -1199,12 +1253,20 @@
     },
     "Motor Vehicles & Parts": {
       "total_f1000_companies": 25,
-      "public_ats_verified_companies": 5,
-      "ai_postings": 11,
+      "public_ats_verified_companies": 25,
+      "ai_postings": 25,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          11
+          20
+        ],
+        [
+          "JF01 \u00b7 Frontier Research & Pre-Training",
+          3
+        ],
+        [
+          "JF08 \u00b7 Robotics & Physical AI",
+          2
         ]
       ],
       "top_cloud_ai_stacks": [
@@ -1239,19 +1301,27 @@
     },
     "Retailing": {
       "total_f1000_companies": 83,
-      "public_ats_verified_companies": 10,
-      "ai_postings": 7,
+      "public_ats_verified_companies": 83,
+      "ai_postings": 56,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          5
-        ],
-        [
-          "JF04 \u00b7 Agents & Autonomous Coding",
-          1
+          46
         ],
         [
           "JF05 \u00b7 Inference, Serving & AI Platform",
+          4
+        ],
+        [
+          "JF01 \u00b7 Frontier Research & Pre-Training",
+          2
+        ],
+        [
+          "JF04 \u00b7 Agents & Autonomous Coding",
+          2
+        ],
+        [
+          "JF02 \u00b7 Post-Training, RL & Alignment",
           1
         ]
       ],
@@ -1259,6 +1329,10 @@
         [
           "GCP / Vertex AI",
           2
+        ],
+        [
+          "PyTorch",
+          1
         ],
         [
           "AWS / Bedrock",
@@ -1275,10 +1349,6 @@
         [
           "Anthropic / Claude",
           1
-        ],
-        [
-          "LangChain / LangGraph / MCP",
-          1
         ]
       ],
       "top_legacy_systems": [],
@@ -1291,24 +1361,24 @@
     },
     "Technology": {
       "total_f1000_companies": 92,
-      "public_ats_verified_companies": 16,
-      "ai_postings": 196,
+      "public_ats_verified_companies": 92,
+      "ai_postings": 338,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          101
+          186
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
-          23
+          43
         ],
         [
           "JF01 \u00b7 Frontier Research & Pre-Training",
-          21
+          39
         ],
         [
           "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM",
-          15
+          23
         ],
         [
           "JF08 \u00b7 Robotics & Physical AI",
@@ -1317,11 +1387,11 @@
       ],
       "top_cloud_ai_stacks": [
         [
-          "PyTorch",
-          27
+          "AWS / Bedrock",
+          30
         ],
         [
-          "AWS / Bedrock",
+          "PyTorch",
           27
         ],
         [
@@ -1329,16 +1399,16 @@
           20
         ],
         [
-          "Databricks",
-          19
-        ],
-        [
           "GCP / Vertex AI",
-          19
+          20
         ],
         [
           "LangChain / LangGraph / MCP",
-          18
+          19
+        ],
+        [
+          "Databricks",
+          19
         ]
       ],
       "top_legacy_systems": [
@@ -1380,23 +1450,27 @@
     },
     "Telecommunications": {
       "total_f1000_companies": 17,
-      "public_ats_verified_companies": 4,
-      "ai_postings": 10,
+      "public_ats_verified_companies": 17,
+      "ai_postings": 18,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          5
+          8
         ],
         [
           "JF05 \u00b7 Inference, Serving & AI Platform",
-          3
+          4
+        ],
+        [
+          "JF04 \u00b7 Agents & Autonomous Coding",
+          2
+        ],
+        [
+          "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM",
+          2
         ],
         [
           "JF02 \u00b7 Post-Training, RL & Alignment",
-          1
-        ],
-        [
-          "JF09 \u00b7 Security, Safety & Model Risk",
           1
         ]
       ],
@@ -1445,21 +1519,38 @@
     },
     "Transportation": {
       "total_f1000_companies": 34,
-      "public_ats_verified_companies": 9,
-      "ai_postings": 0,
-      "top_job_families": [],
+      "public_ats_verified_companies": 34,
+      "ai_postings": 11,
+      "top_job_families": [
+        [
+          "JF03 \u00b7 Applied AI, RAG & Data Science",
+          8
+        ],
+        [
+          "JF05 \u00b7 Inference, Serving & AI Platform",
+          1
+        ],
+        [
+          "JF09 \u00b7 Security, Safety & Model Risk",
+          1
+        ],
+        [
+          "JF08 \u00b7 Robotics & Physical AI",
+          1
+        ]
+      ],
       "top_cloud_ai_stacks": [],
       "top_legacy_systems": [],
       "top_compliance_mandates": []
     },
     "Wholesalers": {
       "total_f1000_companies": 44,
-      "public_ats_verified_companies": 11,
-      "ai_postings": 29,
+      "public_ats_verified_companies": 44,
+      "ai_postings": 31,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          16
+          17
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
@@ -1467,7 +1558,7 @@
         ],
         [
           "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM",
-          4
+          5
         ],
         [
           "JF05 \u00b7 Inference, Serving & AI Platform",

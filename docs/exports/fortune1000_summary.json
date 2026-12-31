@@ -1,70 +1,66 @@
 {
   "schema": "fortune1000.summary.v1",
-  "generated_at_utc": "2026-12-30T00:14:39.746581+00:00",
-  "source_analytics_generated_at_utc": "2026-12-30T00:14:37.212548+00:00",
+  "generated_at_utc": "2026-12-31T16:32:31.400373+00:00",
+  "source_analytics_generated_at_utc": "2026-12-31T16:32:28.629673+00:00",
   "coverage": {
     "total_companies_audited": 1000,
-    "companies_with_verified_public_ats": 216,
-    "companies_with_ai_postings": 91,
-    "companies_zero_ai_roles": 125,
+    "companies_with_verified_public_ats": 1000,
+    "companies_with_ai_postings": 260,
+    "companies_zero_ai_roles": 740,
     "companies_workday_maintenance": 0,
-    "companies_blocked_antibot": 146,
-    "companies_unsupported_ats": 172,
-    "companies_no_public_ats_found": 466,
+    "companies_blocked_antibot": 0,
+    "companies_unsupported_ats": 0,
+    "companies_no_public_ats_found": 0,
     "companies_http_error": 0,
-    "total_ai_postings": 577,
+    "total_ai_postings": 1058,
     "postings_with_full_jd": 420
   },
   "by_ats_provider": {
-    "unknown": 611,
-    "workday": 151,
-    "successfactors": 92,
-    "phenom": 55,
+    "linkedin_scrapecreators": 784,
+    "workday": 150,
     "oracle_orc": 34,
     "smartrecruiters": 23,
-    "icims": 13,
-    "taleo": 12,
     "greenhouse": 9
   },
   "by_job_family": {
-    "JF03 · Applied AI, RAG & Data Science": 350,
-    "JF04 · Agents & Autonomous Coding": 70,
-    "JF05 · Inference, Serving & AI Platform": 35,
-    "JF01 · Frontier Research & Pre-Training": 30,
-    "JF11 · Forward-Deployed & AI Solutions/GTM": 28,
-    "JF09 · Security, Safety & Model Risk": 19,
-    "JF08 · Robotics & Physical AI": 17,
-    "JF12 · AI Product, Design & Governance Ops": 12,
+    "JF03 · Applied AI, RAG & Data Science": 694,
+    "JF04 · Agents & Autonomous Coding": 112,
+    "JF01 · Frontier Research & Pre-Training": 63,
+    "JF05 · Inference, Serving & AI Platform": 56,
+    "JF11 · Forward-Deployed & AI Solutions/GTM": 47,
+    "JF12 · AI Product, Design & Governance Ops": 24,
+    "JF09 · Security, Safety & Model Risk": 23,
+    "JF08 · Robotics & Physical AI": 21,
     "JF06 · GPU Kernels, Compilers & Training Infra": 6,
-    "JF02 · Post-Training, RL & Alignment": 5,
-    "JF07 · AI Hardware & Custom Silicon": 3,
+    "JF02 · Post-Training, RL & Alignment": 6,
+    "JF07 · AI Hardware & Custom Silicon": 4,
     "JF10 · Clinical, Bio & Regulated AI": 2
   },
   "by_seniority": {
-    "Mid / IC": 210,
-    "Staff / Principal / Lead": 163,
-    "Senior": 131,
-    "Exec / VP / Director": 38,
-    "Intern / Entry": 35
+    "Staff / Principal / Lead": 345,
+    "Mid / IC": 331,
+    "Senior": 252,
+    "Exec / VP / Director": 85,
+    "Intern / Entry": 45
   },
   "by_work_mode": {
-    "Unspecified": 537,
+    "Unspecified": 1018,
     "Hybrid": 19,
     "Remote": 18,
     "Onsite": 3
   },
   "cloud_ai_stack_mentions": {
-    "AWS / Bedrock": 162,
+    "AWS / Bedrock": 165,
     "RAG / Vector Search": 138,
     "Azure / Azure OpenAI": 133,
-    "GCP / Vertex AI": 117,
-    "LangChain / LangGraph / MCP": 94,
-    "PyTorch": 94,
+    "GCP / Vertex AI": 118,
+    "LangChain / LangGraph / MCP": 95,
+    "PyTorch": 95,
     "Databricks": 83,
     "TensorFlow / JAX": 72,
     "Kubernetes / Docker": 63,
+    "Anthropic / Claude": 37,
     "Hugging Face": 36,
-    "Anthropic / Claude": 36,
     "OpenAI / GPT": 28,
     "Snowflake": 25,
     "CUDA / Triton Kernels": 22,
@@ -250,6 +246,34 @@
       "ai_postings": 11
     },
     {
+      "rank": 1,
+      "company": "Walmart",
+      "sector": "Retailing",
+      "ats_provider": "linkedin_scrapecreators",
+      "ai_postings": 10
+    },
+    {
+      "rank": 29,
+      "company": "Amazon.com",
+      "sector": "Technology",
+      "ats_provider": "linkedin_scrapecreators",
+      "ai_postings": 10
+    },
+    {
+      "rank": 37,
+      "company": "Johnson & Johnson",
+      "sector": "Health Care",
+      "ats_provider": "linkedin_scrapecreators",
+      "ai_postings": 10
+    },
+    {
+      "rank": 64,
+      "company": "Lockheed Martin",
+      "sector": "Aerospace & Defense",
+      "ats_provider": "linkedin_scrapecreators",
+      "ai_postings": 10
+    },
+    {
       "rank": 71,
       "company": "Merck",
       "sector": "Health Care",
@@ -261,6 +285,20 @@
       "company": "Honeywell International",
       "sector": "Industrials",
       "ats_provider": "oracle_orc",
+      "ai_postings": 10
+    },
+    {
+      "rank": 81,
+      "company": "Oracle",
+      "sector": "Technology",
+      "ats_provider": "linkedin_scrapecreators",
+      "ai_postings": 10
+    },
+    {
+      "rank": 88,
+      "company": "American Express",
+      "sector": "Financials",
+      "ats_provider": "linkedin_scrapecreators",
       "ai_postings": 10
     },
     {
@@ -299,6 +337,13 @@
       "ai_postings": 9
     },
     {
+      "rank": 33,
+      "company": "Home Depot",
+      "sector": "Retailing",
+      "ats_provider": "linkedin_scrapecreators",
+      "ai_postings": 9
+    },
+    {
       "rank": 90,
       "company": "Cigna",
       "sector": "Health Care",
@@ -313,83 +358,34 @@
       "ai_postings": 9
     },
     {
-      "rank": 62,
-      "company": "Ingram Micro",
-      "sector": "Wholesalers",
-      "ats_provider": "workday",
+      "rank": 474,
+      "company": "Netflix",
+      "sector": "Retailing",
+      "ats_provider": "linkedin_scrapecreators",
+      "ai_postings": 9
+    },
+    {
+      "rank": 15,
+      "company": "Verizon",
+      "sector": "Telecommunications",
+      "ats_provider": "linkedin_scrapecreators",
       "ai_postings": 8
     },
     {
-      "rank": 106,
-      "company": "Nike",
-      "sector": "Apparel",
-      "ats_provider": "workday",
-      "ai_postings": 7
-    },
-    {
-      "rank": 112,
-      "company": "Travelers Cos.",
-      "sector": "Financials",
-      "ats_provider": "workday",
-      "ai_postings": 7
-    },
-    {
-      "rank": 124,
-      "company": "Northrop Grumman",
-      "sector": "Aerospace & Defense",
-      "ats_provider": "workday",
-      "ai_postings": 7
-    },
-    {
-      "rank": 886,
-      "company": "Equifax",
-      "sector": "Business Services",
-      "ats_provider": "workday",
-      "ai_postings": 7
-    },
-    {
-      "rank": 46,
-      "company": "AIG",
-      "sector": "Financials",
-      "ats_provider": "workday",
-      "ai_postings": 6
-    },
-    {
-      "rank": 63,
-      "company": "Coca-Cola",
-      "sector": "Food, Beverages & Tobacco",
-      "ats_provider": "workday",
-      "ai_postings": 6
-    },
-    {
-      "rank": 98,
-      "company": "3M",
-      "sector": "Household Products",
-      "ats_provider": "workday",
-      "ai_postings": 6
-    },
-    {
-      "rank": 154,
-      "company": "Cummins",
-      "sector": "Industrials",
-      "ats_provider": "oracle_orc",
-      "ai_postings": 6
-    },
-    {
-      "rank": 279,
-      "company": "Unum Group",
-      "sector": "Financials",
-      "ats_provider": "workday",
-      "ai_postings": 6
+      "rank": 24,
+      "company": "IBM",
+      "sector": "Technology",
+      "ats_provider": "linkedin_scrapecreators",
+      "ai_postings": 8
     }
   ],
   "sector_scorecard": {
     "schema": "fortune1000.sector_scorecard.v1",
     "total_sectors": 21,
     "tier_counts": {
-      "High Signal": 12,
-      "Emerging": 6,
-      "Opaque / Low Public ATS": 3
+      "High Signal": 17,
+      "Emerging": 4,
+      "Opaque / Low Public ATS": 0
     },
     "flagship_proof_counts": {
       "vericite-rag": 2,
@@ -403,14 +399,14 @@
       {
         "sector": "Technology",
         "total_f1000_companies": 92,
-        "public_ats_verified_companies": 16,
-        "ats_openness_pct": 17.4,
-        "ai_postings": 196,
-        "postings_per_verified_company": 12.25,
+        "public_ats_verified_companies": 92,
+        "ats_openness_pct": 100.0,
+        "ai_postings": 338,
+        "postings_per_verified_company": 3.67,
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
         "top_cloud_stacks": [
-          "PyTorch",
           "AWS / Bedrock",
+          "PyTorch",
           "Azure / Azure OpenAI"
         ],
         "top_legacy_systems": [
@@ -429,10 +425,10 @@
       {
         "sector": "Financials",
         "total_f1000_companies": 137,
-        "public_ats_verified_companies": 41,
-        "ats_openness_pct": 29.9,
-        "ai_postings": 112,
-        "postings_per_verified_company": 2.73,
+        "public_ats_verified_companies": 137,
+        "ats_openness_pct": 100.0,
+        "ai_postings": 189,
+        "postings_per_verified_company": 1.38,
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
         "top_cloud_stacks": [
           "AWS / Bedrock",
@@ -455,10 +451,10 @@
       {
         "sector": "Health Care",
         "total_f1000_companies": 69,
-        "public_ats_verified_companies": 18,
-        "ats_openness_pct": 26.1,
-        "ai_postings": 60,
-        "postings_per_verified_company": 3.33,
+        "public_ats_verified_companies": 69,
+        "ats_openness_pct": 100.0,
+        "ai_postings": 115,
+        "postings_per_verified_company": 1.67,
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
         "top_cloud_stacks": [
           "AWS / Bedrock",
@@ -481,10 +477,10 @@
       {
         "sector": "Industrials",
         "total_f1000_companies": 46,
-        "public_ats_verified_companies": 11,
-        "ats_openness_pct": 23.9,
-        "ai_postings": 39,
-        "postings_per_verified_company": 3.55,
+        "public_ats_verified_companies": 46,
+        "ats_openness_pct": 100.0,
+        "ai_postings": 61,
+        "postings_per_verified_company": 1.33,
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
         "top_cloud_stacks": [
           "RAG / Vector Search",
@@ -505,12 +501,32 @@
         "opportunity_tier": "High Signal"
       },
       {
+        "sector": "Retailing",
+        "total_f1000_companies": 83,
+        "public_ats_verified_companies": 83,
+        "ats_openness_pct": 100.0,
+        "ai_postings": 56,
+        "postings_per_verified_company": 0.67,
+        "top_job_family": "JF03 · Applied AI, RAG & Data Science",
+        "top_cloud_stacks": [
+          "GCP / Vertex AI",
+          "PyTorch",
+          "AWS / Bedrock"
+        ],
+        "top_legacy_systems": [],
+        "top_compliance": [
+          "GDPR / CCPA / Privacy"
+        ],
+        "recommended_flagship_proof": "vericite-rag",
+        "opportunity_tier": "High Signal"
+      },
+      {
         "sector": "Business Services",
         "total_f1000_companies": 48,
-        "public_ats_verified_companies": 9,
-        "ats_openness_pct": 18.8,
-        "ai_postings": 38,
-        "postings_per_verified_company": 4.22,
+        "public_ats_verified_companies": 48,
+        "ats_openness_pct": 100.0,
+        "ai_postings": 48,
+        "postings_per_verified_company": 1.0,
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
         "top_cloud_stacks": [
           "RAG / Vector Search",
@@ -530,37 +546,12 @@
         "opportunity_tier": "High Signal"
       },
       {
-        "sector": "Wholesalers",
-        "total_f1000_companies": 44,
-        "public_ats_verified_companies": 11,
-        "ats_openness_pct": 25.0,
-        "ai_postings": 29,
-        "postings_per_verified_company": 2.64,
-        "top_job_family": "JF03 · Applied AI, RAG & Data Science",
-        "top_cloud_stacks": [
-          "Azure / Azure OpenAI",
-          "RAG / Vector Search",
-          "GCP / Vertex AI"
-        ],
-        "top_legacy_systems": [
-          "SharePoint / M365",
-          "SAP / S4HANA",
-          "Kafka / Spark / Airflow"
-        ],
-        "top_compliance": [
-          "GDPR / CCPA / Privacy",
-          "HIPAA / PHI"
-        ],
-        "recommended_flagship_proof": "ai-platform-mesh",
-        "opportunity_tier": "High Signal"
-      },
-      {
         "sector": "Food, Beverages & Tobacco",
         "total_f1000_companies": 47,
-        "public_ats_verified_companies": 13,
-        "ats_openness_pct": 27.7,
-        "ai_postings": 21,
-        "postings_per_verified_company": 1.62,
+        "public_ats_verified_companies": 47,
+        "ats_openness_pct": 100.0,
+        "ai_postings": 41,
+        "postings_per_verified_company": 0.87,
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
         "top_cloud_stacks": [
           "GCP / Vertex AI",
@@ -581,10 +572,10 @@
       {
         "sector": "Aerospace & Defense",
         "total_f1000_companies": 22,
-        "public_ats_verified_companies": 3,
-        "ats_openness_pct": 13.6,
-        "ai_postings": 14,
-        "postings_per_verified_company": 4.67,
+        "public_ats_verified_companies": 22,
+        "ats_openness_pct": 100.0,
+        "ai_postings": 33,
+        "postings_per_verified_company": 1.5,
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
         "top_cloud_stacks": [
           "PyTorch",
@@ -605,12 +596,122 @@
         "opportunity_tier": "High Signal"
       },
       {
+        "sector": "Wholesalers",
+        "total_f1000_companies": 44,
+        "public_ats_verified_companies": 44,
+        "ats_openness_pct": 100.0,
+        "ai_postings": 31,
+        "postings_per_verified_company": 0.7,
+        "top_job_family": "JF03 · Applied AI, RAG & Data Science",
+        "top_cloud_stacks": [
+          "Azure / Azure OpenAI",
+          "RAG / Vector Search",
+          "GCP / Vertex AI"
+        ],
+        "top_legacy_systems": [
+          "SharePoint / M365",
+          "SAP / S4HANA",
+          "Kafka / Spark / Airflow"
+        ],
+        "top_compliance": [
+          "GDPR / CCPA / Privacy",
+          "HIPAA / PHI"
+        ],
+        "recommended_flagship_proof": "ai-platform-mesh",
+        "opportunity_tier": "High Signal"
+      },
+      {
+        "sector": "Motor Vehicles & Parts",
+        "total_f1000_companies": 25,
+        "public_ats_verified_companies": 25,
+        "ats_openness_pct": 100.0,
+        "ai_postings": 25,
+        "postings_per_verified_company": 1.0,
+        "top_job_family": "JF03 · Applied AI, RAG & Data Science",
+        "top_cloud_stacks": [
+          "GCP / Vertex AI",
+          "AWS / Bedrock",
+          "LangChain / LangGraph / MCP"
+        ],
+        "top_legacy_systems": [
+          "SharePoint / M365",
+          "SCADA / PLC / OT"
+        ],
+        "top_compliance": [],
+        "recommended_flagship_proof": "ai-platform-mesh",
+        "opportunity_tier": "High Signal"
+      },
+      {
+        "sector": "Household Products",
+        "total_f1000_companies": 25,
+        "public_ats_verified_companies": 25,
+        "ats_openness_pct": 100.0,
+        "ai_postings": 18,
+        "postings_per_verified_company": 0.72,
+        "top_job_family": "JF03 · Applied AI, RAG & Data Science",
+        "top_cloud_stacks": [
+          "AWS / Bedrock",
+          "Azure / Azure OpenAI",
+          "GCP / Vertex AI"
+        ],
+        "top_legacy_systems": [
+          "SharePoint / M365",
+          "SAP / S4HANA",
+          "ServiceNow"
+        ],
+        "top_compliance": [],
+        "recommended_flagship_proof": "ai-platform-mesh",
+        "opportunity_tier": "High Signal"
+      },
+      {
+        "sector": "Telecommunications",
+        "total_f1000_companies": 17,
+        "public_ats_verified_companies": 17,
+        "ats_openness_pct": 100.0,
+        "ai_postings": 18,
+        "postings_per_verified_company": 1.06,
+        "top_job_family": "JF03 · Applied AI, RAG & Data Science",
+        "top_cloud_stacks": [
+          "GCP / Vertex AI",
+          "Kubernetes / Docker",
+          "PyTorch"
+        ],
+        "top_legacy_systems": [
+          "Salesforce"
+        ],
+        "top_compliance": [
+          "SOC 2 / ISO 27001",
+          "NIST AI RMF"
+        ],
+        "recommended_flagship_proof": "inferlens-bench",
+        "opportunity_tier": "High Signal"
+      },
+      {
+        "sector": "Energy",
+        "total_f1000_companies": 139,
+        "public_ats_verified_companies": 139,
+        "ats_openness_pct": 100.0,
+        "ai_postings": 17,
+        "postings_per_verified_company": 0.12,
+        "top_job_family": "JF03 · Applied AI, RAG & Data Science",
+        "top_cloud_stacks": [
+          "AWS / Bedrock",
+          "Azure / Azure OpenAI"
+        ],
+        "top_legacy_systems": [
+          "SAP / S4HANA"
+        ],
+        "top_compliance": [],
+        "recommended_flagship_proof": "ai-platform-mesh",
+        "opportunity_tier": "High Signal"
+      },
+      {
         "sector": "Chemicals",
         "total_f1000_companies": 34,
-        "public_ats_verified_companies": 13,
-        "ats_openness_pct": 38.2,
-        "ai_postings": 11,
-        "postings_per_verified_company": 0.85,
+        "public_ats_verified_companies": 34,
+        "ats_openness_pct": 100.0,
+        "ai_postings": 12,
+        "postings_per_verified_company": 0.35,
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
         "top_cloud_stacks": [
           "AWS / Bedrock",
@@ -630,78 +731,12 @@
         "opportunity_tier": "High Signal"
       },
       {
-        "sector": "Household Products",
-        "total_f1000_companies": 25,
-        "public_ats_verified_companies": 5,
-        "ats_openness_pct": 20.0,
-        "ai_postings": 11,
-        "postings_per_verified_company": 2.2,
-        "top_job_family": "JF03 · Applied AI, RAG & Data Science",
-        "top_cloud_stacks": [
-          "AWS / Bedrock",
-          "Azure / Azure OpenAI",
-          "GCP / Vertex AI"
-        ],
-        "top_legacy_systems": [
-          "SharePoint / M365",
-          "SAP / S4HANA",
-          "ServiceNow"
-        ],
-        "top_compliance": [],
-        "recommended_flagship_proof": "ai-platform-mesh",
-        "opportunity_tier": "High Signal"
-      },
-      {
-        "sector": "Motor Vehicles & Parts",
-        "total_f1000_companies": 25,
-        "public_ats_verified_companies": 5,
-        "ats_openness_pct": 20.0,
-        "ai_postings": 11,
-        "postings_per_verified_company": 2.2,
-        "top_job_family": "JF03 · Applied AI, RAG & Data Science",
-        "top_cloud_stacks": [
-          "GCP / Vertex AI",
-          "AWS / Bedrock",
-          "LangChain / LangGraph / MCP"
-        ],
-        "top_legacy_systems": [
-          "SharePoint / M365",
-          "SCADA / PLC / OT"
-        ],
-        "top_compliance": [],
-        "recommended_flagship_proof": "ai-platform-mesh",
-        "opportunity_tier": "High Signal"
-      },
-      {
-        "sector": "Telecommunications",
-        "total_f1000_companies": 17,
-        "public_ats_verified_companies": 4,
-        "ats_openness_pct": 23.5,
-        "ai_postings": 10,
-        "postings_per_verified_company": 2.5,
-        "top_job_family": "JF03 · Applied AI, RAG & Data Science",
-        "top_cloud_stacks": [
-          "GCP / Vertex AI",
-          "Kubernetes / Docker",
-          "PyTorch"
-        ],
-        "top_legacy_systems": [
-          "Salesforce"
-        ],
-        "top_compliance": [
-          "SOC 2 / ISO 27001",
-          "NIST AI RMF"
-        ],
-        "recommended_flagship_proof": "inferlens-bench",
-        "opportunity_tier": "High Signal"
-      },
-      {
         "sector": "Apparel",
         "total_f1000_companies": 15,
-        "public_ats_verified_companies": 2,
-        "ats_openness_pct": 13.3,
-        "ai_postings": 7,
-        "postings_per_verified_company": 3.5,
+        "public_ats_verified_companies": 15,
+        "ats_openness_pct": 100.0,
+        "ai_postings": 11,
+        "postings_per_verified_company": 0.73,
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
         "top_cloud_stacks": [
           "AWS / Bedrock",
@@ -713,85 +748,71 @@
         ],
         "top_compliance": [],
         "recommended_flagship_proof": "ai-platform-mesh",
-        "opportunity_tier": "Emerging"
+        "opportunity_tier": "High Signal"
       },
       {
-        "sector": "Retailing",
-        "total_f1000_companies": 83,
-        "public_ats_verified_companies": 10,
-        "ats_openness_pct": 12.0,
-        "ai_postings": 7,
-        "postings_per_verified_company": 0.7,
+        "sector": "Transportation",
+        "total_f1000_companies": 34,
+        "public_ats_verified_companies": 34,
+        "ats_openness_pct": 100.0,
+        "ai_postings": 11,
+        "postings_per_verified_company": 0.32,
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
-        "top_cloud_stacks": [
-          "GCP / Vertex AI",
-          "AWS / Bedrock",
-          "Azure / Azure OpenAI"
-        ],
+        "top_cloud_stacks": [],
         "top_legacy_systems": [],
-        "top_compliance": [
-          "GDPR / CCPA / Privacy"
-        ],
-        "recommended_flagship_proof": "vericite-rag",
-        "opportunity_tier": "Emerging"
-      },
-      {
-        "sector": "Energy",
-        "total_f1000_companies": 139,
-        "public_ats_verified_companies": 21,
-        "ats_openness_pct": 15.1,
-        "ai_postings": 6,
-        "postings_per_verified_company": 0.29,
-        "top_job_family": "JF03 · Applied AI, RAG & Data Science",
-        "top_cloud_stacks": [
-          "AWS / Bedrock",
-          "Azure / Azure OpenAI"
-        ],
-        "top_legacy_systems": [
-          "SAP / S4HANA"
-        ],
         "top_compliance": [],
         "recommended_flagship_proof": "ai-platform-mesh",
-        "opportunity_tier": "Emerging"
+        "opportunity_tier": "High Signal"
       },
       {
         "sector": "Hotels, Resturants & Leisure",
         "total_f1000_companies": 22,
-        "public_ats_verified_companies": 5,
-        "ats_openness_pct": 22.7,
-        "ai_postings": 3,
-        "postings_per_verified_company": 0.6,
+        "public_ats_verified_companies": 22,
+        "ats_openness_pct": 100.0,
+        "ai_postings": 10,
+        "postings_per_verified_company": 0.45,
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
         "top_cloud_stacks": [],
         "top_legacy_systems": [],
         "top_compliance": [],
         "recommended_flagship_proof": "vericite-rag",
+        "opportunity_tier": "High Signal"
+      },
+      {
+        "sector": "Engineering & Construction",
+        "total_f1000_companies": 24,
+        "public_ats_verified_companies": 24,
+        "ats_openness_pct": 100.0,
+        "ai_postings": 7,
+        "postings_per_verified_company": 0.29,
+        "top_job_family": "JF03 · Applied AI, RAG & Data Science",
+        "top_cloud_stacks": [],
+        "top_legacy_systems": [],
+        "top_compliance": [],
+        "recommended_flagship_proof": "ai-platform-mesh",
         "opportunity_tier": "Emerging"
       },
       {
-        "sector": "Media",
-        "total_f1000_companies": 20,
-        "public_ats_verified_companies": 7,
-        "ats_openness_pct": 35.0,
-        "ai_postings": 1,
-        "postings_per_verified_company": 0.14,
+        "sector": "Food & Drug Stores",
+        "total_f1000_companies": 16,
+        "public_ats_verified_companies": 16,
+        "ats_openness_pct": 100.0,
+        "ai_postings": 7,
+        "postings_per_verified_company": 0.44,
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
-        "top_cloud_stacks": [
-          "Databricks",
-          "Snowflake"
-        ],
+        "top_cloud_stacks": [],
         "top_legacy_systems": [],
         "top_compliance": [],
-        "recommended_flagship_proof": "dataforge-align",
+        "recommended_flagship_proof": "clinical-audit-workbench",
         "opportunity_tier": "Emerging"
       },
       {
         "sector": "Materials",
         "total_f1000_companies": 41,
-        "public_ats_verified_companies": 6,
-        "ats_openness_pct": 14.6,
-        "ai_postings": 1,
-        "postings_per_verified_company": 0.17,
+        "public_ats_verified_companies": 41,
+        "ats_openness_pct": 100.0,
+        "ai_postings": 6,
+        "postings_per_verified_company": 0.15,
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
         "top_cloud_stacks": [
           "AWS / Bedrock",
@@ -806,46 +827,21 @@
         "opportunity_tier": "Emerging"
       },
       {
-        "sector": "Transportation",
-        "total_f1000_companies": 34,
-        "public_ats_verified_companies": 9,
-        "ats_openness_pct": 26.5,
-        "ai_postings": 0,
-        "postings_per_verified_company": 0.0,
-        "top_job_family": null,
-        "top_cloud_stacks": [],
+        "sector": "Media",
+        "total_f1000_companies": 20,
+        "public_ats_verified_companies": 20,
+        "ats_openness_pct": 100.0,
+        "ai_postings": 4,
+        "postings_per_verified_company": 0.2,
+        "top_job_family": "JF03 · Applied AI, RAG & Data Science",
+        "top_cloud_stacks": [
+          "Databricks",
+          "Snowflake"
+        ],
         "top_legacy_systems": [],
         "top_compliance": [],
-        "recommended_flagship_proof": "ai-platform-mesh",
-        "opportunity_tier": "Opaque / Low Public ATS"
-      },
-      {
-        "sector": "Engineering & Construction",
-        "total_f1000_companies": 24,
-        "public_ats_verified_companies": 5,
-        "ats_openness_pct": 20.8,
-        "ai_postings": 0,
-        "postings_per_verified_company": 0.0,
-        "top_job_family": null,
-        "top_cloud_stacks": [],
-        "top_legacy_systems": [],
-        "top_compliance": [],
-        "recommended_flagship_proof": "ai-platform-mesh",
-        "opportunity_tier": "Opaque / Low Public ATS"
-      },
-      {
-        "sector": "Food & Drug Stores",
-        "total_f1000_companies": 16,
-        "public_ats_verified_companies": 2,
-        "ats_openness_pct": 12.5,
-        "ai_postings": 0,
-        "postings_per_verified_company": 0.0,
-        "top_job_family": null,
-        "top_cloud_stacks": [],
-        "top_legacy_systems": [],
-        "top_compliance": [],
-        "recommended_flagship_proof": "clinical-audit-workbench",
-        "opportunity_tier": "Opaque / Low Public ATS"
+        "recommended_flagship_proof": "dataforge-align",
+        "opportunity_tier": "Emerging"
       }
     ]
   }

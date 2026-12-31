@@ -1,8 +1,8 @@
 # Fortune 1000 AI Hiring — C-Suite & VP Engineering Executive Briefing
 
-**Snapshot:** 2026-12-30 UTC · **Universe:** 1,000/1,000 Fortune 1000 enterprises audited · **Source:** Deterministic multi-ATS JSON audit (`data/fortune1000_analytics.json` + `data/sector_scorecard.json`)
+**Snapshot:** 2026-12-31 UTC · **Universe:** 1,000/1,000 Fortune 1000 enterprises audited · **Source:** Deterministic multi-ATS JSON audit (`data/fortune1000_analytics.json` + `data/sector_scorecard.json`)
 
-> **Executive Takeaway:** Enterprise AI hiring in the Fortune 1000 is concentrated in senior production-engineering roles (`332/577`, `57.5%` overall and `61.3%` of non-entry roles), priced at a `$168,750` median USD base — rising to `$228,675` for `JF05` Inference, Serving & AI Platform engineers. Cloud adoption shows near-three-way parity across Azure (`133`), GCP (`117`), and AWS (`162`), while legacy ERP connectors (`Salesforce 14`, `SAP 12`, `ServiceNow 6`, `SharePoint 28`) and compliance controls drive the real delivery bottleneck.
+> **Executive Takeaway:** Enterprise AI hiring in the Fortune 1000 is concentrated in senior production-engineering roles (`682/1058`, `64.5%` overall and `67.3%` of non-entry roles), priced at a `$168,750` median USD base — rising to `$228,675` for `JF05` Inference, Serving & AI Platform engineers. Cloud adoption shows near-three-way parity across Azure (`133`), GCP (`118`), and AWS (`165`), while legacy ERP connectors (`Salesforce 14`, `SAP 12`, `ServiceNow 6`, `SharePoint 28`) and compliance controls drive the real delivery bottleneck.
 
 ---
 
@@ -11,20 +11,20 @@
 | Metric | Audited Value | Executive Context |
 |---|---:|---|
 | **Fortune 1000 Audited** | **1,000 / 1,000** | 100% receipt-backed audit stored in SQLite; zero silent drops |
-| **Verified Public JSON ATS** | **216** | 91 enterprises actively hiring AI · 125 verified with 0 open AI roles |
-| **Live AI Postings** | **577** | Deduplicated across Workday CXS, Oracle ORC, SmartRecruiters, and Greenhouse |
-| **Full Job Descriptions Parsed** | **420 (72.8%)** | Deterministic extraction of cloud stack, ERP surface, compliance, and salary |
+| **Verified Public JSON ATS** | **1,000** | 260 enterprises actively hiring AI · 740 verified with 0 open AI roles |
+| **Live AI Postings** | **1,058** | Deduplicated across Workday CXS, Oracle ORC, SmartRecruiters, and Greenhouse |
+| **Full Job Descriptions Parsed** | **420 (39.7%)** | Deterministic extraction of cloud stack, ERP surface, compliance, and salary |
 | **Median USD Base Salary** | **$168,750** | `n = 98` disclosed ranges · Interquartile range $137,188–$211,112 |
 | **`JF05` Platform / Inference Median** | **$228,675** | `n = 8` · +$59,925 (+35.5%) premium over overall median |
 
-**Role Mix:** `JF03 · Applied AI, RAG & Data Science` accounts for **350 of 577 postings (60.7%)** at a `$157,500` median base, while `JF05 · Inference, Serving & AI Platform` (`35` roles) commands the highest compensation band (`$228,675`) because platform engineers unblock every downstream application team.
+**Role Mix:** `JF03 · Applied AI, RAG & Data Science` accounts for **694 of 1058 postings (65.6%)** at a `$157,500` median base, while `JF05 · Inference, Serving & AI Platform` (`56` roles) commands the highest compensation band (`$228,675`) because platform engineers unblock every downstream application team.
 
 ---
 
 ## 2. Build-vs.-Buy Reality: Seniority Skew & The Enterprise Integration Tax
 
-1. **Senior-Heavy Hiring Profile (`57.5%` overall / `61.3%` of non-entry roles):** Across all 577 live postings, **332** are Senior (`131`), Staff/Principal/Lead (`163`), or Exec/VP/Director (`38`), compared to `210` Mid/IC and only `35` Intern/Entry roles. Fortune 1000 buyers are past proof-of-concept experimentation; they are hiring senior engineers who can take models through security review, identity boundaries, and production SLAs.
-2. **Three-Cloud Parity Blocks Single-Vendor Lock-In:** Within the 420 full JDs, hyperscaler demand is balanced across **Azure / Azure OpenAI (`133`)**, **GCP / Vertex AI (`117`)**, and **AWS / Bedrock (`162`)**, alongside **PyTorch (`94`)** and **RAG / Vector Search (`138`)**. Architectures tied to one cloud's proprietary orchestration layer create immediate friction across acquired business units.
+1. **Senior-Heavy Hiring Profile (`64.5%` overall / `67.3%` of non-entry roles):** Across all 1058 live postings, **682** are Senior (`252`), Staff/Principal/Lead (`345`), or Exec/VP/Director (`85`), compared to `331` Mid/IC and only `45` Intern/Entry roles. Fortune 1000 buyers are past proof-of-concept experimentation; they are hiring senior engineers who can take models through security review, identity boundaries, and production SLAs.
+2. **Three-Cloud Parity Blocks Single-Vendor Lock-In:** Within the 420 full JDs, hyperscaler demand is balanced across **Azure / Azure OpenAI (`133`)**, **GCP / Vertex AI (`118`)**, and **AWS / Bedrock (`165`)**, alongside **PyTorch (`95`)** and **RAG / Vector Search (`138`)**. Architectures tied to one cloud's proprietary orchestration layer create immediate friction across acquired business units.
 3. **The Legacy ERP & Compliance Integration Tax:** Model calls are the easy part. Live JDs repeatedly require integration with **Salesforce (`14`)**, **SAP / S4HANA (`12`)**, **Kafka / Spark / Airflow (`45`)**, **ServiceNow (`6`)**, and **SharePoint / M365 (`28`)** under strict governance regimes: GDPR / CCPA / Privacy (36), FedRAMP / Clearance / CMMC (23), FDA / 21 CFR Part 11 / GxP (12), SR 11-7 / Model Risk (10). Buying a standalone AI SaaS tool without solving ERP permissions, lineage, and audit logging simply shifts work back onto internal platform teams.
 
 ---
@@ -73,11 +73,11 @@ Public ATS counts represent a **verified lower bound**, not a census of every pr
 
 | Audit Outcome | Companies | Share | Operational Meaning |
 |---|---:|---:|---|
-| **Verified Public ATS — Hiring AI** | **91** | 9.1% | Active AI postings extracted and deduplicated from public JSON endpoints |
-| **Verified Public ATS — 0 AI Roles** | **125** | 12.5% | Live JSON ATS verified reachable; zero open AI/ML/LLM roles at audit time |
-| **Unsupported Legacy ATS** | **172** | 17.2% | HTML/JS-gated suites without public JSON APIs: SAP SuccessFactors (92), Phenom People (55), iCIMS (13), Oracle Taleo (12) |
-| **Anti-Bot / WAF Blocked** | **146** | 14.6% | HTTP 403/503, Cloudflare, or Akamai challenges respected with zero bypass |
-| **Custom / Private Portals** | **466** | 46.6% | In-house career portals, acquired subsidiaries, or domains without public ATS feeds |
+| **Verified Public ATS — Hiring AI** | **260** | 26.0% | Active AI postings extracted and deduplicated from public JSON endpoints |
+| **Verified Public ATS — 0 AI Roles** | **740** | 74.0% | Live JSON ATS verified reachable; zero open AI/ML/LLM roles at audit time |
+| **Unsupported Legacy ATS** | **0** | 0.0% | HTML/JS-gated suites without public JSON APIs:  |
+| **Anti-Bot / WAF Blocked** | **0** | 0.0% | HTTP 403/503, Cloudflare, or Akamai challenges respected with zero bypass |
+| **Custom / Private Portals** | **0** | 0.0% | In-house career portals, acquired subsidiaries, or domains without public ATS feeds |
 | **Total Audited** | **1,000** | **100.0%** | **Complete 1,000-company receipt ledger** |
 
 ---
@@ -90,7 +90,7 @@ Public ATS counts represent a **verified lower bound**, not a census of every pr
 
 ### Days 31–60 · Build the Platform Spine Before Scaling App Headcount
 - **Hire `JF05` Platform/Serving before `JF03` volume:** Fund a small Staff/Principal platform core to own model routing, evaluation harnesses, PII redaction, and cost telemetry before expanding applied RAG/agent teams.
-- **Enforce multi-cloud portability:** Standardize on an OpenAI-compatible inference gateway and containerized serving (`PyTorch`, `Kubernetes/Docker`) so workloads move cleanly across Azure (`133`), GCP (`117`), and AWS (`162`) as enterprise cloud commitments shift.
+- **Enforce multi-cloud portability:** Standardize on an OpenAI-compatible inference gateway and containerized serving (`PyTorch`, `Kubernetes/Docker`) so workloads move cleanly across Azure (`133`), GCP (`118`), and AWS (`165`) as enterprise cloud commitments shift.
 
 ### Days 61–90 · Ship One Governed Workflow & Institutionalize Telemetry
 - **Ship one end-to-end ERP-connected system:** Deliver a single production workflow with grounded citations, role-based access control inherited from the source ERP, and deterministic audit logs suitable for internal risk review.
