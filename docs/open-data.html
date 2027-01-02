@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fortune 1000 Open-Data &amp; SHA-256 Reproducibility Hub — Signal Desk</title>
+<meta name="description" content="Zero-CDN Signal Desk open-data hub for Fortune 1000 AI hiring CSV, JSON, and Atom 1.0 feeds with exact byte counts, SHA-256 checksums, schema reference, and reproducible verification snippets." />
+<style>
+  :root {
+    --paper: #f3ede2;
+    --paper-card: #faf6ee;
+    --paper-inset: #ebe2d3;
+    --ink: #1f1b18;
+    --ink-muted: #5a5148;
+    --ink-faint: #7b7065;
+    --rust: #9a4a22;
+    --rust-dark: #783717;
+    --rust-soft: rgba(154, 74, 34, 0.12);
+    --rule: #d5c9b6;
+    --rule-strong: #b9aa93;
+    --shadow: 0 1px 2px rgba(31, 27, 24, 0.06), 0 6px 18px rgba(31, 27, 24, 0.04);
+    --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--rust);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--rust-dark);
+    text-decoration: underline;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.87em;
+    background: var(--paper-inset);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--ink);
+  }
+
+  .page {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 24px 20px 64px;
+  }
+
+  .masthead {
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--rule-strong);
+    padding: 18px 0 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rust);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .masthead h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.55rem, 3vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+
+  .subtitle {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+    max-width: 740px;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 5px;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper-card);
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .btn:hover {
+    border-color: var(--rust);
+    background: var(--paper-inset);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 920px) {
+    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .kpi {
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--ink);
+    border-radius: 6px;
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .kpi.kpi-rust {
+    border-top-color: var(--rust);
+  }
+
+  .kpi-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+
+  .kpi-val {
+    font-family: var(--font-serif);
+    font-size: 1.44rem;
+    font-weight: 700;
+    line-height: 1.12;
+    color: var(--ink);
+    margin-bottom: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+  }
+
+  .panel {
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .panel-kicker {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--rust);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .panel h2 {
+    font-family: var(--font-serif);
+    font-size: 1.28rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .panel-note {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pill-btn {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper);
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .pill-btn:hover {
+    border-color: var(--rust);
+    color: var(--ink);
+  }
+
+  .pill-btn.active {
+    background: var(--rust);
+    border-color: var(--rust-dark);
+    color: #faf6ee;
+  }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.87rem;
+  }
+
+  th {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 2px solid var(--rule-strong);
+    white-space: nowrap;
+  }
+
+  th.num, td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  td {
+    padding: 10px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody tr:hover {
+    background: rgba(235, 226, 211, 0.45);
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+
+  .strong-cell {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .muted-small {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+
+  .file-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .file-link {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+
+  .file-link:hover {
+    color: var(--rust);
+  }
+
+  .file-desc {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    max-width: 340px;
+  }
+
+  .fmt-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+
+  .badge-rust {
+    background: var(--rust-soft);
+    color: var(--rust-dark);
+    border: 1px solid rgba(154, 74, 34, 0.3);
+  }
+
+  .badge-ink {
+    background: var(--paper-inset);
+    color: var(--ink);
+    border: 1px solid var(--rule-strong);
+  }
+
+  .sha-cell {
+    max-width: 290px;
+  }
+
+  .sha-code {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    background: var(--paper-inset);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+
+  .sha-full {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    word-break: break-all;
+    line-height: 1.3;
+  }
+
+  .action-cell {
+    white-space: nowrap;
+  }
+
+  .action-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-end;
+  }
+
+  .mini-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    min-width: 106px;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .mini-btn:hover {
+    border-color: var(--rust);
+    background: var(--paper-inset);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .mini-btn-rust {
+    border-color: rgba(154, 74, 34, 0.45);
+    color: var(--rust-dark);
+    background: rgba(154, 74, 34, 0.08);
+  }
+
+  .mini-btn-rust:hover {
+    background: var(--rust);
+    border-color: var(--rust-dark);
+    color: #faf6ee;
+  }
+
+  .copy-btn.copied {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #faf6ee;
+  }
+
+  .schema-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: var(--paper-inset);
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .req-badge {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--rust-dark);
+  }
+
+  .opt-badge {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-faint);
+  }
+
+  .snippet-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .snippet-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .snippet-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--paper-inset);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .snippet-title {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .snippet-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  pre.code-block {
+    margin: 0;
+    padding: 14px;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--paper-card);
+  }
+
+  .state-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 820px) {
+    .state-grid { grid-template-columns: 1fr; }
+  }
+
+  .kv-list {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .kv-list dt {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+    border-bottom: 1px dashed var(--rule);
+    padding-bottom: 6px;
+  }
+
+  .kv-list dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: right;
+    border-bottom: 1px dashed var(--rule);
+    padding-bottom: 6px;
+  }
+
+  .bar-cell {
+    width: 150px;
+  }
+
+  .bar-track {
+    width: 100%;
+    height: 8px;
+    background: var(--paper-inset);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: var(--rust);
+    border-radius: 999px;
+  }
+
+  .boundary-footer {
+    background: var(--paper-card);
+    border: 1px solid var(--rule-strong);
+    border-left: 4px solid var(--rust);
+    border-radius: 6px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .boundary-footer h2 {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    margin: 0 0 10px;
+    color: var(--ink);
+  }
+
+  .boundary-footer ul {
+    margin: 0 0 14px;
+    padding-left: 20px;
+    color: var(--ink-muted);
+    font-size: 0.88rem;
+  }
+
+  .boundary-footer li {
+    margin-bottom: 7px;
+  }
+
+  .boundary-footer strong {
+    color: var(--ink);
+  }
+
+  .colophon {
+    margin: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+
+  .sr-live {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="masthead">
+    <div>
+      <div class="eyebrow">Signal Desk · Open Data &amp; SHA-256 Reproducibility Hub</div>
+      <h1>Fortune 1000 Open-Data Feeds &amp; Integrity Hub</h1>
+      <p class="subtitle">
+        Zero-CDN public distribution desk for the Fortune 1000 AI hiring corpus. Every CSV, JSON, and Atom 1.0
+        artifact is exported with LF-only UTF-8 formatting, exact byte counts, and cryptographic SHA-256 checksums
+        indexed in <code>docs/exports/feed_manifest.json</code>.
+      </p>
+    </div>
+    <nav class="nav-links" aria-label="Signal Desk navigation">
+      <a class="btn" href="index.html">Dashboard</a>
+      <a class="btn" href="briefing.html">Executive Briefing</a>
+      <a class="btn" href="target-briefs.html">Target Briefs</a>
+      <a class="btn" href="sectors.html">Sector Matrix</a>
+      <a class="btn" href="company-lookup.html">1,000-Company Lookup</a>
+      <a class="btn" href="trends.html">Trends</a>
+    </nav>
+  </header>
+
+  <section class="kpi-grid" aria-label="Open-data distribution summary">
+    <div class="kpi kpi-rust">
+      <div class="kpi-label">Exported Artifacts</div>
+      <div class="kpi-val">5 files</div>
+      <div class="kpi-sub">1.19 MB (1,246,332 B total)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Companies Checked</div>
+      <div class="kpi-val">1,000</div>
+      <div class="kpi-sub">264 hiring AI roles</div>
+    </div>
+    <div class="kpi kpi-rust">
+      <div class="kpi-label">Live AI Postings</div>
+      <div class="kpi-val">1,203</div>
+      <div class="kpi-sub">1,043 full JDs (86.7%)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Manifest Schema</div>
+      <div class="kpi-val">2027-01-02</div>
+      <div class="kpi-sub">fortune1000.feeds.v1</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Integrity Check</div>
+      <div class="kpi-val">SHA-256</div>
+      <div class="kpi-sub">LF-only UTF-8 · Zero CDN</div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Exported feeds and SHA-256 checksums">
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Part 1 · Exported Public Feeds</div>
+        <h2>Direct Downloads &amp; Cryptographic SHA-256 Checksums</h2>
+        <p class="panel-note">
+          Generated at <code>2027-01-02T02:48:32.241043+00:00</code> from <code>docs/exports/feed_manifest.json</code>.
+          Verify any download locally with <code>sha256sum -c</code>.
+        </p>
+      </div>
+      <button type="button" class="btn copy-btn" data-copy="d71ed321382e18071e2ce8fc8159a895431a50dce6990f110ba63e3c3d236162  fortune1000_ai_postings.csv
+f5a24f7ccd827da688e63a7fa2f39a777c06ff2f915258e4d5283ab78140646a  fortune1000_receipts.csv
+de6d23d435d4e1a4f7f0bd789e504a5073fabe5594c05e1c77c3a0a66ab08b90  fortune1000_summary.json
+046265c1303ad0c6ecfaf92c52a3e0377e6c20a1884da89d1c4d98d34975a209  fortune1000_ai_jobs_feed.xml" data-label="Copy SHA256SUMS">Copy SHA256SUMS</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Artifact &amp; Description</th>
+            <th class="num">Records</th>
+            <th class="num">Exact Size</th>
+            <th>SHA-256 Digest</th>
+            <th class="num">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><div class="file-title"><span class="fmt-badge badge-rust">CSV</span><a class="file-link" href="exports/fortune1000_ai_postings.csv" download="fortune1000_ai_postings.csv">fortune1000_ai_postings.csv</a></div><div class="file-desc">Deduplicated live Fortune 1000 AI job postings from verified public JSON ATS feeds.</div></td><td class="num mono">1,203 rows</td><td class="num mono"><div>298.9 KB</div><div class="muted-small">306,086 B</div></td><td class="sha-cell"><code class="sha-code" title="d71ed321382e18071e2ce8fc8159a895431a50dce6990f110ba63e3c3d236162">d71ed321382e1807…3e3c3d236162</code><div class="sha-full">d71ed321382e18071e2ce8fc8159a895431a50dce6990f110ba63e3c3d236162</div></td><td class="action-cell"><div class="action-stack"><a class="mini-btn" href="exports/fortune1000_ai_postings.csv" download="fortune1000_ai_postings.csv">Download</a><button type="button" class="mini-btn mini-btn-rust copy-btn" data-copy="d71ed321382e18071e2ce8fc8159a895431a50dce6990f110ba63e3c3d236162" data-label="Copy SHA-256">Copy SHA-256</button></div></td></tr>
+          <tr><td><div class="file-title"><span class="fmt-badge badge-rust">CSV</span><a class="file-link" href="exports/fortune1000_receipts.csv" download="fortune1000_receipts.csv">fortune1000_receipts.csv</a></div><div class="file-desc">All 1,000 Fortune 1000 company ATS discovery and audit receipts.</div></td><td class="num mono">1,000 rows</td><td class="num mono"><div>144.5 KB</div><div class="muted-small">147,929 B</div></td><td class="sha-cell"><code class="sha-code" title="f5a24f7ccd827da688e63a7fa2f39a777c06ff2f915258e4d5283ab78140646a">f5a24f7ccd827da6…3ab78140646a</code><div class="sha-full">f5a24f7ccd827da688e63a7fa2f39a777c06ff2f915258e4d5283ab78140646a</div></td><td class="action-cell"><div class="action-stack"><a class="mini-btn" href="exports/fortune1000_receipts.csv" download="fortune1000_receipts.csv">Download</a><button type="button" class="mini-btn mini-btn-rust copy-btn" data-copy="f5a24f7ccd827da688e63a7fa2f39a777c06ff2f915258e4d5283ab78140646a" data-label="Copy SHA-256">Copy SHA-256</button></div></td></tr>
+          <tr><td><div class="file-title"><span class="fmt-badge badge-ink">JSON</span><a class="file-link" href="exports/fortune1000_summary.json" download="fortune1000_summary.json">fortune1000_summary.json</a></div><div class="file-desc">API summary combining coverage, ATS topology, stacks, salaries, and 21-sector scorecard.</div></td><td class="num mono">1 object</td><td class="num mono"><div>25.5 KB</div><div class="muted-small">26,126 B</div></td><td class="sha-cell"><code class="sha-code" title="de6d23d435d4e1a4f7f0bd789e504a5073fabe5594c05e1c77c3a0a66ab08b90">de6d23d435d4e1a4…a0a66ab08b90</code><div class="sha-full">de6d23d435d4e1a4f7f0bd789e504a5073fabe5594c05e1c77c3a0a66ab08b90</div></td><td class="action-cell"><div class="action-stack"><a class="mini-btn" href="exports/fortune1000_summary.json" download="fortune1000_summary.json">Download</a><button type="button" class="mini-btn mini-btn-rust copy-btn" data-copy="de6d23d435d4e1a4f7f0bd789e504a5073fabe5594c05e1c77c3a0a66ab08b90" data-label="Copy SHA-256">Copy SHA-256</button></div></td></tr>
+          <tr><td><div class="file-title"><span class="fmt-badge badge-ink">XML</span><a class="file-link" href="exports/fortune1000_ai_jobs_feed.xml" download="fortune1000_ai_jobs_feed.xml">fortune1000_ai_jobs_feed.xml</a></div><div class="file-desc">Atom 1.0 syndication feed of all live Fortune 1000 AI job postings.</div></td><td class="num mono">1,203 entries</td><td class="num mono"><div>746.6 KB</div><div class="muted-small">764,501 B</div></td><td class="sha-cell"><code class="sha-code" title="046265c1303ad0c6ecfaf92c52a3e0377e6c20a1884da89d1c4d98d34975a209">046265c1303ad0c6…98d34975a209</code><div class="sha-full">046265c1303ad0c6ecfaf92c52a3e0377e6c20a1884da89d1c4d98d34975a209</div></td><td class="action-cell"><div class="action-stack"><a class="mini-btn" href="exports/fortune1000_ai_jobs_feed.xml" download="fortune1000_ai_jobs_feed.xml">Download</a><button type="button" class="mini-btn mini-btn-rust copy-btn" data-copy="046265c1303ad0c6ecfaf92c52a3e0377e6c20a1884da89d1c4d98d34975a209" data-label="Copy SHA-256">Copy SHA-256</button></div></td></tr>
+          <tr><td><div class="file-title"><span class="fmt-badge badge-rust">MANIFEST</span><a class="file-link" href="exports/feed_manifest.json" download="feed_manifest.json">feed_manifest.json</a></div><div class="file-desc">Machine-readable SHA-256 integrity manifest indexing all exported CSV, JSON, and Atom feeds.</div></td><td class="num mono">4 feeds</td><td class="num mono"><div>1.7 KB</div><div class="muted-small">1,690 B</div></td><td class="sha-cell"><code class="sha-code" title="44862bdf7679acb5c5d620d5cf6f16ffb349f778b6129a231151f10b64c78ef1">44862bdf7679acb5…f10b64c78ef1</code><div class="sha-full">44862bdf7679acb5c5d620d5cf6f16ffb349f778b6129a231151f10b64c78ef1</div></td><td class="action-cell"><div class="action-stack"><a class="mini-btn" href="exports/feed_manifest.json" download="feed_manifest.json">Download</a><button type="button" class="mini-btn mini-btn-rust copy-btn" data-copy="44862bdf7679acb5c5d620d5cf6f16ffb349f778b6129a231151f10b64c78ef1" data-label="Copy SHA-256">Copy SHA-256</button></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Dataset schema reference">
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Part 2 · Data Dictionary</div>
+        <h2>Schema Reference: Postings CSV, Receipts CSV &amp; Summary JSON</h2>
+        <p class="panel-note">
+          Exact column names, types, and nullability for downstream SQL, pandas, DuckDB, and JSON consumers.
+        </p>
+      </div>
+      <div class="pill-group" role="group" aria-label="Filter schema table by dataset">
+        <button type="button" class="pill-btn active" data-schema-filter="all">All (37)</button>
+        <button type="button" class="pill-btn" data-schema-filter="postings">Postings CSV (12)</button>
+        <button type="button" class="pill-btn" data-schema-filter="receipts">Receipts CSV (11)</button>
+        <button type="button" class="pill-btn" data-schema-filter="summary">Summary JSON (14)</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dataset</th>
+            <th>Field / Column</th>
+            <th>Type</th>
+            <th>Requirement</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody id="schema-tbody">
+          <tr data-schema="postings"><td><span class="schema-tag">postings.csv</span></td><td class="mono strong-cell">rank</td><td class="mono">integer</td><td><span class="req-badge">Required</span></td><td>Fortune 1000 enterprise rank (1-1,000).</td></tr>
+          <tr data-schema="postings"><td><span class="schema-tag">postings.csv</span></td><td class="mono strong-cell">company_name</td><td class="mono">string</td><td><span class="req-badge">Required</span></td><td>Canonical Fortune 1000 company name.</td></tr>
+          <tr data-schema="postings"><td><span class="schema-tag">postings.csv</span></td><td class="mono strong-cell">sector</td><td class="mono">string</td><td><span class="req-badge">Required</span></td><td>Fortune 21-sector classification.</td></tr>
+          <tr data-schema="postings"><td><span class="schema-tag">postings.csv</span></td><td class="mono strong-cell">ats_provider</td><td class="mono">string</td><td><span class="req-badge">Required</span></td><td>Source ATS or discovery adapter (e.g., workday, oracle_orc, smartrecruiters, greenhouse, linkedin_scrapecreators).</td></tr>
+          <tr data-schema="postings"><td><span class="schema-tag">postings.csv</span></td><td class="mono strong-cell">title</td><td class="mono">string</td><td><span class="req-badge">Required</span></td><td>Normalized job posting title.</td></tr>
+          <tr data-schema="postings"><td><span class="schema-tag">postings.csv</span></td><td class="mono strong-cell">job_family</td><td class="mono">string</td><td><span class="req-badge">Required</span></td><td>Deterministic AI taxonomy bucket (JF01 through JF12).</td></tr>
+          <tr data-schema="postings"><td><span class="schema-tag">postings.csv</span></td><td class="mono strong-cell">seniority</td><td class="mono">string</td><td><span class="req-badge">Required</span></td><td>Normalized seniority band (e.g., Senior, Staff/Principal, Director+).</td></tr>
+          <tr data-schema="postings"><td><span class="schema-tag">postings.csv</span></td><td class="mono strong-cell">work_mode</td><td class="mono">string</td><td><span class="req-badge">Required</span></td><td>Normalized workplace policy (On-site, Hybrid, Remote, Unspecified).</td></tr>
+          <tr data-schema="postings"><td><span class="schema-tag">postings.csv</span></td><td class="mono strong-cell">location</td><td class="mono">string</td><td><span class="opt-badge">Nullable</span></td><td>Primary city/state/country string from the ATS payload.</td></tr>
+          <tr data-schema="postings"><td><span class="schema-tag">postings.csv</span></td><td class="mono strong-cell">salary_min</td><td class="mono">integer</td><td><span class="opt-badge">Nullable</span></td><td>Disclosed annual base salary floor in USD (excludes equity/bonus).</td></tr>
+          <tr data-schema="postings"><td><span class="schema-tag">postings.csv</span></td><td class="mono strong-cell">salary_max</td><td class="mono">integer</td><td><span class="opt-badge">Nullable</span></td><td>Disclosed annual base salary ceiling in USD (excludes equity/bonus).</td></tr>
+          <tr data-schema="postings"><td><span class="schema-tag">postings.csv</span></td><td class="mono strong-cell">url</td><td class="mono">string (URL)</td><td><span class="req-badge">Required</span></td><td>Direct public posting URL on the enterprise ATS or source board.</td></tr>
+          <tr data-schema="receipts"><td><span class="schema-tag">receipts.csv</span></td><td class="mono strong-cell">rank</td><td class="mono">integer</td><td><span class="req-badge">Required</span></td><td>Fortune 1000 enterprise rank (1-1,000).</td></tr>
+          <tr data-schema="receipts"><td><span class="schema-tag">receipts.csv</span></td><td class="mono strong-cell">company_name</td><td class="mono">string</td><td><span class="req-badge">Required</span></td><td>Canonical Fortune 1000 company name.</td></tr>
+          <tr data-schema="receipts"><td><span class="schema-tag">receipts.csv</span></td><td class="mono strong-cell">sector</td><td class="mono">string</td><td><span class="req-badge">Required</span></td><td>Fortune 21-sector classification.</td></tr>
+          <tr data-schema="receipts"><td><span class="schema-tag">receipts.csv</span></td><td class="mono strong-cell">industry</td><td class="mono">string</td><td><span class="req-badge">Required</span></td><td>Sub-sector industry label from the Fortune registry.</td></tr>
+          <tr data-schema="receipts"><td><span class="schema-tag">receipts.csv</span></td><td class="mono strong-cell">domain</td><td class="mono">string</td><td><span class="opt-badge">Nullable</span></td><td>Primary corporate web domain audited for ATS endpoints.</td></tr>
+          <tr data-schema="receipts"><td><span class="schema-tag">receipts.csv</span></td><td class="mono strong-cell">ats_provider</td><td class="mono">string</td><td><span class="req-badge">Required</span></td><td>Verified ATS provider or LinkedIn gap-fill source.</td></tr>
+          <tr data-schema="receipts"><td><span class="schema-tag">receipts.csv</span></td><td class="mono strong-cell">status</td><td class="mono">string</td><td><span class="req-badge">Required</span></td><td>Audit outcome receipt (indexed, zero_ai_roles, waf_blocked, or discovery status).</td></tr>
+          <tr data-schema="receipts"><td><span class="schema-tag">receipts.csv</span></td><td class="mono strong-cell">http_status</td><td class="mono">integer</td><td><span class="opt-badge">Nullable</span></td><td>Last observed HTTP response code from the public ATS endpoint.</td></tr>
+          <tr data-schema="receipts"><td><span class="schema-tag">receipts.csv</span></td><td class="mono strong-cell">ai_jobs_found</td><td class="mono">integer</td><td><span class="req-badge">Required</span></td><td>Count of deduplicated live AI postings matched for this company.</td></tr>
+          <tr data-schema="receipts"><td><span class="schema-tag">receipts.csv</span></td><td class="mono strong-cell">jds_fetched</td><td class="mono">integer</td><td><span class="req-badge">Required</span></td><td>Count of postings with full job description text parsed.</td></tr>
+          <tr data-schema="receipts"><td><span class="schema-tag">receipts.csv</span></td><td class="mono strong-cell">checked_at_utc</td><td class="mono">string (ISO-8601)</td><td><span class="req-badge">Required</span></td><td>UTC timestamp when the company receipt was recorded.</td></tr>
+          <tr data-schema="summary"><td><span class="schema-tag">summary.json</span></td><td class="mono strong-cell">schema</td><td class="mono">string</td><td><span class="req-badge">Required</span></td><td>Schema version identifier (fortune1000.summary.v1).</td></tr>
+          <tr data-schema="summary"><td><span class="schema-tag">summary.json</span></td><td class="mono strong-cell">generated_at_utc</td><td class="mono">string (ISO-8601)</td><td><span class="req-badge">Required</span></td><td>UTC timestamp when the summary JSON was exported.</td></tr>
+          <tr data-schema="summary"><td><span class="schema-tag">summary.json</span></td><td class="mono strong-cell">source_analytics_generated_at_utc</td><td class="mono">string (ISO-8601)</td><td><span class="opt-badge">Nullable</span></td><td>Timestamp of upstream deterministic analytics build.</td></tr>
+          <tr data-schema="summary"><td><span class="schema-tag">summary.json</span></td><td class="mono strong-cell">coverage</td><td class="mono">object</td><td><span class="req-badge">Required</span></td><td>Audit coverage totals: audited companies, verified ATS, hiring companies, total postings, full JDs.</td></tr>
+          <tr data-schema="summary"><td><span class="schema-tag">summary.json</span></td><td class="mono strong-cell">by_ats_provider</td><td class="mono">object</td><td><span class="req-badge">Required</span></td><td>Company and posting counts grouped by ATS provider.</td></tr>
+          <tr data-schema="summary"><td><span class="schema-tag">summary.json</span></td><td class="mono strong-cell">by_job_family</td><td class="mono">object</td><td><span class="req-badge">Required</span></td><td>Live posting counts across standardized AI job families (JF01-JF12).</td></tr>
+          <tr data-schema="summary"><td><span class="schema-tag">summary.json</span></td><td class="mono strong-cell">by_seniority</td><td class="mono">object</td><td><span class="req-badge">Required</span></td><td>Live posting counts by normalized seniority tier.</td></tr>
+          <tr data-schema="summary"><td><span class="schema-tag">summary.json</span></td><td class="mono strong-cell">by_work_mode</td><td class="mono">object</td><td><span class="req-badge">Required</span></td><td>Live posting counts by Remote, Hybrid, On-site, or Unspecified.</td></tr>
+          <tr data-schema="summary"><td><span class="schema-tag">summary.json</span></td><td class="mono strong-cell">cloud_ai_stack_mentions</td><td class="mono">object</td><td><span class="req-badge">Required</span></td><td>Frequency counts of cloud/LLM infrastructure stack mentions in parsed JDs.</td></tr>
+          <tr data-schema="summary"><td><span class="schema-tag">summary.json</span></td><td class="mono strong-cell">legacy_enterprise_mentions</td><td class="mono">object</td><td><span class="req-badge">Required</span></td><td>Frequency counts of legacy enterprise systems (SAP, Oracle, Mainframe, etc.).</td></tr>
+          <tr data-schema="summary"><td><span class="schema-tag">summary.json</span></td><td class="mono strong-cell">compliance_mandate_mentions</td><td class="mono">object</td><td><span class="req-badge">Required</span></td><td>Frequency counts of regulatory/governance frameworks (HIPAA, SOC 2, EU AI Act, etc.).</td></tr>
+          <tr data-schema="summary"><td><span class="schema-tag">summary.json</span></td><td class="mono strong-cell">salary_summary</td><td class="mono">object</td><td><span class="req-badge">Required</span></td><td>Disclosed base-salary count, P25/median/P75 midpoints, and medians by job family.</td></tr>
+          <tr data-schema="summary"><td><span class="schema-tag">summary.json</span></td><td class="mono strong-cell">top_hiring_companies</td><td class="mono">array[object]</td><td><span class="req-badge">Required</span></td><td>Ranked list of top Fortune 1000 AI hiring enterprises with posting counts.</td></tr>
+          <tr data-schema="summary"><td><span class="schema-tag">summary.json</span></td><td class="mono strong-cell">sector_scorecard</td><td class="mono">object</td><td><span class="req-badge">Required</span></td><td>21-sector enterprise AI opportunity scorecard with tiers and flagship proof counts.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Reproducibility code snippets">
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Part 3 · Reproducibility Snippets</div>
+        <h2>Verify, Load &amp; Subscribe in One Command</h2>
+        <p class="panel-note">
+          Copyable shell, Python, and Atom 1.0 syndication workflows wired directly to the current SHA-256 digests.
+        </p>
+      </div>
+    </div>
+
+    <div class="snippet-grid">
+      <article class="snippet-card">
+        <div class="snippet-head">
+          <span class="snippet-title">1. Shell · curl Download + sha256sum Verification</span>
+          <div class="snippet-actions">
+            <button type="button" class="mini-btn mini-btn-rust copy-btn" data-copy-target="snippet-curl" data-label="Copy Snippet">Copy Snippet</button>
+          </div>
+        </div>
+        <pre class="code-block" id="snippet-curl"># 1. Download all exported Fortune 1000 AI feeds + manifest
+mkdir -p fortune1000-exports &amp;&amp; cd fortune1000-exports
+BASE_URL=&quot;https://mehtama1234.github.io/fortune-1000-ai-jobs/exports&quot;
+curl -fsSLO &quot;$BASE_URL/fortune1000_ai_postings.csv&quot;
+curl -fsSLO &quot;$BASE_URL/fortune1000_receipts.csv&quot;
+curl -fsSLO &quot;$BASE_URL/fortune1000_summary.json&quot;
+curl -fsSLO &quot;$BASE_URL/fortune1000_ai_jobs_feed.xml&quot;
+curl -fsSLO &quot;$BASE_URL/feed_manifest.json&quot;
+
+# 2. Verify cryptographic SHA-256 checksums against feed_manifest.json
+cat &lt;&lt;&#x27;EOF&#x27; | sha256sum -c -
+d71ed321382e18071e2ce8fc8159a895431a50dce6990f110ba63e3c3d236162  fortune1000_ai_postings.csv
+f5a24f7ccd827da688e63a7fa2f39a777c06ff2f915258e4d5283ab78140646a  fortune1000_receipts.csv
+de6d23d435d4e1a4f7f0bd789e504a5073fabe5594c05e1c77c3a0a66ab08b90  fortune1000_summary.json
+046265c1303ad0c6ecfaf92c52a3e0377e6c20a1884da89d1c4d98d34975a209  fortune1000_ai_jobs_feed.xml
+EOF</pre>
+      </article>
+
+      <article class="snippet-card">
+        <div class="snippet-head">
+          <span class="snippet-title">2. Python · pandas CSV Loader (with SHA-256 Check) &amp; sqlite3 Query</span>
+          <div class="snippet-actions">
+            <button type="button" class="mini-btn mini-btn-rust copy-btn" data-copy-target="snippet-python" data-label="Copy Snippet">Copy Snippet</button>
+          </div>
+        </div>
+        <pre class="code-block" id="snippet-python">import hashlib
+import sqlite3
+import urllib.request
+import pandas as pd
+
+BASE = &quot;https://mehtama1234.github.io/fortune-1000-ai-jobs/exports&quot;
+EXPECTED_POSTINGS_SHA256 = &quot;d71ed321382e18071e2ce8fc8159a895431a50dce6990f110ba63e3c3d236162&quot;
+
+# Option A: Download, verify SHA-256, and load CSV feeds with pandas
+postings_raw = urllib.request.urlopen(f&quot;{BASE}/fortune1000_ai_postings.csv&quot;).read()
+actual_sha = hashlib.sha256(postings_raw).hexdigest()
+assert actual_sha == EXPECTED_POSTINGS_SHA256, f&quot;Checksum mismatch: {actual_sha}&quot;
+
+postings_df = pd.read_csv(f&quot;{BASE}/fortune1000_ai_postings.csv&quot;)
+receipts_df = pd.read_csv(f&quot;{BASE}/fortune1000_receipts.csv&quot;)
+print(f&quot;Loaded {len(postings_df):,} postings across {len(receipts_df):,} company receipts&quot;)
+print(postings_df[&quot;job_family&quot;].value_counts().head(5))
+
+# Option B: Query the cloned local SQLite database directly (includes full JD text)
+conn = sqlite3.connect(&quot;file:data/fortune1000_jobs.sqlite?mode=ro&quot;, uri=True)
+top_sectors = pd.read_sql_query(
+    &quot;SELECT sector, COUNT(*) AS postings FROM job_postings GROUP BY sector ORDER BY postings DESC LIMIT 10&quot;,
+    conn,
+)
+conn.close()
+print(top_sectors)</pre>
+      </article>
+
+      <article class="snippet-card">
+        <div class="snippet-head">
+          <span class="snippet-title">3. Syndication · Atom 1.0 RSS Feed URL</span>
+          <div class="snippet-actions">
+            <a class="mini-btn" href="exports/fortune1000_ai_jobs_feed.xml" target="_blank" rel="noopener noreferrer">Open Feed</a>
+            <button type="button" class="mini-btn mini-btn-rust copy-btn" data-copy="https://mehtama1234.github.io/fortune-1000-ai-jobs/exports/fortune1000_ai_jobs_feed.xml" data-label="Copy URL">Copy URL</button>
+            <button type="button" class="mini-btn copy-btn" data-copy-target="snippet-atom" data-label="Copy Snippet">Copy Snippet</button>
+          </div>
+        </div>
+        <pre class="code-block" id="snippet-atom"># Atom 1.0 Syndication Feed URL (paste into Feedly, NetNewsWire, Inoreader, or Miniflux)
+https://mehtama1234.github.io/fortune-1000-ai-jobs/exports/fortune1000_ai_jobs_feed.xml
+
+# Quick CLI check of the Atom feed header and entry count
+curl -fsSL &quot;https://mehtama1234.github.io/fortune-1000-ai-jobs/exports/fortune1000_ai_jobs_feed.xml&quot; | grep -c &quot;&lt;entry&gt;&quot;</pre>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Audit state reconciliation">
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">Part 4 · Audit State Reconciliation</div>
+        <h2>Pipeline State &amp; Source Provider Mix (<code>STATE.json</code>)</h2>
+        <p class="panel-note">
+          Reconciles exported CSV/JSON counts against the latest deterministic sweep checkpoint in <code>STATE.json</code>.
+        </p>
+      </div>
+    </div>
+
+    <div class="state-grid">
+      <div>
+        <dl class="kv-list">
+          <dt>STATE.json Updated (UTC)</dt>
+          <dd>2027-01-02T02:48:10.737896+00:00</dd>
+          <dt>Companies Audited</dt>
+          <dd>1,000</dd>
+          <dt>Companies With AI Jobs</dt>
+          <dd>264</dd>
+          <dt>Indexed / Zero-AI Receipts</dt>
+          <dd>236 / 764</dd>
+          <dt>Total Live AI Postings</dt>
+          <dd>1,203</dd>
+          <dt>Postings With Full JD</dt>
+          <dd>1,043 (86.7%)</dd>
+        </dl>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Discovery Provider</th>
+              <th class="num">Companies</th>
+              <th class="num">Share</th>
+              <th class="bar-cell">Coverage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono strong-cell">linkedin_scrapecreators</td><td class="num mono">913</td><td class="num mono">91.3%</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:91.3%"></div></div></td></tr>
+          <tr><td class="mono strong-cell">oracle_orc</td><td class="num mono">32</td><td class="num mono">3.2%</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:3.2%"></div></div></td></tr>
+          <tr><td class="mono strong-cell">smartrecruiters</td><td class="num mono">26</td><td class="num mono">2.6%</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:2.6%"></div></div></td></tr>
+          <tr><td class="mono strong-cell">workday</td><td class="num mono">21</td><td class="num mono">2.1%</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:2.1%"></div></div></td></tr>
+          <tr><td class="mono strong-cell">greenhouse</td><td class="num mono">8</td><td class="num mono">0.8%</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:0.8%"></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="boundary-footer">
+    <h2>What This Does Not Show</h2>
+    <ul>
+      <li><strong>Raw full job-description text in CSV exports:</strong> To keep <code>fortune1000_ai_postings.csv</code> compact and spreadsheet-friendly, raw multi-kilobyte JD bodies remain in <code>data/fortune1000_jobs.sqlite</code> rather than inside the CSV feed.</li>
+      <li><strong>Private portals, internal transfers &amp; WAF-blocked boards:</strong> Requisitions filled internally, confidential executive searches, or boards behind strict anti-bot walls are not fabricated; every audited company status is recorded explicitly in <code>fortune1000_receipts.csv</code>.</li>
+      <li><strong>Row-level historical posting archives:</strong> The exported CSV and Atom files capture the current verified snapshot only. Multi-snapshot aggregate history is tracked in <code>data/history/*.json</code> and visualized on <a href="trends.html">Trends</a>.</li>
+      <li><strong>Equity, RSUs &amp; bonus compensation:</strong> The <code>salary_min</code> and <code>salary_max</code> fields represent employer-disclosed annual base salary bounds only and exclude stock grants, sign-on bonuses, and variable incentives.</li>
+    </ul>
+    <p class="colophon">
+      Signal Desk · Zero-CDN Static Build · Generated deterministically from <code>docs/exports/feed_manifest.json</code> and <code>STATE.json</code> ·
+      <a href="exports/feed_manifest.json">feed_manifest.json</a> ·
+      <a href="https://github.com/mehtama1234/fortune-1000-ai-jobs" target="_blank" rel="noopener noreferrer">mehtama1234/fortune-1000-ai-jobs ↗</a>
+    </p>
+  </footer>
+</main>
+<div id="copy-status" class="sr-live" aria-live="polite"></div>
+
+<script>
+(function () {
+  var liveStatus = document.getElementById("copy-status");
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+    } catch (err) {
+      /* ignore */
+    }
+    document.body.removeChild(ta);
+  }
+
+  function copyText(text, btn) {
+    var done = function () {
+      var orig = btn.getAttribute("data-label") || btn.textContent;
+      btn.textContent = "Copied";
+      btn.classList.add("copied");
+      if (liveStatus) {
+        liveStatus.textContent = "Copied to clipboard.";
+      }
+      window.setTimeout(function () {
+        btn.textContent = orig;
+        btn.classList.remove("copied");
+      }, 1600);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        fallbackCopy(text);
+        done();
+      });
+    } else {
+      fallbackCopy(text);
+      done();
+    }
+  }
+
+  var copyButtons = Array.prototype.slice.call(document.querySelectorAll(".copy-btn"));
+  copyButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var targetId = btn.getAttribute("data-copy-target");
+      var text = "";
+      if (targetId) {
+        var el = document.getElementById(targetId);
+        text = el ? (el.textContent || "") : "";
+      } else {
+        text = btn.getAttribute("data-copy") || "";
+      }
+      if (text) {
+        copyText(text, btn);
+      }
+    });
+  });
+
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll("[data-schema-filter]"));
+  var schemaRows = Array.prototype.slice.call(document.querySelectorAll("#schema-tbody tr"));
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var chosen = btn.getAttribute("data-schema-filter") || "all";
+      filterBtns.forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      schemaRows.forEach(function (row) {
+        var ds = row.getAttribute("data-schema") || "";
+        row.style.display = (chosen === "all" || ds === chosen) ? "" : "none";
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -16,6 +16,7 @@ NEW_PAGES = (
     "sectors.html",
     "company-lookup.html",
     "trends.html",
+    "open-data.html",
 )
 
 BANNED_CLICHES = (
