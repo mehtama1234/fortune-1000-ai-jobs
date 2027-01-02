@@ -1,0 +1,2990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fortune 1000 21-Sector AI Opportunity &amp; Compensation Matrix — Signal Desk</title>
+<meta name="description" content="Zero-CDN Signal Desk interactive 21-sector Fortune 1000 AI hiring, stack, compliance, and disclosed compensation matrix backed by live SQLite receipts." />
+<style>
+  :root {
+    --paper: #f3ede2;
+    --paper-card: #faf6ee;
+    --paper-inset: #ebe2d3;
+    --ink: #1f1b18;
+    --ink-muted: #5a5148;
+    --ink-faint: #7b7065;
+    --rust: #9a4a22;
+    --rust-dark: #783717;
+    --rust-mid: #b9693d;
+    --rust-soft: rgba(154, 74, 34, 0.12);
+    --rule: #d5c9b6;
+    --rule-strong: #b9aa93;
+    --shadow: 0 1px 2px rgba(31, 27, 24, 0.06), 0 6px 18px rgba(31, 27, 24, 0.04);
+    --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--rust);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--rust-dark);
+    text-decoration: underline;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background: var(--paper-inset);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--ink);
+  }
+
+  .page {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 24px 20px 64px;
+  }
+
+  .masthead {
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--rule-strong);
+    padding: 18px 0 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rust);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .masthead h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.55rem, 3vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+
+  .subtitle {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+    max-width: 720px;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 5px;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper-card);
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .btn:hover {
+    border-color: var(--rust);
+    background: var(--paper-inset);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 920px) {
+    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .kpi {
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--ink);
+    border-radius: 6px;
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .kpi.kpi-rust {
+    border-top-color: var(--rust);
+  }
+
+  .kpi-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+
+  .kpi-val {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+
+  .toolbar {
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .search-input {
+    flex: 1 1 300px;
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .search-input:focus, .sort-select:focus {
+    outline: 2px solid var(--rust);
+    outline-offset: 1px;
+  }
+
+  .sort-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .sort-select {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 10px;
+    border-radius: 5px;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .filter-pill {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .filter-pill:hover {
+    border-color: var(--rust);
+    background: var(--paper-inset);
+  }
+
+  .filter-pill.active {
+    background: var(--rust);
+    border-color: var(--rust);
+    color: #faf6ee;
+  }
+
+  .result-count {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-left: auto;
+  }
+
+  .sectors-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sector-card {
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--rust);
+    border-radius: 6px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .sector-card[data-tier="Emerging"] {
+    border-left-color: var(--ink-muted);
+  }
+
+  .sector-card.hidden {
+    display: none;
+  }
+
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .card-eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+
+  .tier-badge {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+
+  .tier-high {
+    background: var(--rust-soft);
+    color: var(--rust-dark);
+    border: 1px solid rgba(154, 74, 34, 0.35);
+  }
+
+  .tier-emerging {
+    background: var(--paper-inset);
+    color: var(--ink-muted);
+    border: 1px solid var(--rule-strong);
+  }
+
+  .sep {
+    color: var(--rule-strong);
+  }
+
+  .card-head h2 {
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .rank-num {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    color: var(--ink-faint);
+    margin-right: 4px;
+  }
+
+  .card-proof {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  @media (max-width: 640px) {
+    .card-proof { align-items: flex-start; }
+  }
+
+  .meta-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+    margin-bottom: 5px;
+  }
+
+  .repo-pill {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 4px;
+    border: 1px solid rgba(154, 74, 34, 0.38);
+    background: var(--rust-soft);
+    color: var(--rust-dark);
+    text-decoration: none;
+  }
+
+  .repo-pill:hover {
+    background: var(--rust);
+    color: #faf6ee;
+    text-decoration: none;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  @media (max-width: 820px) {
+    .stats-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .stat-box {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stat-box.stat-rust {
+    border-color: rgba(154, 74, 34, 0.42);
+    background: rgba(154, 74, 34, 0.06);
+  }
+
+  .stat-lbl {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+
+  .stat-val {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-val.metric-rust {
+    color: var(--rust-dark);
+  }
+
+  .stat-val.metric-muted {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink-faint);
+  }
+
+  .stat-sub {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-faint);
+  }
+
+  .bars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  @media (max-width: 780px) {
+    .bars-grid { grid-template-columns: 1fr; gap: 10px; }
+  }
+
+  .bar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-bottom: 5px;
+  }
+
+  .bar-num {
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bar-track {
+    width: 100%;
+    height: 8px;
+    background: var(--paper-inset);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    min-width: 2px;
+  }
+
+  .bar-rust {
+    background: var(--rust);
+  }
+
+  .bar-ink {
+    background: var(--ink);
+  }
+
+  .bar-rust-soft {
+    background: var(--rust-mid);
+  }
+
+  .enterprises-block {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .co-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .co-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    padding: 4px 9px;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .co-name {
+    font-weight: 600;
+  }
+
+  .co-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--rust-dark);
+  }
+
+  .taxonomy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding-top: 12px;
+  }
+
+  @media (max-width: 780px) {
+    .taxonomy-grid { grid-template-columns: 1fr; }
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .chip-muted {
+    color: var(--ink-faint);
+    border-style: dashed;
+  }
+
+  .empty-state {
+    display: none;
+    background: var(--paper-card);
+    border: 1px dashed var(--rule-strong);
+    border-radius: 6px;
+    padding: 28px 20px;
+    text-align: center;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  .boundary-footer {
+    margin-top: 32px;
+    background: var(--paper-card);
+    border: 1px solid var(--rule-strong);
+    border-top: 3px solid var(--ink);
+    border-radius: 6px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .boundary-footer h2 {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    margin: 0 0 10px;
+    color: var(--ink);
+  }
+
+  .boundary-footer ul {
+    margin: 0 0 12px;
+    padding-left: 20px;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  .boundary-footer li {
+    margin-bottom: 6px;
+  }
+
+  .boundary-footer li strong {
+    color: var(--ink);
+  }
+
+  .colophon {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    border-top: 1px solid var(--rule);
+    padding-top: 10px;
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="masthead">
+    <div>
+      <div class="eyebrow">Signal Desk · Fortune 1000 21-Sector Audit · 2027-01-02</div>
+      <h1>Fortune 1000 21-Sector AI Opportunity &amp; Compensation Matrix</h1>
+      <p class="subtitle">
+        Receipt-backed breakdown of all 21 Fortune 1000 sectors across
+        1,000 audited enterprises, 1,203 live AI postings,
+        1,043 full job descriptions, and 307 disclosed
+        USD base-salary bands. Zero external CDNs.
+      </p>
+    </div>
+    <nav class="nav-links" aria-label="Desk navigation">
+      <a class="btn" href="index.html">← Live Dashboard</a>
+      <a class="btn" href="briefing.html">Executive Briefing</a>
+      <a class="btn" href="target-briefs.html">Target Briefs</a>
+      <a class="btn" href="https://github.com/mehtama1234/fortune-1000-ai-jobs/blob/main/data/sector_scorecard.json" target="_blank" rel="noopener noreferrer">sector_scorecard.json ↗</a>
+    </nav>
+  </header>
+
+  <section class="kpi-grid" aria-label="Corpus summary">
+    <div class="kpi kpi-rust">
+      <div class="kpi-label">F1000 Sectors</div>
+      <div class="kpi-val">21</div>
+      <div class="kpi-sub">17 High Signal · 4 Emerging</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Hiring Enterprises</div>
+      <div class="kpi-val">264</div>
+      <div class="kpi-sub">26.4% of 1,000 audited</div>
+    </div>
+    <div class="kpi kpi-rust">
+      <div class="kpi-label">Live AI Postings</div>
+      <div class="kpi-val">1,203</div>
+      <div class="kpi-sub">Deduplicated public requisitions</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Full JDs Parsed</div>
+      <div class="kpi-val">1,043</div>
+      <div class="kpi-sub">86.7% with full description text</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Disclosed Base Bands</div>
+      <div class="kpi-val">307</div>
+      <div class="kpi-sub">Overall median $173,200 (17/21 sectors)</div>
+    </div>
+  </section>
+
+  <section class="toolbar" aria-label="Filter, search, and sort sectors">
+    <div class="toolbar-row">
+      <input
+        id="search-input"
+        class="search-input"
+        type="search"
+        placeholder="Search sector, enterprise (e.g. Nvidia, McKesson), stack (PyTorch, SAP), compliance (FedRAMP), or proof repo..."
+        aria-label="Search 21 Fortune 1000 sectors"
+      />
+      <label class="sort-wrap" for="sort-select">
+        <span>Sort by</span>
+        <select id="sort-select" class="sort-select" aria-label="Sort sectors">
+          <option value="postings" selected>AI Postings (High → Low)</option>
+          <option value="median">Disclosed Median Base (High → Low)</option>
+          <option value="hiring_rate">Hiring Rate % (High → Low)</option>
+        </select>
+      </label>
+    </div>
+    <div class="toolbar-row">
+      <div class="filter-bar" role="group" aria-label="Filter by Signal Tier">
+        <button type="button" class="filter-pill active" data-tier="ALL">All 21</button>
+        <button type="button" class="filter-pill" data-tier="High Signal">High Signal (17)</button>
+        <button type="button" class="filter-pill" data-tier="Emerging">Emerging (4)</button>
+      </div>
+      <span id="result-count" class="result-count">Showing 21 of 21 sectors</span>
+    </div>
+  </section>
+
+  <section id="sectors-grid" class="sectors-grid">
+    <article
+  class="sector-card"
+  data-tier="High Signal"
+  data-sector="Technology"
+  data-postings="382"
+  data-median="186500"
+  data-hiring-rate="52.20"
+  data-search="technology high signal jf03 · applied ai, rag &amp; data science dataforge-align booz allen hamilton holding nvidia hp adobe systems micron technology pytorch aws / bedrock rag / vector search kafka / spark / airflow sharepoint / m365 salesforce fedramp / clearance / cmmc gdpr / ccpa / privacy soc 2 / iso 27001"
+>
+  <header class="card-head">
+    <div class="card-title-wrap">
+      <div class="card-eyebrow">
+        <span class="tier-badge tier-high">High Signal</span>
+        <span class="sep">·</span>
+        <span class="fam-text">Lead Track: JF03 · Applied AI, RAG &amp; Data Science</span>
+      </div>
+      <h2><span class="rank-num">01.</span> Technology</h2>
+    </div>
+    <div class="card-proof">
+      <span class="meta-label">Lead Proof Repo</span>
+      <a class="repo-pill" href="https://github.com/mehtama1234/dataforge-align" target="_blank" rel="noopener noreferrer">dataforge-align ↗</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-lbl">Audited F1000</span>
+      <span class="stat-val">92</span>
+      <span class="stat-sub">100% receipts</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Hiring Enterprises</span>
+      <span class="stat-val">48</span>
+      <span class="stat-sub">52.2% hiring rate</span>
+    </div>
+    <div class="stat-box stat-rust">
+      <span class="stat-lbl">AI Postings</span>
+      <span class="stat-val">382</span>
+      <span class="stat-sub">4.15 / company</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Full JDs Parsed</span>
+      <span class="stat-val">272</span>
+      <span class="stat-sub">71.2% coverage</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Median Base (USD)</span>
+      <span class="stat-val metric-rust">$186,500</span>
+      <span class="stat-sub">83 disclosed bands</span>
+    </div>
+  </div>
+
+  <div class="bars-grid" aria-label="Sector signal bars">
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>AI Posting Volume (vs. #1 Sector)</span>
+        <span class="bar-num">382 roles</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust" style="width: 100.0%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Enterprise Hiring Rate (48/92)</span>
+        <span class="bar-num">52.2%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-ink" style="width: 52.2%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Disclosed Base Midpoint</span>
+        <span class="bar-num">$186k</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust-soft" style="width: 96.3%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprises-block">
+    <span class="meta-label">Top Hiring Enterprises</span>
+    <ul class="co-list"><li class="co-pill"><span class="co-name">Booz Allen Hamilton Holding</span><span class="co-meta">#475 · 66</span></li><li class="co-pill"><span class="co-name">Nvidia</span><span class="co-meta">#553 · 64</span></li><li class="co-pill"><span class="co-name">HP</span><span class="co-meta">#19 · 30</span></li><li class="co-pill"><span class="co-name">Adobe Systems</span><span class="co-meta">#605 · 23</span></li><li class="co-pill"><span class="co-name">Micron Technology</span><span class="co-meta">#190 · 20</span></li></ul>
+  </div>
+
+  <div class="taxonomy-grid">
+    <div class="tax-col">
+      <span class="meta-label">Top Cloud &amp; AI Stacks</span>
+      <div class="chip-row"><span class="chip">PyTorch</span><span class="chip">AWS / Bedrock</span><span class="chip">RAG / Vector Search</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Legacy &amp; ERP Systems</span>
+      <div class="chip-row"><span class="chip">Kafka / Spark / Airflow</span><span class="chip">SharePoint / M365</span><span class="chip">Salesforce</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Compliance Mandates</span>
+      <div class="chip-row"><span class="chip">FedRAMP / Clearance / CMMC</span><span class="chip">GDPR / CCPA / Privacy</span><span class="chip">SOC 2 / ISO 27001</span></div>
+    </div>
+  </div>
+</article>
+
+<article
+  class="sector-card"
+  data-tier="High Signal"
+  data-sector="Financials"
+  data-postings="230"
+  data-median="165000"
+  data-hiring-rate="38.70"
+  data-search="financials high signal jf03 · applied ai, rag &amp; data science clinical-audit-workbench state street corp. capital one financial hartford financial services group chubb allstate aws / bedrock rag / vector search gcp / vertex ai kafka / spark / airflow epic / hl7 / fhir sharepoint / m365 sr 11-7 / model risk gdpr / ccpa / privacy nist ai rmf"
+>
+  <header class="card-head">
+    <div class="card-title-wrap">
+      <div class="card-eyebrow">
+        <span class="tier-badge tier-high">High Signal</span>
+        <span class="sep">·</span>
+        <span class="fam-text">Lead Track: JF03 · Applied AI, RAG &amp; Data Science</span>
+      </div>
+      <h2><span class="rank-num">02.</span> Financials</h2>
+    </div>
+    <div class="card-proof">
+      <span class="meta-label">Lead Proof Repo</span>
+      <a class="repo-pill" href="https://github.com/mehtama1234/clinical-audit-workbench" target="_blank" rel="noopener noreferrer">clinical-audit-workbench ↗</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-lbl">Audited F1000</span>
+      <span class="stat-val">137</span>
+      <span class="stat-sub">100% receipts</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Hiring Enterprises</span>
+      <span class="stat-val">53</span>
+      <span class="stat-sub">38.7% hiring rate</span>
+    </div>
+    <div class="stat-box stat-rust">
+      <span class="stat-lbl">AI Postings</span>
+      <span class="stat-val">230</span>
+      <span class="stat-sub">1.68 / company</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Full JDs Parsed</span>
+      <span class="stat-val">207</span>
+      <span class="stat-sub">90.0% coverage</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Median Base (USD)</span>
+      <span class="stat-val metric-rust">$165,000</span>
+      <span class="stat-sub">81 disclosed bands</span>
+    </div>
+  </div>
+
+  <div class="bars-grid" aria-label="Sector signal bars">
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>AI Posting Volume (vs. #1 Sector)</span>
+        <span class="bar-num">230 roles</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust" style="width: 60.2%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Enterprise Hiring Rate (53/137)</span>
+        <span class="bar-num">38.7%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-ink" style="width: 38.7%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Disclosed Base Midpoint</span>
+        <span class="bar-num">$165k</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust-soft" style="width: 85.2%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprises-block">
+    <span class="meta-label">Top Hiring Enterprises</span>
+    <ul class="co-list"><li class="co-pill"><span class="co-name">State Street Corp.</span><span class="co-meta">#278 · 23</span></li><li class="co-pill"><span class="co-name">Capital One Financial</span><span class="co-meta">#126 · 17</span></li><li class="co-pill"><span class="co-name">Hartford Financial Services Group</span><span class="co-meta">#160 · 13</span></li><li class="co-pill"><span class="co-name">Chubb</span><span class="co-meta">#215 · 13</span></li><li class="co-pill"><span class="co-name">Allstate</span><span class="co-meta">#89 · 11</span></li></ul>
+  </div>
+
+  <div class="taxonomy-grid">
+    <div class="tax-col">
+      <span class="meta-label">Top Cloud &amp; AI Stacks</span>
+      <div class="chip-row"><span class="chip">AWS / Bedrock</span><span class="chip">RAG / Vector Search</span><span class="chip">GCP / Vertex AI</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Legacy &amp; ERP Systems</span>
+      <div class="chip-row"><span class="chip">Kafka / Spark / Airflow</span><span class="chip">Epic / HL7 / FHIR</span><span class="chip">SharePoint / M365</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Compliance Mandates</span>
+      <div class="chip-row"><span class="chip">SR 11-7 / Model Risk</span><span class="chip">GDPR / CCPA / Privacy</span><span class="chip">NIST AI RMF</span></div>
+    </div>
+  </div>
+</article>
+
+<article
+  class="sector-card"
+  data-tier="High Signal"
+  data-sector="Health Care"
+  data-postings="123"
+  data-median="189950"
+  data-hiring-rate="40.60"
+  data-search="health care high signal jf03 · applied ai, rag &amp; data science clinical-audit-workbench varian medical systems merck johnson &amp; johnson cigna express scripts holding rag / vector search aws / bedrock pytorch kafka / spark / airflow epic / hl7 / fhir sharepoint / m365 gdpr / ccpa / privacy fda / 21 cfr part 11 / gxp fedramp / clearance / cmmc"
+>
+  <header class="card-head">
+    <div class="card-title-wrap">
+      <div class="card-eyebrow">
+        <span class="tier-badge tier-high">High Signal</span>
+        <span class="sep">·</span>
+        <span class="fam-text">Lead Track: JF03 · Applied AI, RAG &amp; Data Science</span>
+      </div>
+      <h2><span class="rank-num">03.</span> Health Care</h2>
+    </div>
+    <div class="card-proof">
+      <span class="meta-label">Lead Proof Repo</span>
+      <a class="repo-pill" href="https://github.com/mehtama1234/clinical-audit-workbench" target="_blank" rel="noopener noreferrer">clinical-audit-workbench ↗</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-lbl">Audited F1000</span>
+      <span class="stat-val">69</span>
+      <span class="stat-sub">100% receipts</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Hiring Enterprises</span>
+      <span class="stat-val">28</span>
+      <span class="stat-sub">40.6% hiring rate</span>
+    </div>
+    <div class="stat-box stat-rust">
+      <span class="stat-lbl">AI Postings</span>
+      <span class="stat-val">123</span>
+      <span class="stat-sub">1.78 / company</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Full JDs Parsed</span>
+      <span class="stat-val">119</span>
+      <span class="stat-sub">96.7% coverage</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Median Base (USD)</span>
+      <span class="stat-val metric-rust">$189,950</span>
+      <span class="stat-sub">43 disclosed bands</span>
+    </div>
+  </div>
+
+  <div class="bars-grid" aria-label="Sector signal bars">
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>AI Posting Volume (vs. #1 Sector)</span>
+        <span class="bar-num">123 roles</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust" style="width: 32.2%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Enterprise Hiring Rate (28/69)</span>
+        <span class="bar-num">40.6%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-ink" style="width: 40.6%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Disclosed Base Midpoint</span>
+        <span class="bar-num">$190k</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust-soft" style="width: 98.0%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprises-block">
+    <span class="meta-label">Top Hiring Enterprises</span>
+    <ul class="co-list"><li class="co-pill"><span class="co-name">Varian Medical Systems</span><span class="co-meta">#745 · 14</span></li><li class="co-pill"><span class="co-name">Merck</span><span class="co-meta">#71 · 12</span></li><li class="co-pill"><span class="co-name">Johnson &amp; Johnson</span><span class="co-meta">#37 · 10</span></li><li class="co-pill"><span class="co-name">Cigna</span><span class="co-meta">#90 · 10</span></li><li class="co-pill"><span class="co-name">Express Scripts Holding</span><span class="co-meta">#22 · 9</span></li></ul>
+  </div>
+
+  <div class="taxonomy-grid">
+    <div class="tax-col">
+      <span class="meta-label">Top Cloud &amp; AI Stacks</span>
+      <div class="chip-row"><span class="chip">RAG / Vector Search</span><span class="chip">AWS / Bedrock</span><span class="chip">PyTorch</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Legacy &amp; ERP Systems</span>
+      <div class="chip-row"><span class="chip">Kafka / Spark / Airflow</span><span class="chip">Epic / HL7 / FHIR</span><span class="chip">SharePoint / M365</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Compliance Mandates</span>
+      <div class="chip-row"><span class="chip">GDPR / CCPA / Privacy</span><span class="chip">FDA / 21 CFR Part 11 / GxP</span><span class="chip">FedRAMP / Clearance / CMMC</span></div>
+    </div>
+  </div>
+</article>
+
+<article
+  class="sector-card"
+  data-tier="High Signal"
+  data-sector="Industrials"
+  data-postings="63"
+  data-median="193750"
+  data-hiring-rate="37.00"
+  data-search="industrials high signal jf03 · applied ai, rag &amp; data science ai-platform-mesh pall honeywell international snap-on cummins caterpillar rag / vector search pytorch azure / azure openai sharepoint / m365 sap / s4hana kafka / spark / airflow fda / 21 cfr part 11 / gxp hipaa / phi soc 2 / iso 27001"
+>
+  <header class="card-head">
+    <div class="card-title-wrap">
+      <div class="card-eyebrow">
+        <span class="tier-badge tier-high">High Signal</span>
+        <span class="sep">·</span>
+        <span class="fam-text">Lead Track: JF03 · Applied AI, RAG &amp; Data Science</span>
+      </div>
+      <h2><span class="rank-num">04.</span> Industrials</h2>
+    </div>
+    <div class="card-proof">
+      <span class="meta-label">Lead Proof Repo</span>
+      <a class="repo-pill" href="https://github.com/mehtama1234/ai-platform-mesh" target="_blank" rel="noopener noreferrer">ai-platform-mesh ↗</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-lbl">Audited F1000</span>
+      <span class="stat-val">46</span>
+      <span class="stat-sub">100% receipts</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Hiring Enterprises</span>
+      <span class="stat-val">17</span>
+      <span class="stat-sub">37.0% hiring rate</span>
+    </div>
+    <div class="stat-box stat-rust">
+      <span class="stat-lbl">AI Postings</span>
+      <span class="stat-val">63</span>
+      <span class="stat-sub">1.37 / company</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Full JDs Parsed</span>
+      <span class="stat-val">58</span>
+      <span class="stat-sub">92.1% coverage</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Median Base (USD)</span>
+      <span class="stat-val metric-rust">$193,750</span>
+      <span class="stat-sub">22 disclosed bands</span>
+    </div>
+  </div>
+
+  <div class="bars-grid" aria-label="Sector signal bars">
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>AI Posting Volume (vs. #1 Sector)</span>
+        <span class="bar-num">63 roles</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust" style="width: 16.5%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Enterprise Hiring Rate (17/46)</span>
+        <span class="bar-num">37.0%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-ink" style="width: 37.0%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Disclosed Base Midpoint</span>
+        <span class="bar-num">$194k</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust-soft" style="width: 100.0%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprises-block">
+    <span class="meta-label">Top Hiring Enterprises</span>
+    <ul class="co-list"><li class="co-pill"><span class="co-name">Pall</span><span class="co-meta">#796 · 12</span></li><li class="co-pill"><span class="co-name">Honeywell International</span><span class="co-meta">#74 · 11</span></li><li class="co-pill"><span class="co-name">Snap-on</span><span class="co-meta">#682 · 7</span></li><li class="co-pill"><span class="co-name">Cummins</span><span class="co-meta">#154 · 6</span></li><li class="co-pill"><span class="co-name">Caterpillar</span><span class="co-meta">#54 · 4</span></li></ul>
+  </div>
+
+  <div class="taxonomy-grid">
+    <div class="tax-col">
+      <span class="meta-label">Top Cloud &amp; AI Stacks</span>
+      <div class="chip-row"><span class="chip">RAG / Vector Search</span><span class="chip">PyTorch</span><span class="chip">Azure / Azure OpenAI</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Legacy &amp; ERP Systems</span>
+      <div class="chip-row"><span class="chip">SharePoint / M365</span><span class="chip">SAP / S4HANA</span><span class="chip">Kafka / Spark / Airflow</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Compliance Mandates</span>
+      <div class="chip-row"><span class="chip">FDA / 21 CFR Part 11 / GxP</span><span class="chip">HIPAA / PHI</span><span class="chip">SOC 2 / ISO 27001</span></div>
+    </div>
+  </div>
+</article>
+
+<article
+  class="sector-card"
+  data-tier="High Signal"
+  data-sector="Retailing"
+  data-postings="57"
+  data-median="129250"
+  data-hiring-rate="22.90"
+  data-search="retailing high signal jf03 · applied ai, rag &amp; data science clinical-audit-workbench walmart home depot netflix target dollar general gcp / vertex ai tensorflow / jax rag / vector search epic / hl7 / fhir kafka / spark / airflow sharepoint / m365 gdpr / ccpa / privacy"
+>
+  <header class="card-head">
+    <div class="card-title-wrap">
+      <div class="card-eyebrow">
+        <span class="tier-badge tier-high">High Signal</span>
+        <span class="sep">·</span>
+        <span class="fam-text">Lead Track: JF03 · Applied AI, RAG &amp; Data Science</span>
+      </div>
+      <h2><span class="rank-num">05.</span> Retailing</h2>
+    </div>
+    <div class="card-proof">
+      <span class="meta-label">Lead Proof Repo</span>
+      <a class="repo-pill" href="https://github.com/mehtama1234/clinical-audit-workbench" target="_blank" rel="noopener noreferrer">clinical-audit-workbench ↗</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-lbl">Audited F1000</span>
+      <span class="stat-val">83</span>
+      <span class="stat-sub">100% receipts</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Hiring Enterprises</span>
+      <span class="stat-val">19</span>
+      <span class="stat-sub">22.9% hiring rate</span>
+    </div>
+    <div class="stat-box stat-rust">
+      <span class="stat-lbl">AI Postings</span>
+      <span class="stat-val">57</span>
+      <span class="stat-sub">0.69 / company</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Full JDs Parsed</span>
+      <span class="stat-val">55</span>
+      <span class="stat-sub">96.5% coverage</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Median Base (USD)</span>
+      <span class="stat-val metric-rust">$129,250</span>
+      <span class="stat-sub">2 disclosed bands</span>
+    </div>
+  </div>
+
+  <div class="bars-grid" aria-label="Sector signal bars">
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>AI Posting Volume (vs. #1 Sector)</span>
+        <span class="bar-num">57 roles</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust" style="width: 14.9%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Enterprise Hiring Rate (19/83)</span>
+        <span class="bar-num">22.9%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-ink" style="width: 22.9%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Disclosed Base Midpoint</span>
+        <span class="bar-num">$129k</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust-soft" style="width: 66.7%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprises-block">
+    <span class="meta-label">Top Hiring Enterprises</span>
+    <ul class="co-list"><li class="co-pill"><span class="co-name">Walmart</span><span class="co-meta">#1 · 10</span></li><li class="co-pill"><span class="co-name">Home Depot</span><span class="co-meta">#33 · 9</span></li><li class="co-pill"><span class="co-name">Netflix</span><span class="co-meta">#474 · 9</span></li><li class="co-pill"><span class="co-name">Target</span><span class="co-meta">#36 · 7</span></li><li class="co-pill"><span class="co-name">Dollar General</span><span class="co-meta">#159 · 4</span></li></ul>
+  </div>
+
+  <div class="taxonomy-grid">
+    <div class="tax-col">
+      <span class="meta-label">Top Cloud &amp; AI Stacks</span>
+      <div class="chip-row"><span class="chip">GCP / Vertex AI</span><span class="chip">TensorFlow / JAX</span><span class="chip">RAG / Vector Search</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Legacy &amp; ERP Systems</span>
+      <div class="chip-row"><span class="chip">Epic / HL7 / FHIR</span><span class="chip">Kafka / Spark / Airflow</span><span class="chip">SharePoint / M365</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Compliance Mandates</span>
+      <div class="chip-row"><span class="chip">GDPR / CCPA / Privacy</span></div>
+    </div>
+  </div>
+</article>
+
+<article
+  class="sector-card"
+  data-tier="High Signal"
+  data-sector="Business Services"
+  data-postings="54"
+  data-median="190500"
+  data-hiring-rate="22.90"
+  data-search="business services high signal jf03 · applied ai, rag &amp; data science clinical-audit-workbench mastercard visa equifax fidelity national information services broadridge financial solutions rag / vector search aws / bedrock azure / azure openai kafka / spark / airflow epic / hl7 / fhir sharepoint / m365 gdpr / ccpa / privacy sr 11-7 / model risk nist ai rmf"
+>
+  <header class="card-head">
+    <div class="card-title-wrap">
+      <div class="card-eyebrow">
+        <span class="tier-badge tier-high">High Signal</span>
+        <span class="sep">·</span>
+        <span class="fam-text">Lead Track: JF03 · Applied AI, RAG &amp; Data Science</span>
+      </div>
+      <h2><span class="rank-num">06.</span> Business Services</h2>
+    </div>
+    <div class="card-proof">
+      <span class="meta-label">Lead Proof Repo</span>
+      <a class="repo-pill" href="https://github.com/mehtama1234/clinical-audit-workbench" target="_blank" rel="noopener noreferrer">clinical-audit-workbench ↗</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-lbl">Audited F1000</span>
+      <span class="stat-val">48</span>
+      <span class="stat-sub">100% receipts</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Hiring Enterprises</span>
+      <span class="stat-val">11</span>
+      <span class="stat-sub">22.9% hiring rate</span>
+    </div>
+    <div class="stat-box stat-rust">
+      <span class="stat-lbl">AI Postings</span>
+      <span class="stat-val">54</span>
+      <span class="stat-sub">1.12 / company</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Full JDs Parsed</span>
+      <span class="stat-val">49</span>
+      <span class="stat-sub">90.7% coverage</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Median Base (USD)</span>
+      <span class="stat-val metric-rust">$190,500</span>
+      <span class="stat-sub">9 disclosed bands</span>
+    </div>
+  </div>
+
+  <div class="bars-grid" aria-label="Sector signal bars">
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>AI Posting Volume (vs. #1 Sector)</span>
+        <span class="bar-num">54 roles</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust" style="width: 14.1%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Enterprise Hiring Rate (11/48)</span>
+        <span class="bar-num">22.9%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-ink" style="width: 22.9%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Disclosed Base Midpoint</span>
+        <span class="bar-num">$190k</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust-soft" style="width: 98.3%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprises-block">
+    <span class="meta-label">Top Hiring Enterprises</span>
+    <ul class="co-list"><li class="co-pill"><span class="co-name">MasterCard</span><span class="co-meta">#308 · 20</span></li><li class="co-pill"><span class="co-name">Visa</span><span class="co-meta">#238 · 13</span></li><li class="co-pill"><span class="co-name">Equifax</span><span class="co-meta">#886 · 8</span></li><li class="co-pill"><span class="co-name">Fidelity National Information Services</span><span class="co-meta">#422 · 3</span></li><li class="co-pill"><span class="co-name">Broadridge Financial Solutions</span><span class="co-meta">#849 · 3</span></li></ul>
+  </div>
+
+  <div class="taxonomy-grid">
+    <div class="tax-col">
+      <span class="meta-label">Top Cloud &amp; AI Stacks</span>
+      <div class="chip-row"><span class="chip">RAG / Vector Search</span><span class="chip">AWS / Bedrock</span><span class="chip">Azure / Azure OpenAI</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Legacy &amp; ERP Systems</span>
+      <div class="chip-row"><span class="chip">Kafka / Spark / Airflow</span><span class="chip">Epic / HL7 / FHIR</span><span class="chip">SharePoint / M365</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Compliance Mandates</span>
+      <div class="chip-row"><span class="chip">GDPR / CCPA / Privacy</span><span class="chip">SR 11-7 / Model Risk</span><span class="chip">NIST AI RMF</span></div>
+    </div>
+  </div>
+</article>
+
+<article
+  class="sector-card"
+  data-tier="High Signal"
+  data-sector="Food, Beverages &amp; Tobacco"
+  data-postings="52"
+  data-median="147975"
+  data-hiring-rate="23.40"
+  data-search="food, beverages &amp; tobacco high signal jf03 · applied ai, rag &amp; data science trustplane-firewall general mills coca-cola pepsico coca-cola enterprises archer daniels midland azure / azure openai gcp / vertex ai langchain / langgraph / mcp sap / s4hana sharepoint / m365 kafka / spark / airflow gdpr / ccpa / privacy nist ai rmf eu ai act"
+>
+  <header class="card-head">
+    <div class="card-title-wrap">
+      <div class="card-eyebrow">
+        <span class="tier-badge tier-high">High Signal</span>
+        <span class="sep">·</span>
+        <span class="fam-text">Lead Track: JF03 · Applied AI, RAG &amp; Data Science</span>
+      </div>
+      <h2><span class="rank-num">07.</span> Food, Beverages &amp; Tobacco</h2>
+    </div>
+    <div class="card-proof">
+      <span class="meta-label">Lead Proof Repo</span>
+      <a class="repo-pill" href="https://github.com/mehtama1234/trustplane-firewall" target="_blank" rel="noopener noreferrer">trustplane-firewall ↗</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-lbl">Audited F1000</span>
+      <span class="stat-val">47</span>
+      <span class="stat-sub">100% receipts</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Hiring Enterprises</span>
+      <span class="stat-val">11</span>
+      <span class="stat-sub">23.4% hiring rate</span>
+    </div>
+    <div class="stat-box stat-rust">
+      <span class="stat-lbl">AI Postings</span>
+      <span class="stat-val">52</span>
+      <span class="stat-sub">1.11 / company</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Full JDs Parsed</span>
+      <span class="stat-val">50</span>
+      <span class="stat-sub">96.2% coverage</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Median Base (USD)</span>
+      <span class="stat-val metric-rust">$147,975</span>
+      <span class="stat-sub">13 disclosed bands</span>
+    </div>
+  </div>
+
+  <div class="bars-grid" aria-label="Sector signal bars">
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>AI Posting Volume (vs. #1 Sector)</span>
+        <span class="bar-num">52 roles</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust" style="width: 13.6%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Enterprise Hiring Rate (11/47)</span>
+        <span class="bar-num">23.4%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-ink" style="width: 23.4%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Disclosed Base Midpoint</span>
+        <span class="bar-num">$148k</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust-soft" style="width: 76.4%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprises-block">
+    <span class="meta-label">Top Hiring Enterprises</span>
+    <ul class="co-list"><li class="co-pill"><span class="co-name">General Mills</span><span class="co-meta">#171 · 16</span></li><li class="co-pill"><span class="co-name">Coca-Cola</span><span class="co-meta">#63 · 12</span></li><li class="co-pill"><span class="co-name">PepsiCo</span><span class="co-meta">#44 · 7</span></li><li class="co-pill"><span class="co-name">Coca-Cola Enterprises</span><span class="co-meta">#368 · 7</span></li><li class="co-pill"><span class="co-name">Archer Daniels Midland</span><span class="co-meta">#34 · 2</span></li></ul>
+  </div>
+
+  <div class="taxonomy-grid">
+    <div class="tax-col">
+      <span class="meta-label">Top Cloud &amp; AI Stacks</span>
+      <div class="chip-row"><span class="chip">Azure / Azure OpenAI</span><span class="chip">GCP / Vertex AI</span><span class="chip">LangChain / LangGraph / MCP</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Legacy &amp; ERP Systems</span>
+      <div class="chip-row"><span class="chip">SAP / S4HANA</span><span class="chip">SharePoint / M365</span><span class="chip">Kafka / Spark / Airflow</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Compliance Mandates</span>
+      <div class="chip-row"><span class="chip">GDPR / CCPA / Privacy</span><span class="chip">NIST AI RMF</span><span class="chip">EU AI Act</span></div>
+    </div>
+  </div>
+</article>
+
+<article
+  class="sector-card"
+  data-tier="High Signal"
+  data-sector="Aerospace &amp; Defense"
+  data-postings="40"
+  data-median="141500"
+  data-hiring-rate="31.80"
+  data-search="aerospace &amp; defense high signal jf03 · applied ai, rag &amp; data science trustplane-firewall northrop grumman lockheed martin general dynamics boeing moog kubernetes / docker aws / bedrock azure / azure openai sap / s4hana kafka / spark / airflow scada / plc / ot fedramp / clearance / cmmc soc 2 / iso 27001 nist ai rmf"
+>
+  <header class="card-head">
+    <div class="card-title-wrap">
+      <div class="card-eyebrow">
+        <span class="tier-badge tier-high">High Signal</span>
+        <span class="sep">·</span>
+        <span class="fam-text">Lead Track: JF03 · Applied AI, RAG &amp; Data Science</span>
+      </div>
+      <h2><span class="rank-num">08.</span> Aerospace &amp; Defense</h2>
+    </div>
+    <div class="card-proof">
+      <span class="meta-label">Lead Proof Repo</span>
+      <a class="repo-pill" href="https://github.com/mehtama1234/trustplane-firewall" target="_blank" rel="noopener noreferrer">trustplane-firewall ↗</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-lbl">Audited F1000</span>
+      <span class="stat-val">22</span>
+      <span class="stat-sub">100% receipts</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Hiring Enterprises</span>
+      <span class="stat-val">7</span>
+      <span class="stat-sub">31.8% hiring rate</span>
+    </div>
+    <div class="stat-box stat-rust">
+      <span class="stat-lbl">AI Postings</span>
+      <span class="stat-val">40</span>
+      <span class="stat-sub">1.82 / company</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Full JDs Parsed</span>
+      <span class="stat-val">39</span>
+      <span class="stat-sub">97.5% coverage</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Median Base (USD)</span>
+      <span class="stat-val metric-rust">$141,500</span>
+      <span class="stat-sub">6 disclosed bands</span>
+    </div>
+  </div>
+
+  <div class="bars-grid" aria-label="Sector signal bars">
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>AI Posting Volume (vs. #1 Sector)</span>
+        <span class="bar-num">40 roles</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust" style="width: 10.5%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Enterprise Hiring Rate (7/22)</span>
+        <span class="bar-num">31.8%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-ink" style="width: 31.8%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Disclosed Base Midpoint</span>
+        <span class="bar-num">$142k</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust-soft" style="width: 73.0%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprises-block">
+    <span class="meta-label">Top Hiring Enterprises</span>
+    <ul class="co-list"><li class="co-pill"><span class="co-name">Northrop Grumman</span><span class="co-meta">#124 · 11</span></li><li class="co-pill"><span class="co-name">Lockheed Martin</span><span class="co-meta">#64 · 10</span></li><li class="co-pill"><span class="co-name">General Dynamics</span><span class="co-meta">#100 · 7</span></li><li class="co-pill"><span class="co-name">Boeing</span><span class="co-meta">#27 · 6</span></li><li class="co-pill"><span class="co-name">Moog</span><span class="co-meta">#825 · 4</span></li></ul>
+  </div>
+
+  <div class="taxonomy-grid">
+    <div class="tax-col">
+      <span class="meta-label">Top Cloud &amp; AI Stacks</span>
+      <div class="chip-row"><span class="chip">Kubernetes / Docker</span><span class="chip">AWS / Bedrock</span><span class="chip">Azure / Azure OpenAI</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Legacy &amp; ERP Systems</span>
+      <div class="chip-row"><span class="chip">SAP / S4HANA</span><span class="chip">Kafka / Spark / Airflow</span><span class="chip">SCADA / PLC / OT</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Compliance Mandates</span>
+      <div class="chip-row"><span class="chip">FedRAMP / Clearance / CMMC</span><span class="chip">SOC 2 / ISO 27001</span><span class="chip">NIST AI RMF</span></div>
+    </div>
+  </div>
+</article>
+
+<article
+  class="sector-card"
+  data-tier="High Signal"
+  data-sector="Wholesalers"
+  data-postings="33"
+  data-median="119000"
+  data-hiring-rate="15.90"
+  data-search="wholesalers high signal jf03 · applied ai, rag &amp; data science ai-platform-mesh mckesson ingram micro insight enterprises sysco owens &amp; minor azure / azure openai rag / vector search gcp / vertex ai sharepoint / m365 sap / s4hana kafka / spark / airflow gdpr / ccpa / privacy hipaa / phi"
+>
+  <header class="card-head">
+    <div class="card-title-wrap">
+      <div class="card-eyebrow">
+        <span class="tier-badge tier-high">High Signal</span>
+        <span class="sep">·</span>
+        <span class="fam-text">Lead Track: JF03 · Applied AI, RAG &amp; Data Science</span>
+      </div>
+      <h2><span class="rank-num">09.</span> Wholesalers</h2>
+    </div>
+    <div class="card-proof">
+      <span class="meta-label">Lead Proof Repo</span>
+      <a class="repo-pill" href="https://github.com/mehtama1234/ai-platform-mesh" target="_blank" rel="noopener noreferrer">ai-platform-mesh ↗</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-lbl">Audited F1000</span>
+      <span class="stat-val">44</span>
+      <span class="stat-sub">100% receipts</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Hiring Enterprises</span>
+      <span class="stat-val">7</span>
+      <span class="stat-sub">15.9% hiring rate</span>
+    </div>
+    <div class="stat-box stat-rust">
+      <span class="stat-lbl">AI Postings</span>
+      <span class="stat-val">33</span>
+      <span class="stat-sub">0.75 / company</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Full JDs Parsed</span>
+      <span class="stat-val">29</span>
+      <span class="stat-sub">87.9% coverage</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Median Base (USD)</span>
+      <span class="stat-val metric-rust">$119,000</span>
+      <span class="stat-sub">8 disclosed bands</span>
+    </div>
+  </div>
+
+  <div class="bars-grid" aria-label="Sector signal bars">
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>AI Posting Volume (vs. #1 Sector)</span>
+        <span class="bar-num">33 roles</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust" style="width: 8.6%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Enterprise Hiring Rate (7/44)</span>
+        <span class="bar-num">15.9%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-ink" style="width: 15.9%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Disclosed Base Midpoint</span>
+        <span class="bar-num">$119k</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust-soft" style="width: 61.4%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprises-block">
+    <span class="meta-label">Top Hiring Enterprises</span>
+    <ul class="co-list"><li class="co-pill"><span class="co-name">McKesson</span><span class="co-meta">#11 · 18</span></li><li class="co-pill"><span class="co-name">Ingram Micro</span><span class="co-meta">#62 · 9</span></li><li class="co-pill"><span class="co-name">Insight Enterprises</span><span class="co-meta">#493 · 2</span></li><li class="co-pill"><span class="co-name">Sysco</span><span class="co-meta">#61 · 1</span></li><li class="co-pill"><span class="co-name">Owens &amp; Minor</span><span class="co-meta">#309 · 1</span></li></ul>
+  </div>
+
+  <div class="taxonomy-grid">
+    <div class="tax-col">
+      <span class="meta-label">Top Cloud &amp; AI Stacks</span>
+      <div class="chip-row"><span class="chip">Azure / Azure OpenAI</span><span class="chip">RAG / Vector Search</span><span class="chip">GCP / Vertex AI</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Legacy &amp; ERP Systems</span>
+      <div class="chip-row"><span class="chip">SharePoint / M365</span><span class="chip">SAP / S4HANA</span><span class="chip">Kafka / Spark / Airflow</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Compliance Mandates</span>
+      <div class="chip-row"><span class="chip">GDPR / CCPA / Privacy</span><span class="chip">HIPAA / PHI</span></div>
+    </div>
+  </div>
+</article>
+
+<article
+  class="sector-card"
+  data-tier="High Signal"
+  data-sector="Motor Vehicles &amp; Parts"
+  data-postings="26"
+  data-median="117500"
+  data-hiring-rate="24.00"
+  data-search="motor vehicles &amp; parts high signal jf03 · applied ai, rag &amp; data science ai-platform-mesh ford motor general motors johnson controls goodyear tire &amp; rubber cooper tire &amp; rubber pytorch gcp / vertex ai hugging face sharepoint / m365 kafka / spark / airflow scada / plc / ot gdpr / ccpa / privacy"
+>
+  <header class="card-head">
+    <div class="card-title-wrap">
+      <div class="card-eyebrow">
+        <span class="tier-badge tier-high">High Signal</span>
+        <span class="sep">·</span>
+        <span class="fam-text">Lead Track: JF03 · Applied AI, RAG &amp; Data Science</span>
+      </div>
+      <h2><span class="rank-num">10.</span> Motor Vehicles &amp; Parts</h2>
+    </div>
+    <div class="card-proof">
+      <span class="meta-label">Lead Proof Repo</span>
+      <a class="repo-pill" href="https://github.com/mehtama1234/ai-platform-mesh" target="_blank" rel="noopener noreferrer">ai-platform-mesh ↗</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-lbl">Audited F1000</span>
+      <span class="stat-val">25</span>
+      <span class="stat-sub">100% receipts</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Hiring Enterprises</span>
+      <span class="stat-val">6</span>
+      <span class="stat-sub">24.0% hiring rate</span>
+    </div>
+    <div class="stat-box stat-rust">
+      <span class="stat-lbl">AI Postings</span>
+      <span class="stat-val">26</span>
+      <span class="stat-sub">1.04 / company</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Full JDs Parsed</span>
+      <span class="stat-val">25</span>
+      <span class="stat-sub">96.2% coverage</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Median Base (USD)</span>
+      <span class="stat-val metric-rust">$117,500</span>
+      <span class="stat-sub">7 disclosed bands</span>
+    </div>
+  </div>
+
+  <div class="bars-grid" aria-label="Sector signal bars">
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>AI Posting Volume (vs. #1 Sector)</span>
+        <span class="bar-num">26 roles</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust" style="width: 6.8%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Enterprise Hiring Rate (6/25)</span>
+        <span class="bar-num">24.0%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-ink" style="width: 24.0%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Disclosed Base Midpoint</span>
+        <span class="bar-num">$118k</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust-soft" style="width: 60.6%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprises-block">
+    <span class="meta-label">Top Hiring Enterprises</span>
+    <ul class="co-list"><li class="co-pill"><span class="co-name">Ford Motor</span><span class="co-meta">#9 · 10</span></li><li class="co-pill"><span class="co-name">General Motors</span><span class="co-meta">#6 · 7</span></li><li class="co-pill"><span class="co-name">Johnson Controls</span><span class="co-meta">#66 · 6</span></li><li class="co-pill"><span class="co-name">Goodyear Tire &amp; Rubber</span><span class="co-meta">#166 · 1</span></li><li class="co-pill"><span class="co-name">Cooper Tire &amp; Rubber</span><span class="co-meta">#688 · 1</span></li></ul>
+  </div>
+
+  <div class="taxonomy-grid">
+    <div class="tax-col">
+      <span class="meta-label">Top Cloud &amp; AI Stacks</span>
+      <div class="chip-row"><span class="chip">PyTorch</span><span class="chip">GCP / Vertex AI</span><span class="chip">Hugging Face</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Legacy &amp; ERP Systems</span>
+      <div class="chip-row"><span class="chip">SharePoint / M365</span><span class="chip">Kafka / Spark / Airflow</span><span class="chip">SCADA / PLC / OT</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Compliance Mandates</span>
+      <div class="chip-row"><span class="chip">GDPR / CCPA / Privacy</span></div>
+    </div>
+  </div>
+</article>
+
+<article
+  class="sector-card"
+  data-tier="High Signal"
+  data-sector="Household Products"
+  data-postings="25"
+  data-median="137918"
+  data-hiring-rate="20.00"
+  data-search="household products high signal jf03 · applied ai, rag &amp; data science ai-platform-mesh 3m mohawk industries church &amp; dwight clorox colgate-palmolive azure / azure openai rag / vector search aws / bedrock sharepoint / m365 sap / s4hana servicenow gdpr / ccpa / privacy"
+>
+  <header class="card-head">
+    <div class="card-title-wrap">
+      <div class="card-eyebrow">
+        <span class="tier-badge tier-high">High Signal</span>
+        <span class="sep">·</span>
+        <span class="fam-text">Lead Track: JF03 · Applied AI, RAG &amp; Data Science</span>
+      </div>
+      <h2><span class="rank-num">11.</span> Household Products</h2>
+    </div>
+    <div class="card-proof">
+      <span class="meta-label">Lead Proof Repo</span>
+      <a class="repo-pill" href="https://github.com/mehtama1234/ai-platform-mesh" target="_blank" rel="noopener noreferrer">ai-platform-mesh ↗</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-lbl">Audited F1000</span>
+      <span class="stat-val">25</span>
+      <span class="stat-sub">100% receipts</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Hiring Enterprises</span>
+      <span class="stat-val">5</span>
+      <span class="stat-sub">20.0% hiring rate</span>
+    </div>
+    <div class="stat-box stat-rust">
+      <span class="stat-lbl">AI Postings</span>
+      <span class="stat-val">25</span>
+      <span class="stat-sub">1.00 / company</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Full JDs Parsed</span>
+      <span class="stat-val">25</span>
+      <span class="stat-sub">100.0% coverage</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Median Base (USD)</span>
+      <span class="stat-val metric-rust">$137,918</span>
+      <span class="stat-sub">15 disclosed bands</span>
+    </div>
+  </div>
+
+  <div class="bars-grid" aria-label="Sector signal bars">
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>AI Posting Volume (vs. #1 Sector)</span>
+        <span class="bar-num">25 roles</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust" style="width: 6.5%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Enterprise Hiring Rate (5/25)</span>
+        <span class="bar-num">20.0%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-ink" style="width: 20.0%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Disclosed Base Midpoint</span>
+        <span class="bar-num">$138k</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust-soft" style="width: 71.2%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprises-block">
+    <span class="meta-label">Top Hiring Enterprises</span>
+    <ul class="co-list"><li class="co-pill"><span class="co-name">3M</span><span class="co-meta">#98 · 10</span></li><li class="co-pill"><span class="co-name">Mohawk Industries</span><span class="co-meta">#362 · 6</span></li><li class="co-pill"><span class="co-name">Church &amp; Dwight</span><span class="co-meta">#702 · 6</span></li><li class="co-pill"><span class="co-name">Clorox</span><span class="co-meta">#469 · 2</span></li><li class="co-pill"><span class="co-name">Colgate-Palmolive</span><span class="co-meta">#179 · 1</span></li></ul>
+  </div>
+
+  <div class="taxonomy-grid">
+    <div class="tax-col">
+      <span class="meta-label">Top Cloud &amp; AI Stacks</span>
+      <div class="chip-row"><span class="chip">Azure / Azure OpenAI</span><span class="chip">RAG / Vector Search</span><span class="chip">AWS / Bedrock</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Legacy &amp; ERP Systems</span>
+      <div class="chip-row"><span class="chip">SharePoint / M365</span><span class="chip">SAP / S4HANA</span><span class="chip">ServiceNow</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Compliance Mandates</span>
+      <div class="chip-row"><span class="chip">GDPR / CCPA / Privacy</span></div>
+    </div>
+  </div>
+</article>
+
+<article
+  class="sector-card"
+  data-tier="High Signal"
+  data-sector="Energy"
+  data-postings="23"
+  data-median="130000"
+  data-hiring-rate="10.10"
+  data-search="energy high signal jf03 · applied ai, rag &amp; data science ai-platform-mesh helmerich &amp; payne national oilwell varco xcel energy eog resources nrg energy rag / vector search azure / azure openai langchain / langgraph / mcp kafka / spark / airflow sap / s4hana salesforce gdpr / ccpa / privacy"
+>
+  <header class="card-head">
+    <div class="card-title-wrap">
+      <div class="card-eyebrow">
+        <span class="tier-badge tier-high">High Signal</span>
+        <span class="sep">·</span>
+        <span class="fam-text">Lead Track: JF03 · Applied AI, RAG &amp; Data Science</span>
+      </div>
+      <h2><span class="rank-num">12.</span> Energy</h2>
+    </div>
+    <div class="card-proof">
+      <span class="meta-label">Lead Proof Repo</span>
+      <a class="repo-pill" href="https://github.com/mehtama1234/ai-platform-mesh" target="_blank" rel="noopener noreferrer">ai-platform-mesh ↗</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-lbl">Audited F1000</span>
+      <span class="stat-val">139</span>
+      <span class="stat-sub">100% receipts</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Hiring Enterprises</span>
+      <span class="stat-val">14</span>
+      <span class="stat-sub">10.1% hiring rate</span>
+    </div>
+    <div class="stat-box stat-rust">
+      <span class="stat-lbl">AI Postings</span>
+      <span class="stat-val">23</span>
+      <span class="stat-sub">0.17 / company</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Full JDs Parsed</span>
+      <span class="stat-val">22</span>
+      <span class="stat-sub">95.7% coverage</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Median Base (USD)</span>
+      <span class="stat-val metric-rust">$130,000</span>
+      <span class="stat-sub">8 disclosed bands</span>
+    </div>
+  </div>
+
+  <div class="bars-grid" aria-label="Sector signal bars">
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>AI Posting Volume (vs. #1 Sector)</span>
+        <span class="bar-num">23 roles</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust" style="width: 6.0%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Enterprise Hiring Rate (14/139)</span>
+        <span class="bar-num">10.1%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-ink" style="width: 10.1%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Disclosed Base Midpoint</span>
+        <span class="bar-num">$130k</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust-soft" style="width: 67.1%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprises-block">
+    <span class="meta-label">Top Hiring Enterprises</span>
+    <ul class="co-list"><li class="co-pill"><span class="co-name">Helmerich &amp; Payne</span><span class="co-meta">#655 · 4</span></li><li class="co-pill"><span class="co-name">National Oilwell Varco</span><span class="co-meta">#127 · 3</span></li><li class="co-pill"><span class="co-name">Xcel Energy</span><span class="co-meta">#255 · 3</span></li><li class="co-pill"><span class="co-name">EOG Resources</span><span class="co-meta">#167 · 2</span></li><li class="co-pill"><span class="co-name">NRG Energy</span><span class="co-meta">#196 · 2</span></li></ul>
+  </div>
+
+  <div class="taxonomy-grid">
+    <div class="tax-col">
+      <span class="meta-label">Top Cloud &amp; AI Stacks</span>
+      <div class="chip-row"><span class="chip">RAG / Vector Search</span><span class="chip">Azure / Azure OpenAI</span><span class="chip">LangChain / LangGraph / MCP</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Legacy &amp; ERP Systems</span>
+      <div class="chip-row"><span class="chip">Kafka / Spark / Airflow</span><span class="chip">SAP / S4HANA</span><span class="chip">Salesforce</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Compliance Mandates</span>
+      <div class="chip-row"><span class="chip">GDPR / CCPA / Privacy</span></div>
+    </div>
+  </div>
+</article>
+
+<article
+  class="sector-card"
+  data-tier="High Signal"
+  data-sector="Telecommunications"
+  data-postings="20"
+  data-median="-1"
+  data-hiring-rate="11.80"
+  data-search="telecommunications high signal jf03 · applied ai, rag &amp; data science inferlens-bench equinix verizon gcp / vertex ai langchain / langgraph / mcp kubernetes / docker salesforce kafka / spark / airflow soc 2 / iso 27001 nist ai rmf gdpr / ccpa / privacy"
+>
+  <header class="card-head">
+    <div class="card-title-wrap">
+      <div class="card-eyebrow">
+        <span class="tier-badge tier-high">High Signal</span>
+        <span class="sep">·</span>
+        <span class="fam-text">Lead Track: JF03 · Applied AI, RAG &amp; Data Science</span>
+      </div>
+      <h2><span class="rank-num">13.</span> Telecommunications</h2>
+    </div>
+    <div class="card-proof">
+      <span class="meta-label">Lead Proof Repo</span>
+      <a class="repo-pill" href="https://github.com/mehtama1234/inferlens-bench" target="_blank" rel="noopener noreferrer">inferlens-bench ↗</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-lbl">Audited F1000</span>
+      <span class="stat-val">17</span>
+      <span class="stat-sub">100% receipts</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Hiring Enterprises</span>
+      <span class="stat-val">2</span>
+      <span class="stat-sub">11.8% hiring rate</span>
+    </div>
+    <div class="stat-box stat-rust">
+      <span class="stat-lbl">AI Postings</span>
+      <span class="stat-val">20</span>
+      <span class="stat-sub">1.18 / company</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Full JDs Parsed</span>
+      <span class="stat-val">20</span>
+      <span class="stat-sub">100.0% coverage</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Median Base (USD)</span>
+      <span class="stat-val metric-muted">Not disclosed</span>
+      <span class="stat-sub">0 disclosed bands</span>
+    </div>
+  </div>
+
+  <div class="bars-grid" aria-label="Sector signal bars">
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>AI Posting Volume (vs. #1 Sector)</span>
+        <span class="bar-num">20 roles</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust" style="width: 5.2%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Enterprise Hiring Rate (2/17)</span>
+        <span class="bar-num">11.8%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-ink" style="width: 11.8%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Disclosed Base Midpoint</span>
+        <span class="bar-num">—</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust-soft" style="width: 0.0%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprises-block">
+    <span class="meta-label">Top Hiring Enterprises</span>
+    <ul class="co-list"><li class="co-pill"><span class="co-name">Equinix</span><span class="co-meta">#884 · 12</span></li><li class="co-pill"><span class="co-name">Verizon</span><span class="co-meta">#15 · 8</span></li></ul>
+  </div>
+
+  <div class="taxonomy-grid">
+    <div class="tax-col">
+      <span class="meta-label">Top Cloud &amp; AI Stacks</span>
+      <div class="chip-row"><span class="chip">GCP / Vertex AI</span><span class="chip">LangChain / LangGraph / MCP</span><span class="chip">Kubernetes / Docker</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Legacy &amp; ERP Systems</span>
+      <div class="chip-row"><span class="chip">Salesforce</span><span class="chip">Kafka / Spark / Airflow</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Compliance Mandates</span>
+      <div class="chip-row"><span class="chip">SOC 2 / ISO 27001</span><span class="chip">NIST AI RMF</span><span class="chip">GDPR / CCPA / Privacy</span></div>
+    </div>
+  </div>
+</article>
+
+<article
+  class="sector-card"
+  data-tier="High Signal"
+  data-sector="Chemicals"
+  data-postings="14"
+  data-median="-1"
+  data-hiring-rate="8.80"
+  data-search="chemicals high signal jf03 · applied ai, rag &amp; data science trustplane-firewall monsanto air products &amp; chemicals praxair aws / bedrock azure / azure openai gcp / vertex ai sap / s4hana sharepoint / m365 fda / 21 cfr part 11 / gxp eu ai act gdpr / ccpa / privacy"
+>
+  <header class="card-head">
+    <div class="card-title-wrap">
+      <div class="card-eyebrow">
+        <span class="tier-badge tier-high">High Signal</span>
+        <span class="sep">·</span>
+        <span class="fam-text">Lead Track: JF03 · Applied AI, RAG &amp; Data Science</span>
+      </div>
+      <h2><span class="rank-num">14.</span> Chemicals</h2>
+    </div>
+    <div class="card-proof">
+      <span class="meta-label">Lead Proof Repo</span>
+      <a class="repo-pill" href="https://github.com/mehtama1234/trustplane-firewall" target="_blank" rel="noopener noreferrer">trustplane-firewall ↗</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-lbl">Audited F1000</span>
+      <span class="stat-val">34</span>
+      <span class="stat-sub">100% receipts</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Hiring Enterprises</span>
+      <span class="stat-val">3</span>
+      <span class="stat-sub">8.8% hiring rate</span>
+    </div>
+    <div class="stat-box stat-rust">
+      <span class="stat-lbl">AI Postings</span>
+      <span class="stat-val">14</span>
+      <span class="stat-sub">0.41 / company</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Full JDs Parsed</span>
+      <span class="stat-val">14</span>
+      <span class="stat-sub">100.0% coverage</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Median Base (USD)</span>
+      <span class="stat-val metric-muted">Not disclosed</span>
+      <span class="stat-sub">0 disclosed bands</span>
+    </div>
+  </div>
+
+  <div class="bars-grid" aria-label="Sector signal bars">
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>AI Posting Volume (vs. #1 Sector)</span>
+        <span class="bar-num">14 roles</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust" style="width: 3.7%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Enterprise Hiring Rate (3/34)</span>
+        <span class="bar-num">8.8%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-ink" style="width: 8.8%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Disclosed Base Midpoint</span>
+        <span class="bar-num">—</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust-soft" style="width: 0.0%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprises-block">
+    <span class="meta-label">Top Hiring Enterprises</span>
+    <ul class="co-list"><li class="co-pill"><span class="co-name">Monsanto</span><span class="co-meta">#197 · 11</span></li><li class="co-pill"><span class="co-name">Air Products &amp; Chemicals</span><span class="co-meta">#284 · 2</span></li><li class="co-pill"><span class="co-name">Praxair</span><span class="co-meta">#249 · 1</span></li></ul>
+  </div>
+
+  <div class="taxonomy-grid">
+    <div class="tax-col">
+      <span class="meta-label">Top Cloud &amp; AI Stacks</span>
+      <div class="chip-row"><span class="chip">AWS / Bedrock</span><span class="chip">Azure / Azure OpenAI</span><span class="chip">GCP / Vertex AI</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Legacy &amp; ERP Systems</span>
+      <div class="chip-row"><span class="chip">SAP / S4HANA</span><span class="chip">SharePoint / M365</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Compliance Mandates</span>
+      <div class="chip-row"><span class="chip">FDA / 21 CFR Part 11 / GxP</span><span class="chip">EU AI Act</span><span class="chip">GDPR / CCPA / Privacy</span></div>
+    </div>
+  </div>
+</article>
+
+<article
+  class="sector-card"
+  data-tier="High Signal"
+  data-sector="Apparel"
+  data-postings="13"
+  data-median="168750"
+  data-hiring-rate="26.70"
+  data-search="apparel high signal jf03 · applied ai, rag &amp; data science ai-platform-mesh nike skechers u.s.a. ralph lauren levi strauss aws / bedrock databricks kubernetes / docker kafka / spark / airflow sap / s4hana servicenow gdpr / ccpa / privacy soc 2 / iso 27001 nist ai rmf"
+>
+  <header class="card-head">
+    <div class="card-title-wrap">
+      <div class="card-eyebrow">
+        <span class="tier-badge tier-high">High Signal</span>
+        <span class="sep">·</span>
+        <span class="fam-text">Lead Track: JF03 · Applied AI, RAG &amp; Data Science</span>
+      </div>
+      <h2><span class="rank-num">15.</span> Apparel</h2>
+    </div>
+    <div class="card-proof">
+      <span class="meta-label">Lead Proof Repo</span>
+      <a class="repo-pill" href="https://github.com/mehtama1234/ai-platform-mesh" target="_blank" rel="noopener noreferrer">ai-platform-mesh ↗</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-lbl">Audited F1000</span>
+      <span class="stat-val">15</span>
+      <span class="stat-sub">100% receipts</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Hiring Enterprises</span>
+      <span class="stat-val">4</span>
+      <span class="stat-sub">26.7% hiring rate</span>
+    </div>
+    <div class="stat-box stat-rust">
+      <span class="stat-lbl">AI Postings</span>
+      <span class="stat-val">13</span>
+      <span class="stat-sub">0.87 / company</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Full JDs Parsed</span>
+      <span class="stat-val">13</span>
+      <span class="stat-sub">100.0% coverage</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Median Base (USD)</span>
+      <span class="stat-val metric-rust">$168,750</span>
+      <span class="stat-sub">2 disclosed bands</span>
+    </div>
+  </div>
+
+  <div class="bars-grid" aria-label="Sector signal bars">
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>AI Posting Volume (vs. #1 Sector)</span>
+        <span class="bar-num">13 roles</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust" style="width: 3.4%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Enterprise Hiring Rate (4/15)</span>
+        <span class="bar-num">26.7%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-ink" style="width: 26.7%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Disclosed Base Midpoint</span>
+        <span class="bar-num">$169k</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust-soft" style="width: 87.1%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprises-block">
+    <span class="meta-label">Top Hiring Enterprises</span>
+    <ul class="co-list"><li class="co-pill"><span class="co-name">Nike</span><span class="co-meta">#106 · 9</span></li><li class="co-pill"><span class="co-name">Skechers U.S.A.</span><span class="co-meta">#900 · 2</span></li><li class="co-pill"><span class="co-name">Ralph Lauren</span><span class="co-meta">#374 · 1</span></li><li class="co-pill"><span class="co-name">Levi Strauss</span><span class="co-meta">#541 · 1</span></li></ul>
+  </div>
+
+  <div class="taxonomy-grid">
+    <div class="tax-col">
+      <span class="meta-label">Top Cloud &amp; AI Stacks</span>
+      <div class="chip-row"><span class="chip">AWS / Bedrock</span><span class="chip">Databricks</span><span class="chip">Kubernetes / Docker</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Legacy &amp; ERP Systems</span>
+      <div class="chip-row"><span class="chip">Kafka / Spark / Airflow</span><span class="chip">SAP / S4HANA</span><span class="chip">ServiceNow</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Compliance Mandates</span>
+      <div class="chip-row"><span class="chip">GDPR / CCPA / Privacy</span><span class="chip">SOC 2 / ISO 27001</span><span class="chip">NIST AI RMF</span></div>
+    </div>
+  </div>
+</article>
+
+<article
+  class="sector-card"
+  data-tier="High Signal"
+  data-sector="Transportation"
+  data-postings="11"
+  data-median="161850"
+  data-hiring-rate="20.60"
+  data-search="transportation high signal jf03 · applied ai, rag &amp; data science ai-platform-mesh american airlines group delta air lines alaska air group ups ryder system azure / azure openai databricks aws / bedrock sharepoint / m365 kafka / spark / airflow soc 2 / iso 27001 nist ai rmf gdpr / ccpa / privacy"
+>
+  <header class="card-head">
+    <div class="card-title-wrap">
+      <div class="card-eyebrow">
+        <span class="tier-badge tier-high">High Signal</span>
+        <span class="sep">·</span>
+        <span class="fam-text">Lead Track: JF03 · Applied AI, RAG &amp; Data Science</span>
+      </div>
+      <h2><span class="rank-num">16.</span> Transportation</h2>
+    </div>
+    <div class="card-proof">
+      <span class="meta-label">Lead Proof Repo</span>
+      <a class="repo-pill" href="https://github.com/mehtama1234/ai-platform-mesh" target="_blank" rel="noopener noreferrer">ai-platform-mesh ↗</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-lbl">Audited F1000</span>
+      <span class="stat-val">34</span>
+      <span class="stat-sub">100% receipts</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Hiring Enterprises</span>
+      <span class="stat-val">7</span>
+      <span class="stat-sub">20.6% hiring rate</span>
+    </div>
+    <div class="stat-box stat-rust">
+      <span class="stat-lbl">AI Postings</span>
+      <span class="stat-val">11</span>
+      <span class="stat-sub">0.32 / company</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Full JDs Parsed</span>
+      <span class="stat-val">11</span>
+      <span class="stat-sub">100.0% coverage</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Median Base (USD)</span>
+      <span class="stat-val metric-rust">$161,850</span>
+      <span class="stat-sub">2 disclosed bands</span>
+    </div>
+  </div>
+
+  <div class="bars-grid" aria-label="Sector signal bars">
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>AI Posting Volume (vs. #1 Sector)</span>
+        <span class="bar-num">11 roles</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust" style="width: 2.9%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Enterprise Hiring Rate (7/34)</span>
+        <span class="bar-num">20.6%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-ink" style="width: 20.6%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Disclosed Base Midpoint</span>
+        <span class="bar-num">$162k</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust-soft" style="width: 83.5%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprises-block">
+    <span class="meta-label">Top Hiring Enterprises</span>
+    <ul class="co-list"><li class="co-pill"><span class="co-name">American Airlines Group</span><span class="co-meta">#70 · 3</span></li><li class="co-pill"><span class="co-name">Delta Air Lines</span><span class="co-meta">#73 · 2</span></li><li class="co-pill"><span class="co-name">Alaska Air Group</span><span class="co-meta">#484 · 2</span></li><li class="co-pill"><span class="co-name">UPS</span><span class="co-meta">#47 · 1</span></li><li class="co-pill"><span class="co-name">Ryder System</span><span class="co-meta">#407 · 1</span></li></ul>
+  </div>
+
+  <div class="taxonomy-grid">
+    <div class="tax-col">
+      <span class="meta-label">Top Cloud &amp; AI Stacks</span>
+      <div class="chip-row"><span class="chip">Azure / Azure OpenAI</span><span class="chip">Databricks</span><span class="chip">AWS / Bedrock</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Legacy &amp; ERP Systems</span>
+      <div class="chip-row"><span class="chip">SharePoint / M365</span><span class="chip">Kafka / Spark / Airflow</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Compliance Mandates</span>
+      <div class="chip-row"><span class="chip">SOC 2 / ISO 27001</span><span class="chip">NIST AI RMF</span><span class="chip">GDPR / CCPA / Privacy</span></div>
+    </div>
+  </div>
+</article>
+
+<article
+  class="sector-card"
+  data-tier="High Signal"
+  data-sector="Hotels, Resturants &amp; Leisure"
+  data-postings="10"
+  data-median="140325"
+  data-hiring-rate="31.80"
+  data-search="hotels, resturants &amp; leisure high signal jf03 · applied ai, rag &amp; data science ai-platform-mesh starbucks hyatt hotels marriott international hilton worldwide holdings mgm resorts international azure / azure openai langchain / langgraph / mcp aws / bedrock kafka / spark / airflow sharepoint / m365 nist ai rmf pci-dss / sox"
+>
+  <header class="card-head">
+    <div class="card-title-wrap">
+      <div class="card-eyebrow">
+        <span class="tier-badge tier-high">High Signal</span>
+        <span class="sep">·</span>
+        <span class="fam-text">Lead Track: JF03 · Applied AI, RAG &amp; Data Science</span>
+      </div>
+      <h2><span class="rank-num">17.</span> Hotels, Resturants &amp; Leisure</h2>
+    </div>
+    <div class="card-proof">
+      <span class="meta-label">Lead Proof Repo</span>
+      <a class="repo-pill" href="https://github.com/mehtama1234/ai-platform-mesh" target="_blank" rel="noopener noreferrer">ai-platform-mesh ↗</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-lbl">Audited F1000</span>
+      <span class="stat-val">22</span>
+      <span class="stat-sub">100% receipts</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Hiring Enterprises</span>
+      <span class="stat-val">7</span>
+      <span class="stat-sub">31.8% hiring rate</span>
+    </div>
+    <div class="stat-box stat-rust">
+      <span class="stat-lbl">AI Postings</span>
+      <span class="stat-val">10</span>
+      <span class="stat-sub">0.45 / company</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Full JDs Parsed</span>
+      <span class="stat-val">8</span>
+      <span class="stat-sub">80.0% coverage</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Median Base (USD)</span>
+      <span class="stat-val metric-rust">$140,325</span>
+      <span class="stat-sub">2 disclosed bands</span>
+    </div>
+  </div>
+
+  <div class="bars-grid" aria-label="Sector signal bars">
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>AI Posting Volume (vs. #1 Sector)</span>
+        <span class="bar-num">10 roles</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust" style="width: 2.6%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Enterprise Hiring Rate (7/22)</span>
+        <span class="bar-num">31.8%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-ink" style="width: 31.8%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Disclosed Base Midpoint</span>
+        <span class="bar-num">$140k</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust-soft" style="width: 72.4%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprises-block">
+    <span class="meta-label">Top Hiring Enterprises</span>
+    <ul class="co-list"><li class="co-pill"><span class="co-name">Starbucks</span><span class="co-meta">#187 · 3</span></li><li class="co-pill"><span class="co-name">Hyatt Hotels</span><span class="co-meta">#583 · 2</span></li><li class="co-pill"><span class="co-name">Marriott International</span><span class="co-meta">#221 · 1</span></li><li class="co-pill"><span class="co-name">Hilton Worldwide Holdings</span><span class="co-meta">#280 · 1</span></li><li class="co-pill"><span class="co-name">MGM Resorts International</span><span class="co-meta">#289 · 1</span></li></ul>
+  </div>
+
+  <div class="taxonomy-grid">
+    <div class="tax-col">
+      <span class="meta-label">Top Cloud &amp; AI Stacks</span>
+      <div class="chip-row"><span class="chip">Azure / Azure OpenAI</span><span class="chip">LangChain / LangGraph / MCP</span><span class="chip">AWS / Bedrock</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Legacy &amp; ERP Systems</span>
+      <div class="chip-row"><span class="chip">Kafka / Spark / Airflow</span><span class="chip">SharePoint / M365</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Compliance Mandates</span>
+      <div class="chip-row"><span class="chip">NIST AI RMF</span><span class="chip">PCI-DSS / SOX</span></div>
+    </div>
+  </div>
+</article>
+
+<article
+  class="sector-card"
+  data-tier="Emerging"
+  data-sector="Media"
+  data-postings="7"
+  data-median="140000"
+  data-hiring-rate="20.00"
+  data-search="media emerging jf03 · applied ai, rag &amp; data science dataforge-align warner music group live nation entertainment walt disney regal entertainment group databricks pytorch kubernetes / docker  "
+>
+  <header class="card-head">
+    <div class="card-title-wrap">
+      <div class="card-eyebrow">
+        <span class="tier-badge tier-emerging">Emerging</span>
+        <span class="sep">·</span>
+        <span class="fam-text">Lead Track: JF03 · Applied AI, RAG &amp; Data Science</span>
+      </div>
+      <h2><span class="rank-num">18.</span> Media</h2>
+    </div>
+    <div class="card-proof">
+      <span class="meta-label">Lead Proof Repo</span>
+      <a class="repo-pill" href="https://github.com/mehtama1234/dataforge-align" target="_blank" rel="noopener noreferrer">dataforge-align ↗</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-lbl">Audited F1000</span>
+      <span class="stat-val">20</span>
+      <span class="stat-sub">100% receipts</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Hiring Enterprises</span>
+      <span class="stat-val">4</span>
+      <span class="stat-sub">20.0% hiring rate</span>
+    </div>
+    <div class="stat-box stat-rust">
+      <span class="stat-lbl">AI Postings</span>
+      <span class="stat-val">7</span>
+      <span class="stat-sub">0.35 / company</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Full JDs Parsed</span>
+      <span class="stat-val">7</span>
+      <span class="stat-sub">100.0% coverage</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Median Base (USD)</span>
+      <span class="stat-val metric-rust">$140,000</span>
+      <span class="stat-sub">2 disclosed bands</span>
+    </div>
+  </div>
+
+  <div class="bars-grid" aria-label="Sector signal bars">
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>AI Posting Volume (vs. #1 Sector)</span>
+        <span class="bar-num">7 roles</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust" style="width: 1.8%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Enterprise Hiring Rate (4/20)</span>
+        <span class="bar-num">20.0%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-ink" style="width: 20.0%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Disclosed Base Midpoint</span>
+        <span class="bar-num">$140k</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust-soft" style="width: 72.3%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprises-block">
+    <span class="meta-label">Top Hiring Enterprises</span>
+    <ul class="co-list"><li class="co-pill"><span class="co-name">Warner Music Group</span><span class="co-meta">#749 · 3</span></li><li class="co-pill"><span class="co-name">Live Nation Entertainment</span><span class="co-meta">#392 · 2</span></li><li class="co-pill"><span class="co-name">Walt Disney</span><span class="co-meta">#57 · 1</span></li><li class="co-pill"><span class="co-name">Regal Entertainment Group</span><span class="co-meta">#757 · 1</span></li></ul>
+  </div>
+
+  <div class="taxonomy-grid">
+    <div class="tax-col">
+      <span class="meta-label">Top Cloud &amp; AI Stacks</span>
+      <div class="chip-row"><span class="chip">Databricks</span><span class="chip">PyTorch</span><span class="chip">Kubernetes / Docker</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Legacy &amp; ERP Systems</span>
+      <div class="chip-row"><span class="chip chip-muted">No legacy ERP cited</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Compliance Mandates</span>
+      <div class="chip-row"><span class="chip chip-muted">No mandate cited in JDs</span></div>
+    </div>
+  </div>
+</article>
+
+<article
+  class="sector-card"
+  data-tier="Emerging"
+  data-sector="Engineering &amp; Construction"
+  data-postings="7"
+  data-median="-1"
+  data-hiring-rate="12.50"
+  data-search="engineering &amp; construction emerging jf03 · applied ai, rag &amp; data science ai-platform-mesh d.r. horton jacobs engineering group aecom azure / azure openai databricks snowflake sharepoint / m365 scada / plc / ot "
+>
+  <header class="card-head">
+    <div class="card-title-wrap">
+      <div class="card-eyebrow">
+        <span class="tier-badge tier-emerging">Emerging</span>
+        <span class="sep">·</span>
+        <span class="fam-text">Lead Track: JF03 · Applied AI, RAG &amp; Data Science</span>
+      </div>
+      <h2><span class="rank-num">19.</span> Engineering &amp; Construction</h2>
+    </div>
+    <div class="card-proof">
+      <span class="meta-label">Lead Proof Repo</span>
+      <a class="repo-pill" href="https://github.com/mehtama1234/ai-platform-mesh" target="_blank" rel="noopener noreferrer">ai-platform-mesh ↗</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-lbl">Audited F1000</span>
+      <span class="stat-val">24</span>
+      <span class="stat-sub">100% receipts</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Hiring Enterprises</span>
+      <span class="stat-val">3</span>
+      <span class="stat-sub">12.5% hiring rate</span>
+    </div>
+    <div class="stat-box stat-rust">
+      <span class="stat-lbl">AI Postings</span>
+      <span class="stat-val">7</span>
+      <span class="stat-sub">0.29 / company</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Full JDs Parsed</span>
+      <span class="stat-val">7</span>
+      <span class="stat-sub">100.0% coverage</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Median Base (USD)</span>
+      <span class="stat-val metric-muted">Not disclosed</span>
+      <span class="stat-sub">0 disclosed bands</span>
+    </div>
+  </div>
+
+  <div class="bars-grid" aria-label="Sector signal bars">
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>AI Posting Volume (vs. #1 Sector)</span>
+        <span class="bar-num">7 roles</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust" style="width: 1.8%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Enterprise Hiring Rate (3/24)</span>
+        <span class="bar-num">12.5%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-ink" style="width: 12.5%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Disclosed Base Midpoint</span>
+        <span class="bar-num">—</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust-soft" style="width: 0.0%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprises-block">
+    <span class="meta-label">Top Hiring Enterprises</span>
+    <ul class="co-list"><li class="co-pill"><span class="co-name">D.R. Horton</span><span class="co-meta">#354 · 5</span></li><li class="co-pill"><span class="co-name">Jacobs Engineering Group</span><span class="co-meta">#239 · 1</span></li><li class="co-pill"><span class="co-name">AECOM</span><span class="co-meta">#343 · 1</span></li></ul>
+  </div>
+
+  <div class="taxonomy-grid">
+    <div class="tax-col">
+      <span class="meta-label">Top Cloud &amp; AI Stacks</span>
+      <div class="chip-row"><span class="chip">Azure / Azure OpenAI</span><span class="chip">Databricks</span><span class="chip">Snowflake</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Legacy &amp; ERP Systems</span>
+      <div class="chip-row"><span class="chip">SharePoint / M365</span><span class="chip">SCADA / PLC / OT</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Compliance Mandates</span>
+      <div class="chip-row"><span class="chip chip-muted">No mandate cited in JDs</span></div>
+    </div>
+  </div>
+</article>
+
+<article
+  class="sector-card"
+  data-tier="Emerging"
+  data-sector="Food &amp; Drug Stores"
+  data-postings="7"
+  data-median="-1"
+  data-hiring-rate="12.50"
+  data-search="food &amp; drug stores emerging jf03 · applied ai, rag &amp; data science clinical-audit-workbench cvs health publix super markets azure / azure openai databricks rag / vector search servicenow epic / hl7 / fhir kafka / spark / airflow gdpr / ccpa / privacy"
+>
+  <header class="card-head">
+    <div class="card-title-wrap">
+      <div class="card-eyebrow">
+        <span class="tier-badge tier-emerging">Emerging</span>
+        <span class="sep">·</span>
+        <span class="fam-text">Lead Track: JF03 · Applied AI, RAG &amp; Data Science</span>
+      </div>
+      <h2><span class="rank-num">20.</span> Food &amp; Drug Stores</h2>
+    </div>
+    <div class="card-proof">
+      <span class="meta-label">Lead Proof Repo</span>
+      <a class="repo-pill" href="https://github.com/mehtama1234/clinical-audit-workbench" target="_blank" rel="noopener noreferrer">clinical-audit-workbench ↗</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-lbl">Audited F1000</span>
+      <span class="stat-val">16</span>
+      <span class="stat-sub">100% receipts</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Hiring Enterprises</span>
+      <span class="stat-val">2</span>
+      <span class="stat-sub">12.5% hiring rate</span>
+    </div>
+    <div class="stat-box stat-rust">
+      <span class="stat-lbl">AI Postings</span>
+      <span class="stat-val">7</span>
+      <span class="stat-sub">0.44 / company</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Full JDs Parsed</span>
+      <span class="stat-val">7</span>
+      <span class="stat-sub">100.0% coverage</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Median Base (USD)</span>
+      <span class="stat-val metric-muted">Not disclosed</span>
+      <span class="stat-sub">0 disclosed bands</span>
+    </div>
+  </div>
+
+  <div class="bars-grid" aria-label="Sector signal bars">
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>AI Posting Volume (vs. #1 Sector)</span>
+        <span class="bar-num">7 roles</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust" style="width: 1.8%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Enterprise Hiring Rate (2/16)</span>
+        <span class="bar-num">12.5%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-ink" style="width: 12.5%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Disclosed Base Midpoint</span>
+        <span class="bar-num">—</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust-soft" style="width: 0.0%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprises-block">
+    <span class="meta-label">Top Hiring Enterprises</span>
+    <ul class="co-list"><li class="co-pill"><span class="co-name">CVS Health</span><span class="co-meta">#10 · 5</span></li><li class="co-pill"><span class="co-name">Publix Super Markets</span><span class="co-meta">#101 · 2</span></li></ul>
+  </div>
+
+  <div class="taxonomy-grid">
+    <div class="tax-col">
+      <span class="meta-label">Top Cloud &amp; AI Stacks</span>
+      <div class="chip-row"><span class="chip">Azure / Azure OpenAI</span><span class="chip">Databricks</span><span class="chip">RAG / Vector Search</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Legacy &amp; ERP Systems</span>
+      <div class="chip-row"><span class="chip">ServiceNow</span><span class="chip">Epic / HL7 / FHIR</span><span class="chip">Kafka / Spark / Airflow</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Compliance Mandates</span>
+      <div class="chip-row"><span class="chip">GDPR / CCPA / Privacy</span></div>
+    </div>
+  </div>
+</article>
+
+<article
+  class="sector-card"
+  data-tier="Emerging"
+  data-sector="Materials"
+  data-postings="6"
+  data-median="146956"
+  data-hiring-rate="14.60"
+  data-search="materials emerging jf03 · applied ai, rag &amp; data science ai-platform-mesh sealed air owens corning graphic packaging holding ryerson holding martin marietta materials langchain / langgraph / mcp aws / bedrock openai / gpt salesforce sap / s4hana servicenow nist ai rmf gdpr / ccpa / privacy"
+>
+  <header class="card-head">
+    <div class="card-title-wrap">
+      <div class="card-eyebrow">
+        <span class="tier-badge tier-emerging">Emerging</span>
+        <span class="sep">·</span>
+        <span class="fam-text">Lead Track: JF03 · Applied AI, RAG &amp; Data Science</span>
+      </div>
+      <h2><span class="rank-num">21.</span> Materials</h2>
+    </div>
+    <div class="card-proof">
+      <span class="meta-label">Lead Proof Repo</span>
+      <a class="repo-pill" href="https://github.com/mehtama1234/ai-platform-mesh" target="_blank" rel="noopener noreferrer">ai-platform-mesh ↗</a>
+    </div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-lbl">Audited F1000</span>
+      <span class="stat-val">41</span>
+      <span class="stat-sub">100% receipts</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Hiring Enterprises</span>
+      <span class="stat-val">6</span>
+      <span class="stat-sub">14.6% hiring rate</span>
+    </div>
+    <div class="stat-box stat-rust">
+      <span class="stat-lbl">AI Postings</span>
+      <span class="stat-val">6</span>
+      <span class="stat-sub">0.15 / company</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Full JDs Parsed</span>
+      <span class="stat-val">6</span>
+      <span class="stat-sub">100.0% coverage</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-lbl">Median Base (USD)</span>
+      <span class="stat-val metric-rust">$146,956</span>
+      <span class="stat-sub">2 disclosed bands</span>
+    </div>
+  </div>
+
+  <div class="bars-grid" aria-label="Sector signal bars">
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>AI Posting Volume (vs. #1 Sector)</span>
+        <span class="bar-num">6 roles</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust" style="width: 1.6%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Enterprise Hiring Rate (6/41)</span>
+        <span class="bar-num">14.6%</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-ink" style="width: 14.6%;"></div>
+      </div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-head">
+        <span>Disclosed Base Midpoint</span>
+        <span class="bar-num">$147k</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill bar-rust-soft" style="width: 75.8%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="enterprises-block">
+    <span class="meta-label">Top Hiring Enterprises</span>
+    <ul class="co-list"><li class="co-pill"><span class="co-name">Sealed Air</span><span class="co-meta">#366 · 1</span></li><li class="co-pill"><span class="co-name">Owens Corning</span><span class="co-meta">#498 · 1</span></li><li class="co-pill"><span class="co-name">Graphic Packaging Holding</span><span class="co-meta">#599 · 1</span></li><li class="co-pill"><span class="co-name">Ryerson Holding</span><span class="co-meta">#666 · 1</span></li><li class="co-pill"><span class="co-name">Martin Marietta Materials</span><span class="co-meta">#764 · 1</span></li></ul>
+  </div>
+
+  <div class="taxonomy-grid">
+    <div class="tax-col">
+      <span class="meta-label">Top Cloud &amp; AI Stacks</span>
+      <div class="chip-row"><span class="chip">LangChain / LangGraph / MCP</span><span class="chip">AWS / Bedrock</span><span class="chip">OpenAI / GPT</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Legacy &amp; ERP Systems</span>
+      <div class="chip-row"><span class="chip">Salesforce</span><span class="chip">SAP / S4HANA</span><span class="chip">ServiceNow</span></div>
+    </div>
+    <div class="tax-col">
+      <span class="meta-label">Top Compliance Mandates</span>
+      <div class="chip-row"><span class="chip">NIST AI RMF</span><span class="chip">GDPR / CCPA / Privacy</span></div>
+    </div>
+  </div>
+</article>
+  </section>
+
+  <div id="empty-state" class="empty-state">
+    No Fortune 1000 sectors match the active Signal Tier filter and search query.
+  </div>
+
+  <footer class="boundary-footer">
+    <h2>What This Does Not Show</h2>
+    <ul>
+      <li><strong>Total compensation equity &amp; bonus:</strong> Disclosed median base figures reflect base-salary midpoints stated in public job descriptions only (307 of 1,203 postings across 17 of 21 sectors). Sectors with small sample sizes (e.g., 2 disclosed bands) or 0 disclosed bands are labeled explicitly rather than imputed; RSUs, annual bonuses, and sign-on awards are excluded.</li>
+      <li><strong>Internal transfers &amp; unadvertised roles:</strong> Counts reflect externally advertised AI requisitions captured on 2027-01-02, not confidential internal mobility, executive search mandates, or agency-only placements.</li>
+      <li><strong>Company-wide AI maturity:</strong> A low public AI posting count in an Emerging sector reflects public hiring volume at snapshot time, not absence of internal ML teams, vendor-delivered AI, or third-party consulting engagements.</li>
+      <li><strong>Private or WAF-gated portals:</strong> Enterprises operating behind strict anti-bot gates or non-public career portals are recorded transparently in the SQLite audit ledger without bypass attempts.</li>
+    </ul>
+    <p class="colophon">
+      Signal Desk · Zero-CDN Static Build · Generated deterministically from <code>data/sector_scorecard.json</code> and <code>data/fortune1000_jobs.sqlite</code> ·
+      <a href="https://github.com/mehtama1234/fortune-1000-ai-jobs" target="_blank" rel="noopener noreferrer">mehtama1234/fortune-1000-ai-jobs ↗</a>
+    </p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var activeTier = "ALL";
+  var searchInput = document.getElementById("search-input");
+  var sortSelect = document.getElementById("sort-select");
+  var resultCount = document.getElementById("result-count");
+  var emptyState = document.getElementById("empty-state");
+  var grid = document.getElementById("sectors-grid");
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".sector-card"));
+  var pills = Array.prototype.slice.call(document.querySelectorAll(".filter-pill"));
+  var total = cards.length;
+
+  function numAttr(el, name) {
+    var v = parseFloat(el.getAttribute(name));
+    return isNaN(v) ? -1 : v;
+  }
+
+  function sortCards() {
+    var mode = sortSelect.value || "postings";
+    cards.sort(function (a, b) {
+      var diff = 0;
+      if (mode === "median") {
+        diff = numAttr(b, "data-median") - numAttr(a, "data-median");
+        if (diff === 0) diff = numAttr(b, "data-postings") - numAttr(a, "data-postings");
+      } else if (mode === "hiring_rate") {
+        diff = numAttr(b, "data-hiring-rate") - numAttr(a, "data-hiring-rate");
+        if (diff === 0) diff = numAttr(b, "data-postings") - numAttr(a, "data-postings");
+      } else {
+        diff = numAttr(b, "data-postings") - numAttr(a, "data-postings");
+      }
+      if (diff !== 0) return diff;
+      var sa = a.getAttribute("data-sector") || "";
+      var sb = b.getAttribute("data-sector") || "";
+      return sa.localeCompare(sb);
+    });
+
+    var frag = document.createDocumentFragment();
+    cards.forEach(function (card, idx) {
+      var rankEl = card.querySelector(".rank-num");
+      if (rankEl) {
+        var n = idx + 1;
+        rankEl.textContent = (n < 10 ? "0" : "") + n + ".";
+      }
+      frag.appendChild(card);
+    });
+    grid.appendChild(frag);
+  }
+
+  function applyFilters() {
+    var q = (searchInput.value || "").trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function (card) {
+      var tier = card.getAttribute("data-tier") || "";
+      var hay = card.getAttribute("data-search") || "";
+      var matchTier = activeTier === "ALL" || tier === activeTier;
+      var matchQuery = !q || hay.indexOf(q) !== -1;
+      if (matchTier && matchQuery) {
+        card.classList.remove("hidden");
+        visible += 1;
+      } else {
+        card.classList.add("hidden");
+      }
+    });
+    resultCount.textContent = "Showing " + visible + " of " + total + " sectors";
+    emptyState.style.display = visible === 0 ? "block" : "none";
+  }
+
+  pills.forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      activeTier = pill.getAttribute("data-tier") || "ALL";
+      pills.forEach(function (p) { p.classList.remove("active"); });
+      pill.classList.add("active");
+      applyFilters();
+    });
+  });
+
+  searchInput.addEventListener("input", applyFilters);
+  sortSelect.addEventListener("change", function () {
+    sortCards();
+    applyFilters();
+  });
+})();
+</script>
+</body>
+</html>
