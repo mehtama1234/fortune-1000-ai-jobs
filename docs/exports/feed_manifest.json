@@ -1,7 +1,7 @@
 {
   "schema": "fortune1000.feeds.v1",
-  "generated_at_utc": "2027-01-02T02:10:04.172821+00:00",
-  "source_analytics_generated_at_utc": "2027-01-02T02:10:02.602179+00:00",
+  "generated_at_utc": "2027-01-02T02:40:34.567364+00:00",
+  "source_analytics_generated_at_utc": "2027-01-02T02:40:33.343052+00:00",
   "files": [
     {
       "filename": "fortune1000_receipts.csv",
@@ -9,8 +9,8 @@
       "format": "csv",
       "description": "All 1,000 Fortune 1000 company ATS discovery and audit receipts.",
       "row_count": 1000,
-      "bytes": 147923,
-      "sha256": "a31bb9c6cd2d3372c326261f08320ddbd7553289185170ff3ca7ad8bc87cca64"
+      "bytes": 147929,
+      "sha256": "0e1ac95e53566ce8d1d0402cb497e7f5eb0bf52cb5301d620400502a81fa884c"
     },
     {
       "filename": "fortune1000_ai_postings.csv",
@@ -18,8 +18,8 @@
       "format": "csv",
       "description": "Deduplicated live Fortune 1000 AI job postings from verified public JSON ATS feeds.",
       "row_count": 1203,
-      "bytes": 304769,
-      "sha256": "f7058100ed8ed52612da7ac45f47771beaea70856a7526ae182dac047e09b591"
+      "bytes": 305797,
+      "sha256": "d605c81131b5ba4111e4cc4135b0775e9dd9af12dda4f477f5b18d2091842999"
     },
     {
       "filename": "fortune1000_summary.json",
@@ -27,8 +27,8 @@
       "format": "json",
       "description": "API summary combining coverage, ATS topology, stacks, salaries, and 21-sector scorecard.",
       "row_count": 1,
-      "bytes": 25307,
-      "sha256": "79064af41eaca9ddc94b05932469f3e4e8cf1a9cea01ebed2ffc8b3ac86fc88a"
+      "bytes": 26133,
+      "sha256": "b1528e354416e1ded95e833ea8e727cc713d39ba9925e9d73e3046ecfc34e58f"
     },
     {
       "filename": "fortune1000_ai_jobs_feed.xml",
@@ -36,8 +36,8 @@
       "format": "xml",
       "description": "Atom 1.0 syndication feed of all live Fortune 1000 AI job postings.",
       "row_count": 1203,
-      "bytes": 758566,
-      "sha256": "3bcaa91dc602b59c6d8c76dfbb23ebccc034c2869ca473fae57c2033d60adb86"
+      "bytes": 763170,
+      "sha256": "7b082b68f5dc3b61acd6aea29256aea70e9aebc964e2ea0de0d74188e6560d42"
     }
   ]
 }

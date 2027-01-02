@@ -2157,6 +2157,7 @@ def build_dashboard(
       <div class="masthead-controls">
         <span class="pill"><span class="pill-dot"></span>Snapshot {_esc(generated_date)} UTC</span>
         <a class="btn" href="briefing.html">Executive Briefing</a>
+        <a class="btn" href="target-briefs.html">Target Briefs</a>
         <button class="btn" id="themeToggle" type="button" aria-label="Toggle light or dark theme">Dark Mode</button>
       </div>
     </header>

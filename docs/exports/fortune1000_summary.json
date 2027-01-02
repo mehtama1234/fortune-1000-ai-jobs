@@ -1,7 +1,7 @@
 {
   "schema": "fortune1000.summary.v1",
-  "generated_at_utc": "2027-01-02T02:10:04.172821+00:00",
-  "source_analytics_generated_at_utc": "2027-01-02T02:10:02.602179+00:00",
+  "generated_at_utc": "2027-01-02T02:40:34.567364+00:00",
+  "source_analytics_generated_at_utc": "2027-01-02T02:40:33.343052+00:00",
   "coverage": {
     "total_companies_audited": 1000,
     "companies_with_verified_public_ats": 1000,
@@ -13,7 +13,7 @@
     "companies_no_public_ats_found": 0,
     "companies_http_error": 0,
     "total_ai_postings": 1203,
-    "postings_with_full_jd": 671
+    "postings_with_full_jd": 965
   },
   "by_ats_provider": {
     "linkedin_scrapecreators": 913,
@@ -23,18 +23,18 @@
     "greenhouse": 8
   },
   "by_job_family": {
-    "JF03 · Applied AI, RAG & Data Science": 781,
-    "JF04 · Agents & Autonomous Coding": 138,
+    "JF03 · Applied AI, RAG & Data Science": 739,
+    "JF04 · Agents & Autonomous Coding": 158,
+    "JF05 · Inference, Serving & AI Platform": 76,
     "JF01 · Frontier Research & Pre-Training": 72,
-    "JF05 · Inference, Serving & AI Platform": 65,
     "JF11 · Forward-Deployed & AI Solutions/GTM": 48,
-    "JF09 · Security, Safety & Model Risk": 28,
-    "JF12 · AI Product, Design & Governance Ops": 27,
-    "JF08 · Robotics & Physical AI": 23,
-    "JF02 · Post-Training, RL & Alignment": 8,
+    "JF12 · AI Product, Design & Governance Ops": 30,
+    "JF09 · Security, Safety & Model Risk": 30,
+    "JF08 · Robotics & Physical AI": 24,
+    "JF02 · Post-Training, RL & Alignment": 12,
     "JF06 · GPU Kernels, Compilers & Training Infra": 6,
     "JF10 · Clinical, Bio & Regulated AI": 4,
-    "JF07 · AI Hardware & Custom Silicon": 3
+    "JF07 · AI Hardware & Custom Silicon": 4
   },
   "by_seniority": {
     "Staff / Principal / Lead": 399,
@@ -44,92 +44,92 @@
     "Intern / Entry": 47
   },
   "by_work_mode": {
-    "Unspecified": 1140,
-    "Hybrid": 42,
-    "Remote": 18,
-    "Onsite": 3
+    "Unspecified": 1120,
+    "Hybrid": 50,
+    "Remote": 26,
+    "Onsite": 7
   },
   "cloud_ai_stack_mentions": {
-    "AWS / Bedrock": 252,
-    "RAG / Vector Search": 232,
-    "Azure / Azure OpenAI": 208,
-    "GCP / Vertex AI": 201,
-    "LangChain / LangGraph / MCP": 172,
-    "PyTorch": 160,
-    "Kubernetes / Docker": 135,
-    "TensorFlow / JAX": 120,
-    "Databricks": 116,
-    "Hugging Face": 66,
-    "Anthropic / Claude": 66,
-    "OpenAI / GPT": 64,
-    "Snowflake": 30,
-    "vLLM / SGLang / TensorRT": 28,
-    "CUDA / Triton Kernels": 28,
-    "Fine-Tuning / LoRA / RLHF": 27
+    "AWS / Bedrock": 363,
+    "RAG / Vector Search": 358,
+    "Azure / Azure OpenAI": 319,
+    "GCP / Vertex AI": 278,
+    "LangChain / LangGraph / MCP": 272,
+    "PyTorch": 239,
+    "Kubernetes / Docker": 202,
+    "TensorFlow / JAX": 181,
+    "Databricks": 177,
+    "OpenAI / GPT": 101,
+    "Hugging Face": 98,
+    "Anthropic / Claude": 94,
+    "Snowflake": 56,
+    "vLLM / SGLang / TensorRT": 49,
+    "Fine-Tuning / LoRA / RLHF": 47,
+    "CUDA / Triton Kernels": 39
   },
   "legacy_enterprise_mentions": {
-    "Kafka / Spark / Airflow": 66,
-    "SharePoint / M365": 36,
-    "Epic / HL7 / FHIR": 22,
-    "Salesforce": 17,
-    "SAP / S4HANA": 14,
-    "ServiceNow": 9,
+    "Kafka / Spark / Airflow": 100,
+    "SharePoint / M365": 58,
+    "Epic / HL7 / FHIR": 29,
+    "SAP / S4HANA": 26,
+    "Salesforce": 24,
+    "ServiceNow": 16,
+    "SCADA / PLC / OT": 9,
     "Oracle ERP / DB": 6,
-    "SCADA / PLC / OT": 5,
     "Mainframe / COBOL": 2
   },
   "compliance_mandate_mentions": {
-    "GDPR / CCPA / Privacy": 68,
-    "FedRAMP / Clearance / CMMC": 26,
-    "SR 11-7 / Model Risk": 16,
+    "GDPR / CCPA / Privacy": 102,
+    "FedRAMP / Clearance / CMMC": 43,
+    "SR 11-7 / Model Risk": 32,
+    "NIST AI RMF": 21,
+    "FDA / 21 CFR Part 11 / GxP": 20,
+    "HIPAA / PHI": 15,
     "SOC 2 / ISO 27001": 15,
-    "NIST AI RMF": 14,
-    "FDA / 21 CFR Part 11 / GxP": 12,
-    "HIPAA / PHI": 8,
-    "EU AI Act": 5,
-    "PCI-DSS / SOX": 1
+    "EU AI Act": 8,
+    "PCI-DSS / SOX": 3
   },
   "salary_summary": {
-    "postings_with_salary": 173,
-    "median_midpoint_usd": 175000,
-    "p25_midpoint_usd": 142875,
-    "p75_midpoint_usd": 210139,
+    "postings_with_salary": 277,
+    "median_midpoint_usd": 173200,
+    "p25_midpoint_usd": 140000,
+    "p75_midpoint_usd": 208800,
     "by_job_family_median_usd": {
       "JF03 · Applied AI, RAG & Data Science": {
-        "count": 92,
-        "median_usd": 180275
-      },
-      "JF05 · Inference, Serving & AI Platform": {
-        "count": 20,
-        "median_usd": 195000
-      },
-      "JF01 · Frontier Research & Pre-Training": {
-        "count": 19,
-        "median_usd": 177250
+        "count": 158,
+        "median_usd": 174800
       },
       "JF04 · Agents & Autonomous Coding": {
-        "count": 16,
-        "median_usd": 142250
+        "count": 36,
+        "median_usd": 147812
+      },
+      "JF05 · Inference, Serving & AI Platform": {
+        "count": 23,
+        "median_usd": 190000
+      },
+      "JF01 · Frontier Research & Pre-Training": {
+        "count": 21,
+        "median_usd": 183300
       },
       "JF11 · Forward-Deployed & AI Solutions/GTM": {
-        "count": 7,
-        "median_usd": 147975
+        "count": 12,
+        "median_usd": 172825
+      },
+      "JF12 · AI Product, Design & Governance Ops": {
+        "count": 12,
+        "median_usd": 170625
       },
       "JF09 · Security, Safety & Model Risk": {
         "count": 6,
         "median_usd": 154600
-      },
-      "JF12 · AI Product, Design & Governance Ops": {
-        "count": 6,
-        "median_usd": 163037
       },
       "JF08 · Robotics & Physical AI": {
         "count": 4,
         "median_usd": 206719
       },
       "JF02 · Post-Training, RL & Alignment": {
-        "count": 2,
-        "median_usd": 201751
+        "count": 4,
+        "median_usd": 155329
       }
     }
   },
@@ -389,10 +389,10 @@
       "Opaque / Low Public ATS": 0
     },
     "flagship_proof_counts": {
-      "vericite-rag": 1,
+      "vericite-rag": 0,
       "inferlens-bench": 1,
       "dataforge-align": 2,
-      "trustplane-firewall": 2,
+      "trustplane-firewall": 3,
       "clinical-audit-workbench": 5,
       "ai-platform-mesh": 10
     },
@@ -408,16 +408,16 @@
         "top_cloud_stacks": [
           "PyTorch",
           "AWS / Bedrock",
-          "Azure / Azure OpenAI"
+          "RAG / Vector Search"
         ],
         "top_legacy_systems": [
           "Kafka / Spark / Airflow",
-          "Salesforce",
-          "SharePoint / M365"
+          "SharePoint / M365",
+          "Salesforce"
         ],
         "top_compliance": [
-          "GDPR / CCPA / Privacy",
           "FedRAMP / Clearance / CMMC",
+          "GDPR / CCPA / Privacy",
           "SOC 2 / ISO 27001"
         ],
         "recommended_flagship_proof": "dataforge-align",
@@ -434,7 +434,7 @@
         "top_cloud_stacks": [
           "AWS / Bedrock",
           "RAG / Vector Search",
-          "Azure / Azure OpenAI"
+          "GCP / Vertex AI"
         ],
         "top_legacy_systems": [
           "Kafka / Spark / Airflow",
@@ -442,8 +442,8 @@
           "SharePoint / M365"
         ],
         "top_compliance": [
-          "GDPR / CCPA / Privacy",
           "SR 11-7 / Model Risk",
+          "GDPR / CCPA / Privacy",
           "NIST AI RMF"
         ],
         "recommended_flagship_proof": "clinical-audit-workbench",
@@ -460,7 +460,7 @@
         "top_cloud_stacks": [
           "RAG / Vector Search",
           "AWS / Bedrock",
-          "PyTorch"
+          "Azure / Azure OpenAI"
         ],
         "top_legacy_systems": [
           "Kafka / Spark / Airflow",
@@ -469,8 +469,8 @@
         ],
         "top_compliance": [
           "GDPR / CCPA / Privacy",
-          "FedRAMP / Clearance / CMMC",
-          "FDA / 21 CFR Part 11 / GxP"
+          "FDA / 21 CFR Part 11 / GxP",
+          "FedRAMP / Clearance / CMMC"
         ],
         "recommended_flagship_proof": "clinical-audit-workbench",
         "opportunity_tier": "High Signal"
@@ -486,11 +486,11 @@
         "top_cloud_stacks": [
           "RAG / Vector Search",
           "Azure / Azure OpenAI",
-          "AWS / Bedrock"
+          "PyTorch"
         ],
         "top_legacy_systems": [
           "SharePoint / M365",
-          "ServiceNow",
+          "SAP / S4HANA",
           "Kafka / Spark / Airflow"
         ],
         "top_compliance": [
@@ -516,7 +516,8 @@
         ],
         "top_legacy_systems": [
           "Epic / HL7 / FHIR",
-          "Kafka / Spark / Airflow"
+          "Kafka / Spark / Airflow",
+          "SharePoint / M365"
         ],
         "top_compliance": [
           "GDPR / CCPA / Privacy"
@@ -534,8 +535,8 @@
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
         "top_cloud_stacks": [
           "RAG / Vector Search",
-          "Databricks",
-          "Azure / Azure OpenAI"
+          "Azure / Azure OpenAI",
+          "AWS / Bedrock"
         ],
         "top_legacy_systems": [
           "Kafka / Spark / Airflow",
@@ -544,7 +545,7 @@
         ],
         "top_compliance": [
           "GDPR / CCPA / Privacy",
-          "SOC 2 / ISO 27001",
+          "SR 11-7 / Model Risk",
           "NIST AI RMF"
         ],
         "recommended_flagship_proof": "clinical-audit-workbench",
@@ -559,9 +560,9 @@
         "postings_per_verified_company": 1.11,
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
         "top_cloud_stacks": [
-          "GCP / Vertex AI",
           "Azure / Azure OpenAI",
-          "AWS / Bedrock"
+          "GCP / Vertex AI",
+          "LangChain / LangGraph / MCP"
         ],
         "top_legacy_systems": [
           "SAP / S4HANA",
@@ -570,9 +571,10 @@
         ],
         "top_compliance": [
           "GDPR / CCPA / Privacy",
-          "FedRAMP / Clearance / CMMC"
+          "FedRAMP / Clearance / CMMC",
+          "SR 11-7 / Model Risk"
         ],
-        "recommended_flagship_proof": "ai-platform-mesh",
+        "recommended_flagship_proof": "trustplane-firewall",
         "opportunity_tier": "High Signal"
       },
       {
@@ -584,14 +586,14 @@
         "postings_per_verified_company": 1.82,
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
         "top_cloud_stacks": [
-          "AWS / Bedrock",
           "Kubernetes / Docker",
+          "AWS / Bedrock",
           "Azure / Azure OpenAI"
         ],
         "top_legacy_systems": [
-          "SharePoint / M365",
+          "SAP / S4HANA",
           "Kafka / Spark / Airflow",
-          "SAP / S4HANA"
+          "SharePoint / M365"
         ],
         "top_compliance": [
           "FedRAMP / Clearance / CMMC",
@@ -659,16 +661,18 @@
         "postings_per_verified_company": 1.0,
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
         "top_cloud_stacks": [
-          "AWS / Bedrock",
           "Azure / Azure OpenAI",
-          "GCP / Vertex AI"
+          "AWS / Bedrock",
+          "RAG / Vector Search"
         ],
         "top_legacy_systems": [
           "SharePoint / M365",
           "SAP / S4HANA",
           "ServiceNow"
         ],
-        "top_compliance": [],
+        "top_compliance": [
+          "GDPR / CCPA / Privacy"
+        ],
         "recommended_flagship_proof": "ai-platform-mesh",
         "opportunity_tier": "High Signal"
       },
@@ -681,11 +685,12 @@
         "postings_per_verified_company": 0.17,
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
         "top_cloud_stacks": [
+          "RAG / Vector Search",
           "Azure / Azure OpenAI",
-          "Databricks",
-          "RAG / Vector Search"
+          "LangChain / LangGraph / MCP"
         ],
         "top_legacy_systems": [
+          "Kafka / Spark / Airflow",
           "SAP / S4HANA"
         ],
         "top_compliance": [
@@ -730,7 +735,7 @@
         "top_cloud_stacks": [
           "AWS / Bedrock",
           "Azure / Azure OpenAI",
-          "PyTorch"
+          "GCP / Vertex AI"
         ],
         "top_legacy_systems": [
           "SAP / S4HANA",
@@ -758,11 +763,14 @@
           "Kubernetes / Docker"
         ],
         "top_legacy_systems": [
-          "Kafka / Spark / Airflow"
+          "Kafka / Spark / Airflow",
+          "SAP / S4HANA",
+          "ServiceNow"
         ],
         "top_compliance": [
           "SOC 2 / ISO 27001",
-          "NIST AI RMF"
+          "NIST AI RMF",
+          "GDPR / CCPA / Privacy"
         ],
         "recommended_flagship_proof": "ai-platform-mesh",
         "opportunity_tier": "High Signal"
@@ -777,11 +785,12 @@
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
         "top_cloud_stacks": [
           "Azure / Azure OpenAI",
-          "AWS / Bedrock",
-          "GCP / Vertex AI"
+          "Databricks",
+          "AWS / Bedrock"
         ],
         "top_legacy_systems": [
-          "SharePoint / M365"
+          "SharePoint / M365",
+          "Kafka / Spark / Airflow"
         ],
         "top_compliance": [
           "SOC 2 / ISO 27001",
@@ -799,10 +808,20 @@
         "ai_postings": 10,
         "postings_per_verified_company": 0.45,
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
-        "top_cloud_stacks": [],
-        "top_legacy_systems": [],
-        "top_compliance": [],
-        "recommended_flagship_proof": "vericite-rag",
+        "top_cloud_stacks": [
+          "Azure / Azure OpenAI",
+          "LangChain / LangGraph / MCP",
+          "AWS / Bedrock"
+        ],
+        "top_legacy_systems": [
+          "Kafka / Spark / Airflow",
+          "SharePoint / M365"
+        ],
+        "top_compliance": [
+          "NIST AI RMF",
+          "PCI-DSS / SOX"
+        ],
+        "recommended_flagship_proof": "ai-platform-mesh",
         "opportunity_tier": "High Signal"
       },
       {
@@ -818,7 +837,10 @@
           "Databricks",
           "Snowflake"
         ],
-        "top_legacy_systems": [],
+        "top_legacy_systems": [
+          "SharePoint / M365",
+          "SCADA / PLC / OT"
+        ],
         "top_compliance": [],
         "recommended_flagship_proof": "ai-platform-mesh",
         "opportunity_tier": "Emerging"
@@ -832,13 +854,14 @@
         "postings_per_verified_company": 0.44,
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
         "top_cloud_stacks": [
-          "RAG / Vector Search",
           "Azure / Azure OpenAI",
-          "GCP / Vertex AI"
+          "Databricks",
+          "RAG / Vector Search"
         ],
         "top_legacy_systems": [
           "ServiceNow",
-          "Epic / HL7 / FHIR"
+          "Epic / HL7 / FHIR",
+          "Kafka / Spark / Airflow"
         ],
         "top_compliance": [
           "GDPR / CCPA / Privacy"
@@ -856,7 +879,8 @@
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
         "top_cloud_stacks": [
           "Databricks",
-          "Snowflake"
+          "PyTorch",
+          "Kubernetes / Docker"
         ],
         "top_legacy_systems": [],
         "top_compliance": [],
@@ -872,14 +896,19 @@
         "postings_per_verified_company": 0.15,
         "top_job_family": "JF03 · Applied AI, RAG & Data Science",
         "top_cloud_stacks": [
-          "AWS / Bedrock",
-          "Snowflake",
-          "RAG / Vector Search"
+          "OpenAI / GPT",
+          "LangChain / LangGraph / MCP",
+          "Snowflake"
         ],
         "top_legacy_systems": [
-          "SharePoint / M365"
+          "Salesforce",
+          "SAP / S4HANA",
+          "ServiceNow"
         ],
-        "top_compliance": [],
+        "top_compliance": [
+          "NIST AI RMF",
+          "GDPR / CCPA / Privacy"
+        ],
         "recommended_flagship_proof": "ai-platform-mesh",
         "opportunity_tier": "Emerging"
       }
