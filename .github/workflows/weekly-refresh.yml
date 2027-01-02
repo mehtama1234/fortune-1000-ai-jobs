@@ -67,11 +67,14 @@ jobs:
       - name: Rebuild open-data & SHA-256 reproducibility hub
         run: python scripts/build_open_data_page.py
 
+      - name: Rebuild all-1,203 live role & salary explorer
+        run: python scripts/build_roles_page.py
+
       - name: Commit and push updated data and dashboard
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fortune1000_jobs.sqlite data/fortune1000_analytics.json data/history/ data/trend_deltas.json data/ecosystem_audit.json data/sector_scorecard.json STATE.json docs/exports/ docs/index.html docs/target-briefs.html docs/sectors.html docs/company-lookup.html docs/trends.html docs/open-data.html
+          git add data/fortune1000_jobs.sqlite data/fortune1000_analytics.json data/history/ data/trend_deltas.json data/ecosystem_audit.json data/sector_scorecard.json STATE.json docs/exports/ docs/index.html docs/target-briefs.html docs/sectors.html docs/company-lookup.html docs/trends.html docs/open-data.html docs/roles.html
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
