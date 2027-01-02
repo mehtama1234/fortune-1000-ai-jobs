@@ -34,6 +34,17 @@ ATS_LABELS: dict[str, str] = {
     "linkedin_scrapecreators": "LinkedIn + Public ATS",
 }
 
+FLAGSHIP_PDF_SLUGS: frozenset[str] = frozenset(
+    {
+        "nvidia",
+        "booz-allen",
+        "state-street",
+        "adobe",
+        "capital-one",
+        "varian-medical",
+    }
+)
+
 FLAGSHIP_TARGETS: list[dict[str, Any]] = [
     {
         "company_slug": "booz-allen-hamilton-holding",
@@ -427,6 +438,13 @@ def load_target_data(db_path: Path, state_path: Path) -> dict[str, Any]:
                 fam_counts[code] = fam_counts.get(code, 0) + 1
             top_fams = sorted(fam_counts.items(), key=lambda x: (-x[1], x[0]))
 
+            brief_slug = str(cfg["brief_file"]).removesuffix("-brief.md")
+            pdf_href = (
+                f"briefs/{brief_slug}_brief_2027.pdf"
+                if brief_slug in FLAGSHIP_PDF_SLUGS
+                else ""
+            )
+
             accounts.append(
                 {
                     "company_slug": slug,
@@ -443,6 +461,7 @@ def load_target_data(db_path: Path, state_path: Path) -> dict[str, Any]:
                     "top_families": top_fams,
                     "roles": roles,
                     "brief_file": cfg["brief_file"],
+                    "pdf_href": pdf_href,
                     "drill_pack": cfg["drill_pack"],
                     "focus_tag": cfg["focus_tag"],
                     "proof_repos": list(cfg["proof_repos"]),
@@ -546,6 +565,13 @@ def _render_account_card(idx: int, acc: dict[str, Any]) -> str:
         ]
     ).lower()
 
+    pdf_btn_html = ""
+    if acc.get("pdf_href"):
+        pdf_btn_html = (
+            f'\n        <a class="btn" href="{_esc(acc["pdf_href"])}" download>'
+            "Download Brief PDF</a>"
+        )
+
     outreach_id = f"outreach-{acc['company_slug']}"
     return f"""
 <article class="account-card" data-sector="{_esc(acc['sector'])}" data-search="{_esc(search_blob)}">
@@ -613,7 +639,7 @@ def _render_account_card(idx: int, acc: dict[str, Any]) -> str:
       <div class="action-row">
         <button type="button" class="btn btn-rust copy-btn" data-target="{_esc(outreach_id)}">
           Copy Outreach
-        </button>
+        </button>{pdf_btn_html}
         <a class="btn" href="{_esc(brief_url)}" target="_blank" rel="noopener noreferrer">
           1-Page Brief (.md) ↗
         </a>
