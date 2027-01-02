@@ -42,6 +42,20 @@ FLAGSHIP_PDF_SLUGS: frozenset[str] = frozenset(
         "adobe",
         "capital-one",
         "varian-medical",
+        "hp",
+        "mastercard",
+        "micron",
+        "mckesson",
+        "intel",
+        "merck",
+        "general-mills",
+        "hartford",
+        "chubb",
+        "visa",
+        "coca-cola",
+        "pall",
+        "equinix",
+        "honeywell",
     }
 )
 

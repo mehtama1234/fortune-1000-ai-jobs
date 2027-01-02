@@ -1,7 +1,7 @@
 {
   "contract": "fortune_1000_ai_jobs.target_brief_pdfs.v1",
   "format": "Letter",
-  "count": 6,
+  "count": 20,
   "files": [
     {
       "slug": "nvidia",
@@ -9,7 +9,7 @@
       "relative_path": "briefs/nvidia_brief_2027.pdf",
       "source_markdown": "reports/target-briefs/nvidia-brief.md",
       "bytes": 133701,
-      "sha256": "6ea0d01d465080200b52bcde830e9ab352bb5c7c0bde7f482201fa62618f53bf"
+      "sha256": "0b4dca0db8ec396024757f0378e98dbb9d3d5ef1dada62f9bf53440298e0df38"
     },
     {
       "slug": "booz-allen",
@@ -17,7 +17,7 @@
       "relative_path": "briefs/booz-allen_brief_2027.pdf",
       "source_markdown": "reports/target-briefs/booz-allen-brief.md",
       "bytes": 126942,
-      "sha256": "8a26c853e74c6538bc6d1664faaaeb9986a8289f9b4844d872fbf73079e6bc10"
+      "sha256": "e0ece9f493631d20753f9a8db4d4b5a50a4017850b40c462aa7c05cc5d2f815e"
     },
     {
       "slug": "state-street",
@@ -25,7 +25,7 @@
       "relative_path": "briefs/state-street_brief_2027.pdf",
       "source_markdown": "reports/target-briefs/state-street-brief.md",
       "bytes": 115080,
-      "sha256": "da433f0121c37a0c4bdccac8b72948ba5f2851a0367940ad7e2586a8e7ed9e43"
+      "sha256": "4ac2dc0fab29efcc6f120c6a50332355a8926d69128a2b79a7e6ae243db8ee87"
     },
     {
       "slug": "adobe",
@@ -33,7 +33,7 @@
       "relative_path": "briefs/adobe_brief_2027.pdf",
       "source_markdown": "reports/target-briefs/adobe-brief.md",
       "bytes": 115229,
-      "sha256": "c425473e65de52f86664c723d6ef15700ad1a00e035daca9372bbbda46f9278f"
+      "sha256": "87059f69d27915acba00d640413157bb2f46c85440ac8db1ae51b118c4ad412e"
     },
     {
       "slug": "capital-one",
@@ -41,7 +41,7 @@
       "relative_path": "briefs/capital-one_brief_2027.pdf",
       "source_markdown": "reports/target-briefs/capital-one-brief.md",
       "bytes": 113099,
-      "sha256": "e1d1002a64f5d42ea10104e662d1fb9cbb6a1077283e44ae7ea2abdb48a08554"
+      "sha256": "51634c03b2a15a38edaaa70db54913b11faf082a0f9e3d030d5e483c4313dd01"
     },
     {
       "slug": "varian-medical",
@@ -49,7 +49,119 @@
       "relative_path": "briefs/varian-medical_brief_2027.pdf",
       "source_markdown": "reports/target-briefs/varian-medical-brief.md",
       "bytes": 111996,
-      "sha256": "c79608e8d8f5b4ea08a7da7d6c27a1c397b6dece654f3f458c3e6a7e6be7b4a1"
+      "sha256": "f20b2e2c1d5e2f1503c8eb8f60c423be0beca5518a5d8064c9a0ea4101013731"
+    },
+    {
+      "slug": "hp",
+      "filename": "hp_brief_2027.pdf",
+      "relative_path": "briefs/hp_brief_2027.pdf",
+      "source_markdown": "reports/target-briefs/hp-brief.md",
+      "bytes": 117352,
+      "sha256": "7b819b254fe67fa0b1d9b73cf13103aa0f837cb14c79600ff1cf10f7b84f3152"
+    },
+    {
+      "slug": "mastercard",
+      "filename": "mastercard_brief_2027.pdf",
+      "relative_path": "briefs/mastercard_brief_2027.pdf",
+      "source_markdown": "reports/target-briefs/mastercard-brief.md",
+      "bytes": 112087,
+      "sha256": "66071d8afdde63418a6ef9a76b686b6f4bd4ac4b546a60be300a12d9c5b72155"
+    },
+    {
+      "slug": "micron",
+      "filename": "micron_brief_2027.pdf",
+      "relative_path": "briefs/micron_brief_2027.pdf",
+      "source_markdown": "reports/target-briefs/micron-brief.md",
+      "bytes": 110794,
+      "sha256": "f1c863ca81c253e569e8a2cfcbfba0e138656b3a60bddedb9b830140ad74c7b3"
+    },
+    {
+      "slug": "mckesson",
+      "filename": "mckesson_brief_2027.pdf",
+      "relative_path": "briefs/mckesson_brief_2027.pdf",
+      "source_markdown": "reports/target-briefs/mckesson-brief.md",
+      "bytes": 110609,
+      "sha256": "73974a7145a8305ed3ebea1b4e9fcad089ab482648f43639ed602016951d84a1"
+    },
+    {
+      "slug": "intel",
+      "filename": "intel_brief_2027.pdf",
+      "relative_path": "briefs/intel_brief_2027.pdf",
+      "source_markdown": "reports/target-briefs/intel-brief.md",
+      "bytes": 107509,
+      "sha256": "0d02b09399c72f9cc8a275b0c869fdfe4d5a1e17f90197db6fa9306ad7b73fa9"
+    },
+    {
+      "slug": "merck",
+      "filename": "merck_brief_2027.pdf",
+      "relative_path": "briefs/merck_brief_2027.pdf",
+      "source_markdown": "reports/target-briefs/merck-brief.md",
+      "bytes": 108370,
+      "sha256": "2fb869359783c466cdad003da28699477a80883f362f3aeda64c36ba76e03eab"
+    },
+    {
+      "slug": "general-mills",
+      "filename": "general-mills_brief_2027.pdf",
+      "relative_path": "briefs/general-mills_brief_2027.pdf",
+      "source_markdown": "reports/target-briefs/general-mills-brief.md",
+      "bytes": 111774,
+      "sha256": "8fde4067f3e8457746ddc616782ee1cf38952d4a3cbceea19b60a59b94d7e908"
+    },
+    {
+      "slug": "hartford",
+      "filename": "hartford_brief_2027.pdf",
+      "relative_path": "briefs/hartford_brief_2027.pdf",
+      "source_markdown": "reports/target-briefs/hartford-brief.md",
+      "bytes": 108740,
+      "sha256": "0b0f54d1dd560f5dcc2a4dcdc432740763996449f6c16b86b8f297de254469b7"
+    },
+    {
+      "slug": "chubb",
+      "filename": "chubb_brief_2027.pdf",
+      "relative_path": "briefs/chubb_brief_2027.pdf",
+      "source_markdown": "reports/target-briefs/chubb-brief.md",
+      "bytes": 109046,
+      "sha256": "7a85b23bdab1da5b0d353be21aa41b7203a1eceacef6ae5a241eeb3a67dab75a"
+    },
+    {
+      "slug": "visa",
+      "filename": "visa_brief_2027.pdf",
+      "relative_path": "briefs/visa_brief_2027.pdf",
+      "source_markdown": "reports/target-briefs/visa-brief.md",
+      "bytes": 105942,
+      "sha256": "5f496af35e2377de5c952e8d50feb611194c6a2710ea0ec213a0d9e9086412d1"
+    },
+    {
+      "slug": "coca-cola",
+      "filename": "coca-cola_brief_2027.pdf",
+      "relative_path": "briefs/coca-cola_brief_2027.pdf",
+      "source_markdown": "reports/target-briefs/coca-cola-brief.md",
+      "bytes": 105099,
+      "sha256": "7fb3adc2e3b7279e255987db9c0fbc80bc9638d28137bb780d65500473e0da17"
+    },
+    {
+      "slug": "pall",
+      "filename": "pall_brief_2027.pdf",
+      "relative_path": "briefs/pall_brief_2027.pdf",
+      "source_markdown": "reports/target-briefs/pall-brief.md",
+      "bytes": 108228,
+      "sha256": "cd5e12a4de4cdffccd6a6061e20227341bde46166624c6c472651b20ba50e685"
+    },
+    {
+      "slug": "equinix",
+      "filename": "equinix_brief_2027.pdf",
+      "relative_path": "briefs/equinix_brief_2027.pdf",
+      "source_markdown": "reports/target-briefs/equinix-brief.md",
+      "bytes": 107491,
+      "sha256": "2dde8b1f9d83298f6358980fbe52b8d6204fdd49bc4d0e6ebc9cfd843ce313b9"
+    },
+    {
+      "slug": "honeywell",
+      "filename": "honeywell_brief_2027.pdf",
+      "relative_path": "briefs/honeywell_brief_2027.pdf",
+      "source_markdown": "reports/target-briefs/honeywell-brief.md",
+      "bytes": 105420,
+      "sha256": "c9bdb8ba6d50254eed7e5891743515fd58893824ace78a90e19be3d3d5d84d40"
     }
   ]
 }

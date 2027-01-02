@@ -1,4 +1,4 @@
-"""Render print-ready US-Letter Signal Desk PDFs for the 6 flagship F1000 target briefs."""
+"""Render print-ready US-Letter Signal Desk PDFs for all 20 flagship F1000 target briefs."""
 
 from __future__ import annotations
 
@@ -27,6 +27,20 @@ FLAGSHIP_PDF_SLUGS: tuple[str, ...] = (
     "adobe",
     "capital-one",
     "varian-medical",
+    "hp",
+    "mastercard",
+    "micron",
+    "mckesson",
+    "intel",
+    "merck",
+    "general-mills",
+    "hartford",
+    "chubb",
+    "visa",
+    "coca-cola",
+    "pall",
+    "equinix",
+    "honeywell",
 )
 
 _INLINE_TOKEN_RE = re.compile(
@@ -591,7 +605,7 @@ def export_target_brief_pdfs(
 
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Render print-ready US-Letter Signal Desk PDFs for the 6 flagship F1000 target briefs.",
+        description="Render print-ready US-Letter Signal Desk PDFs for all 20 flagship F1000 target briefs.",
     )
     parser.add_argument(
         "--briefs-dir",
