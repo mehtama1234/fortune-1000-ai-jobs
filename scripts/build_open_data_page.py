@@ -23,6 +23,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_MANIFEST = REPO_ROOT / "docs" / "exports" / "feed_manifest.json"
 DEFAULT_STATE = REPO_ROOT / "STATE.json"
 DEFAULT_OUT = REPO_ROOT / "docs" / "open-data.html"
+DEFAULT_BRIEFING_PDF = REPO_ROOT / "docs" / "F1000_EXECUTIVE_BRIEFING_2027.pdf"
 
 GITHUB_OWNER = "mehtama1234"
 REPO_NAME = "fortune-1000-ai-jobs"
@@ -131,6 +132,7 @@ def _fmt_row_label(filename: str, row_count: int) -> str:
 def load_open_data_context(
     manifest_path: Path,
     state_path: Path,
+    briefing_pdf_path: Path = DEFAULT_BRIEFING_PDF,
 ) -> dict[str, Any]:
     if not manifest_path.is_file():
         raise FileNotFoundError(f"Missing feed manifest: {manifest_path}")
@@ -181,11 +183,20 @@ def load_open_data_context(
 
     total_bytes = sum(int(f["bytes"]) for f in ordered_feeds)
 
+    briefing_pdf: dict[str, Any] = {
+        "filename": briefing_pdf_path.name,
+        "relative_path": briefing_pdf_path.name,
+        "exists": briefing_pdf_path.is_file(),
+        "bytes": briefing_pdf_path.stat().st_size if briefing_pdf_path.is_file() else 0,
+        "sha256": _sha256_file(briefing_pdf_path) if briefing_pdf_path.is_file() else "",
+    }
+
     return {
         "manifest": manifest,
         "state": state,
         "feeds": ordered_feeds,
         "total_bytes": total_bytes,
+        "briefing_pdf": briefing_pdf,
         "schema": str(manifest.get("schema") or "fortune1000.feeds.v1"),
         "generated_at_utc": str(manifest.get("generated_at_utc") or ""),
         "source_analytics_generated_at_utc": str(
@@ -391,6 +402,47 @@ def render_html(ctx: dict[str, Any]) -> str:
     atom_snippet = _build_atom_snippet()
     atom_url = f"{PAGES_BASE_URL}/exports/fortune1000_ai_jobs_feed.xml"
     repo_url = f"https://github.com/{GITHUB_OWNER}/{REPO_NAME}"
+
+    briefing_pdf = ctx.get("briefing_pdf") or {
+        "filename": "F1000_EXECUTIVE_BRIEFING_2027.pdf",
+        "relative_path": "F1000_EXECUTIVE_BRIEFING_2027.pdf",
+        "exists": False,
+        "bytes": 0,
+        "sha256": "",
+    }
+    pdf_fname = str(briefing_pdf["filename"])
+    pdf_rel = str(briefing_pdf["relative_path"])
+    pdf_bytes = int(briefing_pdf.get("bytes") or 0)
+    pdf_sha = str(briefing_pdf.get("sha256") or "")
+    pdf_meta_text = (
+        f"US Letter PDF · {_fmt_bytes(pdf_bytes)} ({pdf_bytes:,} B)"
+        if pdf_bytes > 0
+        else "US Letter PDF · Print-ready export"
+    )
+    pdf_copy_btn = (
+        f'<button type="button" class="mini-btn mini-btn-rust copy-btn" '
+        f'data-copy="{_esc(pdf_sha)}" data-label="Copy SHA-256">Copy SHA-256</button>'
+        if pdf_sha
+        else ""
+    )
+    pdf_callout_html = (
+        f'<div class="pdf-callout">'
+        f'<div class="pdf-callout-info">'
+        f'<div class="file-title">'
+        f'<span class="fmt-badge badge-rust">PDF</span>'
+        f'<a class="file-link" href="{_esc(pdf_rel)}" download="{_esc(pdf_fname)}">{_esc(pdf_fname)}</a>'
+        f"</div>"
+        f'<div class="pdf-callout-desc">'
+        f"Print-ready US Letter Executive Briefing rendered from <code>docs/briefing.html</code> · "
+        f'<span class="mono">{_esc(pdf_meta_text)}</span>'
+        f"</div>"
+        f"</div>"
+        f'<div class="pdf-callout-actions">'
+        f'<a class="mini-btn" href="{_esc(pdf_rel)}" download="{_esc(pdf_fname)}">Download PDF</a>'
+        f"{pdf_copy_btn}"
+        f"</div>"
+        f"</div>"
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -998,6 +1050,45 @@ def render_html(ctx: dict[str, Any]) -> str:
     color: var(--ink-faint);
   }}
 
+  .pdf-callout {{
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--rust);
+    border-radius: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }}
+
+  .pdf-callout-info {{
+    min-width: 0;
+    flex: 1 1 260px;
+  }}
+
+  .pdf-callout .file-title {{
+    flex-wrap: wrap;
+  }}
+
+  .pdf-callout .file-link {{
+    overflow-wrap: anywhere;
+  }}
+
+  .pdf-callout-desc {{
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }}
+
+  .pdf-callout-actions {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }}
+
   .sr-live {{
     position: absolute;
     width: 1px;
@@ -1023,6 +1114,7 @@ def render_html(ctx: dict[str, Any]) -> str:
     <nav class="nav-links" aria-label="Signal Desk navigation">
       <a class="btn" href="index.html">Dashboard</a>
       <a class="btn" href="briefing.html">Executive Briefing</a>
+      <a class="btn" href="{_esc(pdf_rel)}" download="{_esc(pdf_fname)}">Briefing PDF</a>
       <a class="btn" href="target-briefs.html">Target Briefs</a>
       <a class="btn" href="sectors.html">Sector Matrix</a>
       <a class="btn" href="company-lookup.html">1,000-Company Lookup</a>
@@ -1087,6 +1179,7 @@ def render_html(ctx: dict[str, Any]) -> str:
         </tbody>
       </table>
     </div>
+    {pdf_callout_html}
   </section>
 
   <section class="panel" aria-label="Dataset schema reference">

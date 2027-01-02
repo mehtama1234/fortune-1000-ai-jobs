@@ -604,6 +604,45 @@
     color: var(--ink-faint);
   }
 
+  .pdf-callout {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--rust);
+    border-radius: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .pdf-callout-info {
+    min-width: 0;
+    flex: 1 1 260px;
+  }
+
+  .pdf-callout .file-title {
+    flex-wrap: wrap;
+  }
+
+  .pdf-callout .file-link {
+    overflow-wrap: anywhere;
+  }
+
+  .pdf-callout-desc {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+
+  .pdf-callout-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
   .sr-live {
     position: absolute;
     width: 1px;
@@ -629,6 +668,7 @@
     <nav class="nav-links" aria-label="Signal Desk navigation">
       <a class="btn" href="index.html">Dashboard</a>
       <a class="btn" href="briefing.html">Executive Briefing</a>
+      <a class="btn" href="F1000_EXECUTIVE_BRIEFING_2027.pdf" download="F1000_EXECUTIVE_BRIEFING_2027.pdf">Briefing PDF</a>
       <a class="btn" href="target-briefs.html">Target Briefs</a>
       <a class="btn" href="sectors.html">Sector Matrix</a>
       <a class="btn" href="company-lookup.html">1,000-Company Lookup</a>
@@ -700,6 +740,7 @@ de6d23d435d4e1a4f7f0bd789e504a5073fabe5594c05e1c77c3a0a66ab08b90  fortune1000_su
         </tbody>
       </table>
     </div>
+    <div class="pdf-callout"><div class="pdf-callout-info"><div class="file-title"><span class="fmt-badge badge-rust">PDF</span><a class="file-link" href="F1000_EXECUTIVE_BRIEFING_2027.pdf" download="F1000_EXECUTIVE_BRIEFING_2027.pdf">F1000_EXECUTIVE_BRIEFING_2027.pdf</a></div><div class="pdf-callout-desc">Print-ready US Letter Executive Briefing rendered from <code>docs/briefing.html</code> · <span class="mono">US Letter PDF · 113.4 KB (116,072 B)</span></div></div><div class="pdf-callout-actions"><a class="mini-btn" href="F1000_EXECUTIVE_BRIEFING_2027.pdf" download="F1000_EXECUTIVE_BRIEFING_2027.pdf">Download PDF</a><button type="button" class="mini-btn mini-btn-rust copy-btn" data-copy="e793c13940b9870803f9c443e02b66d7fb995dcb2540124c9e054ee97bc68533" data-label="Copy SHA-256">Copy SHA-256</button></div></div>
   </section>
 
   <section class="panel" aria-label="Dataset schema reference">
