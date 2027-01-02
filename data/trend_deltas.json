@@ -1,10 +1,10 @@
 {
   "schema": "fortune1000.trends.v1",
-  "generated_at_utc": "2026-12-31T16:32:29.361156+00:00",
+  "generated_at_utc": "2027-01-02T02:10:02.976232+00:00",
   "mode": "week_over_week",
-  "snapshot_count": 3,
-  "latest_date": "2026-12-31",
-  "previous_date": "2026-12-28",
+  "snapshot_count": 4,
+  "latest_date": "2027-01-02",
+  "previous_date": "2026-12-31",
   "series": [
     {
       "date": "2026-12-26",
@@ -35,107 +35,275 @@
       "postings_with_full_jd": 420,
       "median_midpoint_usd": 168750,
       "postings_with_salary": 98
+    },
+    {
+      "date": "2027-01-02",
+      "total_companies_audited": 1000,
+      "companies_with_verified_public_ats": 1000,
+      "companies_with_ai_postings": 236,
+      "total_ai_postings": 1203,
+      "postings_with_full_jd": 671,
+      "median_midpoint_usd": 175000,
+      "postings_with_salary": 173
     }
   ],
   "deltas": {
-    "postings_delta": 481,
-    "indexed_companies_delta": 169,
-    "verified_ats_delta": 784,
-    "full_jd_delta": 0,
-    "median_usd_delta": 0,
+    "postings_delta": 145,
+    "indexed_companies_delta": -24,
+    "verified_ats_delta": 0,
+    "full_jd_delta": 251,
+    "median_usd_delta": 6250,
     "rising_stacks": [
       {
+        "name": "RAG / Vector Search",
+        "previous": 138,
+        "current": 232,
+        "delta": 94
+      },
+      {
         "name": "AWS / Bedrock",
-        "previous": 162,
-        "current": 165,
-        "delta": 3
+        "previous": 165,
+        "current": 252,
+        "delta": 87
       },
       {
         "name": "GCP / Vertex AI",
-        "previous": 117,
-        "current": 118,
-        "delta": 1
+        "previous": 118,
+        "current": 201,
+        "delta": 83
       },
       {
         "name": "LangChain / LangGraph / MCP",
-        "previous": 94,
-        "current": 95,
-        "delta": 1
+        "previous": 95,
+        "current": 172,
+        "delta": 77
+      },
+      {
+        "name": "Azure / Azure OpenAI",
+        "previous": 133,
+        "current": 208,
+        "delta": 75
+      },
+      {
+        "name": "Kubernetes / Docker",
+        "previous": 63,
+        "current": 135,
+        "delta": 72
       },
       {
         "name": "PyTorch",
-        "previous": 94,
-        "current": 95,
-        "delta": 1
+        "previous": 95,
+        "current": 160,
+        "delta": 65
       },
       {
-        "name": "Anthropic / Claude",
-        "previous": 36,
-        "current": 37,
-        "delta": 1
-      }
-    ],
-    "rising_legacy_systems": [],
-    "rising_compliance": [],
-    "rising_job_families": [
-      {
-        "name": "JF03 \u00b7 Applied AI, RAG & Data Science",
-        "previous": 350,
-        "current": 694,
-        "delta": 344
+        "name": "TensorFlow / JAX",
+        "previous": 72,
+        "current": 120,
+        "delta": 48
       },
       {
-        "name": "JF04 \u00b7 Agents & Autonomous Coding",
-        "previous": 70,
-        "current": 112,
-        "delta": 42
+        "name": "OpenAI / GPT",
+        "previous": 28,
+        "current": 64,
+        "delta": 36
       },
       {
-        "name": "JF01 \u00b7 Frontier Research & Pre-Training",
-        "previous": 30,
-        "current": 63,
+        "name": "Databricks",
+        "previous": 83,
+        "current": 116,
         "delta": 33
       },
       {
-        "name": "JF05 \u00b7 Inference, Serving & AI Platform",
-        "previous": 35,
-        "current": 56,
-        "delta": 21
+        "name": "Hugging Face",
+        "previous": 36,
+        "current": 66,
+        "delta": 30
       },
       {
-        "name": "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM",
-        "previous": 28,
-        "current": 47,
-        "delta": 19
+        "name": "Anthropic / Claude",
+        "previous": 37,
+        "current": 66,
+        "delta": 29
       },
       {
-        "name": "JF12 \u00b7 AI Product, Design & Governance Ops",
+        "name": "Fine-Tuning / LoRA / RLHF",
         "previous": 12,
-        "current": 24,
+        "current": 27,
+        "delta": 15
+      },
+      {
+        "name": "vLLM / SGLang / TensorRT",
+        "previous": 16,
+        "current": 28,
         "delta": 12
       },
       {
+        "name": "CUDA / Triton Kernels",
+        "previous": 22,
+        "current": 28,
+        "delta": 6
+      },
+      {
+        "name": "Snowflake",
+        "previous": 25,
+        "current": 30,
+        "delta": 5
+      }
+    ],
+    "rising_legacy_systems": [
+      {
+        "name": "Kafka / Spark / Airflow",
+        "previous": 45,
+        "current": 66,
+        "delta": 21
+      },
+      {
+        "name": "Epic / HL7 / FHIR",
+        "previous": 12,
+        "current": 22,
+        "delta": 10
+      },
+      {
+        "name": "SharePoint / M365",
+        "previous": 28,
+        "current": 36,
+        "delta": 8
+      },
+      {
+        "name": "Oracle ERP / DB",
+        "previous": 0,
+        "current": 6,
+        "delta": 6
+      },
+      {
+        "name": "Salesforce",
+        "previous": 14,
+        "current": 17,
+        "delta": 3
+      },
+      {
+        "name": "ServiceNow",
+        "previous": 6,
+        "current": 9,
+        "delta": 3
+      },
+      {
+        "name": "SAP / S4HANA",
+        "previous": 12,
+        "current": 14,
+        "delta": 2
+      },
+      {
+        "name": "SCADA / PLC / OT",
+        "previous": 3,
+        "current": 5,
+        "delta": 2
+      },
+      {
+        "name": "Mainframe / COBOL",
+        "previous": 1,
+        "current": 2,
+        "delta": 1
+      }
+    ],
+    "rising_compliance": [
+      {
+        "name": "GDPR / CCPA / Privacy",
+        "previous": 36,
+        "current": 68,
+        "delta": 32
+      },
+      {
+        "name": "SR 11-7 / Model Risk",
+        "previous": 10,
+        "current": 16,
+        "delta": 6
+      },
+      {
+        "name": "NIST AI RMF",
+        "previous": 8,
+        "current": 14,
+        "delta": 6
+      },
+      {
+        "name": "SOC 2 / ISO 27001",
+        "previous": 10,
+        "current": 15,
+        "delta": 5
+      },
+      {
+        "name": "FedRAMP / Clearance / CMMC",
+        "previous": 23,
+        "current": 26,
+        "delta": 3
+      },
+      {
+        "name": "HIPAA / PHI",
+        "previous": 6,
+        "current": 8,
+        "delta": 2
+      }
+    ],
+    "rising_job_families": [
+      {
+        "name": "JF03 \u00b7 Applied AI, RAG & Data Science",
+        "previous": 694,
+        "current": 781,
+        "delta": 87
+      },
+      {
+        "name": "JF04 \u00b7 Agents & Autonomous Coding",
+        "previous": 112,
+        "current": 138,
+        "delta": 26
+      },
+      {
+        "name": "JF01 \u00b7 Frontier Research & Pre-Training",
+        "previous": 63,
+        "current": 72,
+        "delta": 9
+      },
+      {
+        "name": "JF05 \u00b7 Inference, Serving & AI Platform",
+        "previous": 56,
+        "current": 65,
+        "delta": 9
+      },
+      {
         "name": "JF09 \u00b7 Security, Safety & Model Risk",
-        "previous": 19,
-        "current": 23,
-        "delta": 4
+        "previous": 23,
+        "current": 28,
+        "delta": 5
+      },
+      {
+        "name": "JF12 \u00b7 AI Product, Design & Governance Ops",
+        "previous": 24,
+        "current": 27,
+        "delta": 3
       },
       {
         "name": "JF08 \u00b7 Robotics & Physical AI",
-        "previous": 17,
-        "current": 21,
-        "delta": 4
+        "previous": 21,
+        "current": 23,
+        "delta": 2
       },
       {
         "name": "JF02 \u00b7 Post-Training, RL & Alignment",
-        "previous": 5,
-        "current": 6,
-        "delta": 1
+        "previous": 6,
+        "current": 8,
+        "delta": 2
       },
       {
-        "name": "JF07 \u00b7 AI Hardware & Custom Silicon",
-        "previous": 3,
+        "name": "JF10 \u00b7 Clinical, Bio & Regulated AI",
+        "previous": 2,
         "current": 4,
+        "delta": 2
+      },
+      {
+        "name": "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM",
+        "previous": 47,
+        "current": 48,
         "delta": 1
       }
     ]

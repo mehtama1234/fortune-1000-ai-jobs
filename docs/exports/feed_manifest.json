@@ -1,7 +1,7 @@
 {
   "schema": "fortune1000.feeds.v1",
-  "generated_at_utc": "2026-12-31T16:32:31.400373+00:00",
-  "source_analytics_generated_at_utc": "2026-12-31T16:32:28.629673+00:00",
+  "generated_at_utc": "2027-01-02T02:10:04.172821+00:00",
+  "source_analytics_generated_at_utc": "2027-01-02T02:10:02.602179+00:00",
   "files": [
     {
       "filename": "fortune1000_receipts.csv",
@@ -9,17 +9,17 @@
       "format": "csv",
       "description": "All 1,000 Fortune 1000 company ATS discovery and audit receipts.",
       "row_count": 1000,
-      "bytes": 145710,
-      "sha256": "6a1031f68883264b19f4fc081666e7e911800d92cacd72140628161515f17a3f"
+      "bytes": 147923,
+      "sha256": "a31bb9c6cd2d3372c326261f08320ddbd7553289185170ff3ca7ad8bc87cca64"
     },
     {
       "filename": "fortune1000_ai_postings.csv",
       "relative_path": "exports/fortune1000_ai_postings.csv",
       "format": "csv",
       "description": "Deduplicated live Fortune 1000 AI job postings from verified public JSON ATS feeds.",
-      "row_count": 1058,
-      "bytes": 270807,
-      "sha256": "6108eacfd3c77a20bbc0c3d41ba95530967bf5407e0feb31498b507a8a48e464"
+      "row_count": 1203,
+      "bytes": 304769,
+      "sha256": "f7058100ed8ed52612da7ac45f47771beaea70856a7526ae182dac047e09b591"
     },
     {
       "filename": "fortune1000_summary.json",
@@ -27,17 +27,17 @@
       "format": "json",
       "description": "API summary combining coverage, ATS topology, stacks, salaries, and 21-sector scorecard.",
       "row_count": 1,
-      "bytes": 24252,
-      "sha256": "1536a33a1b1b1684cb885d9ba48dac459c17f2159b8b19337126a8d3a9232e47"
+      "bytes": 25307,
+      "sha256": "79064af41eaca9ddc94b05932469f3e4e8cf1a9cea01ebed2ffc8b3ac86fc88a"
     },
     {
       "filename": "fortune1000_ai_jobs_feed.xml",
       "relative_path": "exports/fortune1000_ai_jobs_feed.xml",
       "format": "xml",
       "description": "Atom 1.0 syndication feed of all live Fortune 1000 AI job postings.",
-      "row_count": 1058,
-      "bytes": 668352,
-      "sha256": "cc43e348353ca6ab55d390e1de6e06d7b1ed4d84ca60b8d150781fe56bfe80e5"
+      "row_count": 1203,
+      "bytes": 758566,
+      "sha256": "3bcaa91dc602b59c6d8c76dfbb23ebccc034c2869ca473fae57c2033d60adb86"
     }
   ]
 }

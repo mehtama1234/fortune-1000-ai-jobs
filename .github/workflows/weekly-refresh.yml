@@ -20,8 +20,19 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run full Fortune 1000 multi-ATS sweep
-        run: python scripts/run_sweep.py --start-rank 1 --end-rank 1000 --workers 12 --max-jds 12 --no-resume
+      - name: Run full Fortune 1000 multi-ATS sweep (preserving LinkedIn gap-fill)
+        run: python scripts/run_sweep.py --start-rank 1 --end-rank 1000 --workers 12 --max-jds 12 --no-resume --exclude-provider linkedin_scrapecreators
+
+      - name: Run optional LinkedIn gap-fill & JD enrichment (when SCRAPECREATORS_API_KEY is set)
+        env:
+          SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
+        run: |
+          if [ -n "$SCRAPECREATORS_API_KEY" ]; then
+            python scripts/run_linkedin_gap_fill.py --workers 8
+            python scripts/enrich_linkedin_jds.py --workers 8 --limit 100
+          else
+            echo "SCRAPECREATORS_API_KEY not configured; skipping LinkedIn enrichment."
+          fi
 
       - name: Recompute deterministic analytics
         run: python scripts/analyze_corpus.py

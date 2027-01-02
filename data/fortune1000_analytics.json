@@ -1,129 +1,130 @@
 {
   "schema": "fortune1000.analytics.v1",
-  "generated_at_utc": "2026-12-31T16:32:28.629673+00:00",
+  "generated_at_utc": "2027-01-02T02:10:02.602179+00:00",
   "coverage": {
     "total_companies_audited": 1000,
     "companies_with_verified_public_ats": 1000,
-    "companies_with_ai_postings": 260,
-    "companies_zero_ai_roles": 740,
+    "companies_with_ai_postings": 236,
+    "companies_zero_ai_roles": 764,
     "companies_workday_maintenance": 0,
     "companies_blocked_antibot": 0,
     "companies_unsupported_ats": 0,
     "companies_no_public_ats_found": 0,
     "companies_http_error": 0,
-    "total_ai_postings": 1058,
-    "postings_with_full_jd": 420
+    "total_ai_postings": 1203,
+    "postings_with_full_jd": 671
   },
   "by_ats_provider": {
-    "linkedin_scrapecreators": 784,
-    "workday": 150,
-    "oracle_orc": 34,
-    "smartrecruiters": 23,
-    "greenhouse": 9
+    "linkedin_scrapecreators": 913,
+    "oracle_orc": 32,
+    "smartrecruiters": 26,
+    "workday": 21,
+    "greenhouse": 8
   },
   "by_job_family": {
-    "JF03 \u00b7 Applied AI, RAG & Data Science": 694,
-    "JF04 \u00b7 Agents & Autonomous Coding": 112,
-    "JF01 \u00b7 Frontier Research & Pre-Training": 63,
-    "JF05 \u00b7 Inference, Serving & AI Platform": 56,
-    "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM": 47,
-    "JF12 \u00b7 AI Product, Design & Governance Ops": 24,
-    "JF09 \u00b7 Security, Safety & Model Risk": 23,
-    "JF08 \u00b7 Robotics & Physical AI": 21,
+    "JF03 \u00b7 Applied AI, RAG & Data Science": 781,
+    "JF04 \u00b7 Agents & Autonomous Coding": 138,
+    "JF01 \u00b7 Frontier Research & Pre-Training": 72,
+    "JF05 \u00b7 Inference, Serving & AI Platform": 65,
+    "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM": 48,
+    "JF09 \u00b7 Security, Safety & Model Risk": 28,
+    "JF12 \u00b7 AI Product, Design & Governance Ops": 27,
+    "JF08 \u00b7 Robotics & Physical AI": 23,
+    "JF02 \u00b7 Post-Training, RL & Alignment": 8,
     "JF06 \u00b7 GPU Kernels, Compilers & Training Infra": 6,
-    "JF02 \u00b7 Post-Training, RL & Alignment": 6,
-    "JF07 \u00b7 AI Hardware & Custom Silicon": 4,
-    "JF10 \u00b7 Clinical, Bio & Regulated AI": 2
+    "JF10 \u00b7 Clinical, Bio & Regulated AI": 4,
+    "JF07 \u00b7 AI Hardware & Custom Silicon": 3
   },
   "by_seniority": {
-    "Staff / Principal / Lead": 345,
-    "Mid / IC": 331,
-    "Senior": 252,
-    "Exec / VP / Director": 85,
-    "Intern / Entry": 45
+    "Staff / Principal / Lead": 399,
+    "Mid / IC": 374,
+    "Senior": 282,
+    "Exec / VP / Director": 101,
+    "Intern / Entry": 47
   },
   "by_work_mode": {
-    "Unspecified": 1018,
-    "Hybrid": 19,
+    "Unspecified": 1140,
+    "Hybrid": 42,
     "Remote": 18,
     "Onsite": 3
   },
   "cloud_ai_stack_mentions": {
-    "AWS / Bedrock": 165,
-    "RAG / Vector Search": 138,
-    "Azure / Azure OpenAI": 133,
-    "GCP / Vertex AI": 118,
-    "LangChain / LangGraph / MCP": 95,
-    "PyTorch": 95,
-    "Databricks": 83,
-    "TensorFlow / JAX": 72,
-    "Kubernetes / Docker": 63,
-    "Anthropic / Claude": 37,
-    "Hugging Face": 36,
-    "OpenAI / GPT": 28,
-    "Snowflake": 25,
-    "CUDA / Triton Kernels": 22,
-    "vLLM / SGLang / TensorRT": 16,
-    "Fine-Tuning / LoRA / RLHF": 12
+    "AWS / Bedrock": 252,
+    "RAG / Vector Search": 232,
+    "Azure / Azure OpenAI": 208,
+    "GCP / Vertex AI": 201,
+    "LangChain / LangGraph / MCP": 172,
+    "PyTorch": 160,
+    "Kubernetes / Docker": 135,
+    "TensorFlow / JAX": 120,
+    "Databricks": 116,
+    "Hugging Face": 66,
+    "Anthropic / Claude": 66,
+    "OpenAI / GPT": 64,
+    "Snowflake": 30,
+    "vLLM / SGLang / TensorRT": 28,
+    "CUDA / Triton Kernels": 28,
+    "Fine-Tuning / LoRA / RLHF": 27
   },
   "legacy_enterprise_mentions": {
-    "Kafka / Spark / Airflow": 45,
-    "SharePoint / M365": 28,
-    "Salesforce": 14,
-    "SAP / S4HANA": 12,
-    "Epic / HL7 / FHIR": 12,
-    "ServiceNow": 6,
-    "SCADA / PLC / OT": 3,
-    "Mainframe / COBOL": 1
+    "Kafka / Spark / Airflow": 66,
+    "SharePoint / M365": 36,
+    "Epic / HL7 / FHIR": 22,
+    "Salesforce": 17,
+    "SAP / S4HANA": 14,
+    "ServiceNow": 9,
+    "Oracle ERP / DB": 6,
+    "SCADA / PLC / OT": 5,
+    "Mainframe / COBOL": 2
   },
   "compliance_mandate_mentions": {
-    "GDPR / CCPA / Privacy": 36,
-    "FedRAMP / Clearance / CMMC": 23,
+    "GDPR / CCPA / Privacy": 68,
+    "FedRAMP / Clearance / CMMC": 26,
+    "SR 11-7 / Model Risk": 16,
+    "SOC 2 / ISO 27001": 15,
+    "NIST AI RMF": 14,
     "FDA / 21 CFR Part 11 / GxP": 12,
-    "SR 11-7 / Model Risk": 10,
-    "SOC 2 / ISO 27001": 10,
-    "NIST AI RMF": 8,
-    "HIPAA / PHI": 6,
+    "HIPAA / PHI": 8,
     "EU AI Act": 5,
     "PCI-DSS / SOX": 1
   },
   "salary_summary": {
-    "postings_with_salary": 98,
-    "median_midpoint_usd": 168750,
-    "p25_midpoint_usd": 137188,
-    "p75_midpoint_usd": 211112,
+    "postings_with_salary": 173,
+    "median_midpoint_usd": 175000,
+    "p25_midpoint_usd": 142875,
+    "p75_midpoint_usd": 210139,
     "by_job_family_median_usd": {
       "JF03 \u00b7 Applied AI, RAG & Data Science": {
-        "count": 51,
-        "median_usd": 157500
-      },
-      "JF04 \u00b7 Agents & Autonomous Coding": {
-        "count": 10,
-        "median_usd": 131150
-      },
-      "JF01 \u00b7 Frontier Research & Pre-Training": {
-        "count": 10,
-        "median_usd": 164620
+        "count": 92,
+        "median_usd": 180275
       },
       "JF05 \u00b7 Inference, Serving & AI Platform": {
-        "count": 8,
-        "median_usd": 228675
+        "count": 20,
+        "median_usd": 195000
+      },
+      "JF01 \u00b7 Frontier Research & Pre-Training": {
+        "count": 19,
+        "median_usd": 177250
+      },
+      "JF04 \u00b7 Agents & Autonomous Coding": {
+        "count": 16,
+        "median_usd": 142250
+      },
+      "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM": {
+        "count": 7,
+        "median_usd": 147975
+      },
+      "JF09 \u00b7 Security, Safety & Model Risk": {
+        "count": 6,
+        "median_usd": 154600
       },
       "JF12 \u00b7 AI Product, Design & Governance Ops": {
         "count": 6,
         "median_usd": 163037
       },
-      "JF09 \u00b7 Security, Safety & Model Risk": {
-        "count": 4,
-        "median_usd": 144800
-      },
-      "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM": {
-        "count": 3,
-        "median_usd": 222775
-      },
       "JF08 \u00b7 Robotics & Physical AI": {
-        "count": 3,
-        "median_usd": 202323
+        "count": 4,
+        "median_usd": 206719
       },
       "JF02 \u00b7 Post-Training, RL & Alignment": {
         "count": 2,
@@ -168,18 +169,18 @@
       "ai_postings": 17
     },
     {
-      "rank": 278,
-      "company": "State Street Corp.",
+      "rank": 126,
+      "company": "Capital One Financial",
       "sector": "Financials",
       "ats_provider": "workday",
       "ai_postings": 17
     },
     {
-      "rank": 126,
-      "company": "Capital One Financial",
+      "rank": 278,
+      "company": "State Street Corp.",
       "sector": "Financials",
       "ats_provider": "workday",
-      "ai_postings": 16
+      "ai_postings": 17
     },
     {
       "rank": 308,
@@ -194,6 +195,13 @@
       "sector": "Health Care",
       "ats_provider": "workday",
       "ai_postings": 14
+    },
+    {
+      "rank": 215,
+      "company": "Chubb",
+      "sector": "Financials",
+      "ats_provider": "oracle_orc",
+      "ai_postings": 13
     },
     {
       "rank": 190,
@@ -217,6 +225,13 @@
       "ai_postings": 11
     },
     {
+      "rank": 74,
+      "company": "Honeywell International",
+      "sector": "Industrials",
+      "ats_provider": "oracle_orc",
+      "ai_postings": 11
+    },
+    {
       "rank": 89,
       "company": "Allstate",
       "sector": "Financials",
@@ -231,10 +246,10 @@
       "ai_postings": 11
     },
     {
-      "rank": 215,
-      "company": "Chubb",
-      "sector": "Financials",
-      "ats_provider": "oracle_orc",
+      "rank": 197,
+      "company": "Monsanto",
+      "sector": "Chemicals",
+      "ats_provider": "workday",
       "ai_postings": 11
     },
     {
@@ -245,9 +260,30 @@
       "ai_postings": 11
     },
     {
+      "rank": 483,
+      "company": "salesforce.com",
+      "sector": "Technology",
+      "ats_provider": "workday",
+      "ai_postings": 11
+    },
+    {
       "rank": 1,
       "company": "Walmart",
       "sector": "Retailing",
+      "ats_provider": "linkedin_scrapecreators",
+      "ai_postings": 10
+    },
+    {
+      "rank": 9,
+      "company": "Ford Motor",
+      "sector": "Motor Vehicles & Parts",
+      "ats_provider": "oracle_orc",
+      "ai_postings": 10
+    },
+    {
+      "rank": 19,
+      "company": "HP",
+      "sector": "Technology",
       "ats_provider": "linkedin_scrapecreators",
       "ai_postings": 10
     },
@@ -280,13 +316,6 @@
       "ai_postings": 10
     },
     {
-      "rank": 74,
-      "company": "Honeywell International",
-      "sector": "Industrials",
-      "ats_provider": "oracle_orc",
-      "ai_postings": 10
-    },
-    {
       "rank": 81,
       "company": "Oracle",
       "sector": "Technology",
@@ -301,32 +330,11 @@
       "ai_postings": 10
     },
     {
-      "rank": 197,
-      "company": "Monsanto",
-      "sector": "Chemicals",
-      "ats_provider": "workday",
-      "ai_postings": 10
-    },
-    {
-      "rank": 483,
-      "company": "salesforce.com",
-      "sector": "Technology",
-      "ats_provider": "workday",
-      "ai_postings": 10
-    },
-    {
       "rank": 884,
       "company": "Equinix",
       "sector": "Telecommunications",
       "ats_provider": "workday",
       "ai_postings": 10
-    },
-    {
-      "rank": 9,
-      "company": "Ford Motor",
-      "sector": "Motor Vehicles & Parts",
-      "ats_provider": "oracle_orc",
-      "ai_postings": 9
     },
     {
       "rank": 22,
@@ -364,33 +372,30 @@
       "ai_postings": 9
     },
     {
-      "rank": 15,
-      "company": "Verizon",
-      "sector": "Telecommunications",
-      "ats_provider": "linkedin_scrapecreators",
-      "ai_postings": 8
-    },
-    {
-      "rank": 24,
-      "company": "IBM",
+      "rank": 475,
+      "company": "Booz Allen Hamilton Holding",
       "sector": "Technology",
       "ats_provider": "linkedin_scrapecreators",
-      "ai_postings": 8
+      "ai_postings": 9
     }
   ],
   "sector_breakdown": {
     "Aerospace & Defense": {
       "total_f1000_companies": 22,
       "public_ats_verified_companies": 22,
-      "ai_postings": 33,
+      "ai_postings": 40,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          26
+          32
         ],
         [
           "JF01 \u00b7 Frontier Research & Pre-Training",
           4
+        ],
+        [
+          "JF09 \u00b7 Security, Safety & Model Risk",
+          2
         ],
         [
           "JF05 \u00b7 Inference, Serving & AI Platform",
@@ -399,36 +404,32 @@
         [
           "JF08 \u00b7 Robotics & Physical AI",
           1
-        ],
-        [
-          "JF09 \u00b7 Security, Safety & Model Risk",
-          1
         ]
       ],
       "top_cloud_ai_stacks": [
         [
-          "PyTorch",
-          5
-        ],
-        [
           "AWS / Bedrock",
-          4
-        ],
-        [
-          "Azure / Azure OpenAI",
-          3
-        ],
-        [
-          "Databricks",
-          3
-        ],
-        [
-          "TensorFlow / JAX",
-          3
+          15
         ],
         [
           "Kubernetes / Docker",
-          3
+          14
+        ],
+        [
+          "Azure / Azure OpenAI",
+          12
+        ],
+        [
+          "LangChain / LangGraph / MCP",
+          11
+        ],
+        [
+          "GCP / Vertex AI",
+          9
+        ],
+        [
+          "OpenAI / GPT",
+          9
         ]
       ],
       "top_legacy_systems": [
@@ -445,6 +446,10 @@
           2
         ],
         [
+          "ServiceNow",
+          1
+        ],
+        [
           "SCADA / PLC / OT",
           1
         ]
@@ -452,26 +457,26 @@
       "top_compliance_mandates": [
         [
           "FedRAMP / Clearance / CMMC",
-          9
+          11
         ],
         [
           "SOC 2 / ISO 27001",
-          1
+          2
         ],
         [
           "NIST AI RMF",
-          1
+          2
         ]
       ]
     },
     "Apparel": {
       "total_f1000_companies": 15,
       "public_ats_verified_companies": 15,
-      "ai_postings": 11,
+      "ai_postings": 13,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          10
+          12
         ],
         [
           "JF09 \u00b7 Security, Safety & Model Risk",
@@ -498,6 +503,10 @@
         [
           "TensorFlow / JAX",
           1
+        ],
+        [
+          "Azure / Azure OpenAI",
+          1
         ]
       ],
       "top_legacy_systems": [
@@ -506,16 +515,25 @@
           1
         ]
       ],
-      "top_compliance_mandates": []
+      "top_compliance_mandates": [
+        [
+          "SOC 2 / ISO 27001",
+          1
+        ],
+        [
+          "NIST AI RMF",
+          1
+        ]
+      ]
     },
     "Business Services": {
       "total_f1000_companies": 48,
       "public_ats_verified_companies": 48,
-      "ai_postings": 48,
+      "ai_postings": 54,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          34
+          39
         ],
         [
           "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM",
@@ -544,15 +562,15 @@
           6
         ],
         [
+          "Azure / Azure OpenAI",
+          6
+        ],
+        [
           "LangChain / LangGraph / MCP",
           6
         ],
         [
           "AWS / Bedrock",
-          5
-        ],
-        [
-          "Azure / Azure OpenAI",
           5
         ],
         [
@@ -567,6 +585,10 @@
         ],
         [
           "Epic / HL7 / FHIR",
+          1
+        ],
+        [
+          "SharePoint / M365",
           1
         ]
       ],
@@ -592,11 +614,11 @@
     "Chemicals": {
       "total_f1000_companies": 34,
       "public_ats_verified_companies": 34,
-      "ai_postings": 12,
+      "ai_postings": 14,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          9
+          11
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
@@ -610,27 +632,27 @@
       "top_cloud_ai_stacks": [
         [
           "AWS / Bedrock",
-          6
+          7
         ],
         [
           "Azure / Azure OpenAI",
-          6
+          7
         ],
         [
           "PyTorch",
-          5
+          6
         ],
         [
           "TensorFlow / JAX",
-          5
+          6
         ],
         [
           "LangChain / LangGraph / MCP",
-          5
+          6
         ],
         [
           "GCP / Vertex AI",
-          4
+          5
         ]
       ],
       "top_legacy_systems": [
@@ -661,15 +683,15 @@
     "Energy": {
       "total_f1000_companies": 139,
       "public_ats_verified_companies": 139,
-      "ai_postings": 17,
+      "ai_postings": 23,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          13
+          16
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
-          2
+          5
         ],
         [
           "JF05 \u00b7 Inference, Serving & AI Platform",
@@ -678,11 +700,27 @@
       ],
       "top_cloud_ai_stacks": [
         [
-          "AWS / Bedrock",
+          "Azure / Azure OpenAI",
+          3
+        ],
+        [
+          "Databricks",
+          2
+        ],
+        [
+          "RAG / Vector Search",
+          2
+        ],
+        [
+          "OpenAI / GPT",
           1
         ],
         [
-          "Azure / Azure OpenAI",
+          "PyTorch",
+          1
+        ],
+        [
+          "TensorFlow / JAX",
           1
         ]
       ],
@@ -692,7 +730,12 @@
           1
         ]
       ],
-      "top_compliance_mandates": []
+      "top_compliance_mandates": [
+        [
+          "GDPR / CCPA / Privacy",
+          1
+        ]
+      ]
     },
     "Engineering & Construction": {
       "total_f1000_companies": 24,
@@ -712,100 +755,129 @@
           1
         ]
       ],
-      "top_cloud_ai_stacks": [],
+      "top_cloud_ai_stacks": [
+        [
+          "Azure / Azure OpenAI",
+          1
+        ],
+        [
+          "Databricks",
+          1
+        ],
+        [
+          "Snowflake",
+          1
+        ],
+        [
+          "vLLM / SGLang / TensorRT",
+          1
+        ],
+        [
+          "LangChain / LangGraph / MCP",
+          1
+        ],
+        [
+          "RAG / Vector Search",
+          1
+        ]
+      ],
       "top_legacy_systems": [],
       "top_compliance_mandates": []
     },
     "Financials": {
       "total_f1000_companies": 137,
       "public_ats_verified_companies": 137,
-      "ai_postings": 189,
+      "ai_postings": 230,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          120
+          142
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
-          29
+          36
         ],
         [
           "JF05 \u00b7 Inference, Serving & AI Platform",
-          18
-        ],
-        [
-          "JF09 \u00b7 Security, Safety & Model Risk",
-          7
+          24
         ],
         [
           "JF12 \u00b7 AI Product, Design & Governance Ops",
-          7
+          9
+        ],
+        [
+          "JF09 \u00b7 Security, Safety & Model Risk",
+          9
         ]
       ],
       "top_cloud_ai_stacks": [
         [
           "AWS / Bedrock",
-          56
+          81
         ],
         [
           "RAG / Vector Search",
-          44
+          76
         ],
         [
           "Azure / Azure OpenAI",
-          43
+          53
         ],
         [
           "GCP / Vertex AI",
-          38
+          52
         ],
         [
           "LangChain / LangGraph / MCP",
-          24
+          39
         ],
         [
-          "PyTorch",
-          17
+          "Kubernetes / Docker",
+          33
         ]
       ],
       "top_legacy_systems": [
         [
-          "Epic / HL7 / FHIR",
-          9
+          "Kafka / Spark / Airflow",
+          16
         ],
         [
-          "Kafka / Spark / Airflow",
-          8
+          "Epic / HL7 / FHIR",
+          12
         ],
         [
           "SharePoint / M365",
-          2
-        ],
-        [
-          "Mainframe / COBOL",
-          1
+          3
         ],
         [
           "SCADA / PLC / OT",
-          1
+          3
+        ],
+        [
+          "Mainframe / COBOL",
+          2
         ]
       ],
       "top_compliance_mandates": [
         [
           "GDPR / CCPA / Privacy",
-          8
+          15
         ],
         [
           "SR 11-7 / Model Risk",
-          7
+          13
         ],
         [
           "NIST AI RMF",
-          3
+          4
         ],
         [
           "EU AI Act",
           3
+        ],
+        [
+          "HIPAA / PHI",
+          1
         ]
       ]
     },
@@ -827,81 +899,39 @@
           1
         ]
       ],
-      "top_cloud_ai_stacks": [],
-      "top_legacy_systems": [],
-      "top_compliance_mandates": []
-    },
-    "Food, Beverages & Tobacco": {
-      "total_f1000_companies": 47,
-      "public_ats_verified_companies": 47,
-      "ai_postings": 41,
-      "top_job_families": [
-        [
-          "JF03 \u00b7 Applied AI, RAG & Data Science",
-          28
-        ],
-        [
-          "JF04 \u00b7 Agents & Autonomous Coding",
-          5
-        ],
-        [
-          "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM",
-          4
-        ],
-        [
-          "JF01 \u00b7 Frontier Research & Pre-Training",
-          2
-        ],
-        [
-          "JF05 \u00b7 Inference, Serving & AI Platform",
-          1
-        ]
-      ],
       "top_cloud_ai_stacks": [
         [
-          "GCP / Vertex AI",
-          12
+          "RAG / Vector Search",
+          3
         ],
         [
           "Azure / Azure OpenAI",
-          6
+          2
         ],
         [
-          "AWS / Bedrock",
-          5
-        ],
-        [
-          "LangChain / LangGraph / MCP",
-          5
-        ],
-        [
-          "RAG / Vector Search",
-          5
+          "GCP / Vertex AI",
+          2
         ],
         [
           "Databricks",
-          4
+          2
+        ],
+        [
+          "Anthropic / Claude",
+          2
+        ],
+        [
+          "LangChain / LangGraph / MCP",
+          2
         ]
       ],
       "top_legacy_systems": [
         [
-          "SAP / S4HANA",
-          3
-        ],
-        [
-          "Kafka / Spark / Airflow",
-          3
-        ],
-        [
-          "SharePoint / M365",
+          "ServiceNow",
           2
         ],
         [
-          "Salesforce",
-          1
-        ],
-        [
-          "ServiceNow",
+          "Epic / HL7 / FHIR",
           1
         ]
       ],
@@ -912,73 +942,158 @@
         ]
       ]
     },
-    "Health Care": {
-      "total_f1000_companies": 69,
-      "public_ats_verified_companies": 69,
-      "ai_postings": 115,
+    "Food, Beverages & Tobacco": {
+      "total_f1000_companies": 47,
+      "public_ats_verified_companies": 47,
+      "ai_postings": 52,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          87
+          37
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
-          11
+          5
         ],
         [
-          "JF01 \u00b7 Frontier Research & Pre-Training",
-          8
+          "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM",
+          4
         ],
         [
-          "JF08 \u00b7 Robotics & Physical AI",
+          "JF05 \u00b7 Inference, Serving & AI Platform",
           3
         ],
         [
-          "JF02 \u00b7 Post-Training, RL & Alignment",
+          "JF01 \u00b7 Frontier Research & Pre-Training",
           2
         ]
       ],
       "top_cloud_ai_stacks": [
         [
-          "AWS / Bedrock",
-          35
-        ],
-        [
-          "RAG / Vector Search",
-          31
-        ],
-        [
-          "PyTorch",
-          23
-        ],
-        [
-          "TensorFlow / JAX",
+          "GCP / Vertex AI",
           20
         ],
         [
           "Azure / Azure OpenAI",
-          19
+          16
+        ],
+        [
+          "AWS / Bedrock",
+          14
+        ],
+        [
+          "LangChain / LangGraph / MCP",
+          14
+        ],
+        [
+          "RAG / Vector Search",
+          10
         ],
         [
           "Databricks",
-          18
+          6
         ]
       ],
       "top_legacy_systems": [
+        [
+          "SAP / S4HANA",
+          5
+        ],
+        [
+          "Kafka / Spark / Airflow",
+          4
+        ],
         [
           "SharePoint / M365",
           2
         ],
         [
-          "Kafka / Spark / Airflow",
-          2
+          "Oracle ERP / DB",
+          1
         ],
         [
           "Salesforce",
           1
+        ]
+      ],
+      "top_compliance_mandates": [
+        [
+          "GDPR / CCPA / Privacy",
+          7
+        ],
+        [
+          "FedRAMP / Clearance / CMMC",
+          1
+        ]
+      ]
+    },
+    "Health Care": {
+      "total_f1000_companies": 69,
+      "public_ats_verified_companies": 69,
+      "ai_postings": 123,
+      "top_job_families": [
+        [
+          "JF03 \u00b7 Applied AI, RAG & Data Science",
+          91
+        ],
+        [
+          "JF04 \u00b7 Agents & Autonomous Coding",
+          12
+        ],
+        [
+          "JF01 \u00b7 Frontier Research & Pre-Training",
+          9
+        ],
+        [
+          "JF10 \u00b7 Clinical, Bio & Regulated AI",
+          3
+        ],
+        [
+          "JF08 \u00b7 Robotics & Physical AI",
+          3
+        ]
+      ],
+      "top_cloud_ai_stacks": [
+        [
+          "RAG / Vector Search",
+          45
+        ],
+        [
+          "AWS / Bedrock",
+          40
+        ],
+        [
+          "PyTorch",
+          33
+        ],
+        [
+          "LangChain / LangGraph / MCP",
+          27
+        ],
+        [
+          "TensorFlow / JAX",
+          25
+        ],
+        [
+          "Azure / Azure OpenAI",
+          25
+        ]
+      ],
+      "top_legacy_systems": [
+        [
+          "Kafka / Spark / Airflow",
+          6
         ],
         [
           "Epic / HL7 / FHIR",
+          3
+        ],
+        [
+          "SharePoint / M365",
+          2
+        ],
+        [
+          "Salesforce",
           1
         ],
         [
@@ -989,7 +1104,7 @@
       "top_compliance_mandates": [
         [
           "GDPR / CCPA / Privacy",
-          14
+          23
         ],
         [
           "FedRAMP / Clearance / CMMC",
@@ -1004,7 +1119,7 @@
           2
         ],
         [
-          "EU AI Act",
+          "NIST AI RMF",
           1
         ]
       ]
@@ -1034,19 +1149,19 @@
     "Household Products": {
       "total_f1000_companies": 25,
       "public_ats_verified_companies": 25,
-      "ai_postings": 18,
+      "ai_postings": 25,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          14
+          20
+        ],
+        [
+          "JF04 \u00b7 Agents & Autonomous Coding",
+          2
         ],
         [
           "JF05 \u00b7 Inference, Serving & AI Platform",
           2
-        ],
-        [
-          "JF04 \u00b7 Agents & Autonomous Coding",
-          1
         ],
         [
           "JF01 \u00b7 Frontier Research & Pre-Training",
@@ -1098,15 +1213,19 @@
     "Industrials": {
       "total_f1000_companies": 46,
       "public_ats_verified_companies": 46,
-      "ai_postings": 61,
+      "ai_postings": 63,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          47
+          48
         ],
         [
           "JF05 \u00b7 Inference, Serving & AI Platform",
           4
+        ],
+        [
+          "JF12 \u00b7 AI Product, Design & Governance Ops",
+          3
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
@@ -1115,36 +1234,32 @@
         [
           "JF08 \u00b7 Robotics & Physical AI",
           2
-        ],
-        [
-          "JF12 \u00b7 AI Product, Design & Governance Ops",
-          2
         ]
       ],
       "top_cloud_ai_stacks": [
         [
           "RAG / Vector Search",
-          10
+          12
         ],
         [
           "Azure / Azure OpenAI",
-          10
+          11
+        ],
+        [
+          "AWS / Bedrock",
+          6
         ],
         [
           "Kubernetes / Docker",
           6
         ],
         [
-          "PyTorch",
+          "LangChain / LangGraph / MCP",
           5
         ],
         [
-          "AWS / Bedrock",
-          4
-        ],
-        [
-          "LangChain / LangGraph / MCP",
-          4
+          "PyTorch",
+          5
         ]
       ],
       "top_legacy_systems": [
@@ -1223,11 +1338,11 @@
     "Media": {
       "total_f1000_companies": 20,
       "public_ats_verified_companies": 20,
-      "ai_postings": 4,
+      "ai_postings": 7,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          2
+          5
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
@@ -1254,11 +1369,11 @@
     "Motor Vehicles & Parts": {
       "total_f1000_companies": 25,
       "public_ats_verified_companies": 25,
-      "ai_postings": 25,
+      "ai_postings": 26,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          20
+          19
         ],
         [
           "JF01 \u00b7 Frontier Research & Pre-Training",
@@ -1266,25 +1381,37 @@
         ],
         [
           "JF08 \u00b7 Robotics & Physical AI",
-          2
+          3
+        ],
+        [
+          "JF05 \u00b7 Inference, Serving & AI Platform",
+          1
         ]
       ],
       "top_cloud_ai_stacks": [
         [
+          "PyTorch",
+          6
+        ],
+        [
           "GCP / Vertex AI",
-          4
+          6
+        ],
+        [
+          "Hugging Face",
+          5
         ],
         [
           "AWS / Bedrock",
-          2
+          5
         ],
         [
-          "LangChain / LangGraph / MCP",
-          1
+          "Azure / Azure OpenAI",
+          4
         ],
         [
-          "RAG / Vector Search",
-          1
+          "Anthropic / Claude",
+          4
         ]
       ],
       "top_legacy_systems": [
@@ -1293,20 +1420,29 @@
           2
         ],
         [
+          "Kafka / Spark / Airflow",
+          1
+        ],
+        [
           "SCADA / PLC / OT",
           1
         ]
       ],
-      "top_compliance_mandates": []
+      "top_compliance_mandates": [
+        [
+          "GDPR / CCPA / Privacy",
+          3
+        ]
+      ]
     },
     "Retailing": {
       "total_f1000_companies": 83,
       "public_ats_verified_companies": 83,
-      "ai_postings": 56,
+      "ai_postings": 57,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          46
+          47
         ],
         [
           "JF05 \u00b7 Inference, Serving & AI Platform",
@@ -1328,30 +1464,39 @@
       "top_cloud_ai_stacks": [
         [
           "GCP / Vertex AI",
-          2
+          15
+        ],
+        [
+          "TensorFlow / JAX",
+          14
+        ],
+        [
+          "RAG / Vector Search",
+          13
         ],
         [
           "PyTorch",
-          1
+          8
         ],
         [
-          "AWS / Bedrock",
-          1
+          "LangChain / LangGraph / MCP",
+          7
         ],
         [
-          "Azure / Azure OpenAI",
-          1
+          "Kubernetes / Docker",
+          7
+        ]
+      ],
+      "top_legacy_systems": [
+        [
+          "Epic / HL7 / FHIR",
+          3
         ],
         [
-          "OpenAI / GPT",
-          1
-        ],
-        [
-          "Anthropic / Claude",
+          "Kafka / Spark / Airflow",
           1
         ]
       ],
-      "top_legacy_systems": [],
       "top_compliance_mandates": [
         [
           "GDPR / CCPA / Privacy",
@@ -1362,19 +1507,19 @@
     "Technology": {
       "total_f1000_companies": 92,
       "public_ats_verified_companies": 92,
-      "ai_postings": 338,
+      "ai_postings": 382,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          186
+          208
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
-          43
+          55
         ],
         [
           "JF01 \u00b7 Frontier Research & Pre-Training",
-          39
+          46
         ],
         [
           "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM",
@@ -1382,68 +1527,76 @@
         ],
         [
           "JF08 \u00b7 Robotics & Physical AI",
-          12
+          13
         ]
       ],
       "top_cloud_ai_stacks": [
         [
-          "AWS / Bedrock",
-          30
+          "PyTorch",
+          48
         ],
         [
-          "PyTorch",
-          27
+          "AWS / Bedrock",
+          45
         ],
         [
           "Azure / Azure OpenAI",
-          20
+          37
         ],
         [
           "GCP / Vertex AI",
-          20
+          34
+        ],
+        [
+          "RAG / Vector Search",
+          33
         ],
         [
           "LangChain / LangGraph / MCP",
-          19
-        ],
-        [
-          "Databricks",
-          19
+          31
         ]
       ],
       "top_legacy_systems": [
         [
           "Kafka / Spark / Airflow",
-          17
+          21
         ],
         [
           "Salesforce",
-          10
+          11
         ],
         [
           "SharePoint / M365",
-          3
+          7
         ],
         [
-          "ServiceNow",
+          "Oracle ERP / DB",
+          5
+        ],
+        [
+          "Epic / HL7 / FHIR",
           1
         ]
       ],
       "top_compliance_mandates": [
+        [
+          "GDPR / CCPA / Privacy",
+          5
+        ],
         [
           "FedRAMP / Clearance / CMMC",
           4
         ],
         [
           "SOC 2 / ISO 27001",
-          2
-        ],
-        [
-          "GDPR / CCPA / Privacy",
-          2
+          3
         ],
         [
           "PCI-DSS / SOX",
+          1
+        ],
+        [
+          "NIST AI RMF",
           1
         ]
       ]
@@ -1451,11 +1604,11 @@
     "Telecommunications": {
       "total_f1000_companies": 17,
       "public_ats_verified_companies": 17,
-      "ai_postings": 18,
+      "ai_postings": 20,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          8
+          9
         ],
         [
           "JF05 \u00b7 Inference, Serving & AI Platform",
@@ -1463,7 +1616,7 @@
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
-          2
+          3
         ],
         [
           "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM",
@@ -1477,33 +1630,37 @@
       "top_cloud_ai_stacks": [
         [
           "GCP / Vertex AI",
-          5
-        ],
-        [
-          "Kubernetes / Docker",
-          4
-        ],
-        [
-          "PyTorch",
-          3
+          11
         ],
         [
           "LangChain / LangGraph / MCP",
-          3
+          9
+        ],
+        [
+          "Kubernetes / Docker",
+          8
+        ],
+        [
+          "AWS / Bedrock",
+          7
+        ],
+        [
+          "Azure / Azure OpenAI",
+          6
         ],
         [
           "RAG / Vector Search",
-          2
-        ],
-        [
-          "vLLM / SGLang / TensorRT",
-          2
+          5
         ]
       ],
       "top_legacy_systems": [
         [
+          "Kafka / Spark / Airflow",
+          2
+        ],
+        [
           "Salesforce",
-          1
+          2
         ]
       ],
       "top_compliance_mandates": [
@@ -1514,6 +1671,14 @@
         [
           "NIST AI RMF",
           2
+        ],
+        [
+          "GDPR / CCPA / Privacy",
+          1
+        ],
+        [
+          "HIPAA / PHI",
+          1
         ]
       ]
     },
@@ -1539,22 +1704,65 @@
           1
         ]
       ],
-      "top_cloud_ai_stacks": [],
-      "top_legacy_systems": [],
-      "top_compliance_mandates": []
+      "top_cloud_ai_stacks": [
+        [
+          "Azure / Azure OpenAI",
+          3
+        ],
+        [
+          "AWS / Bedrock",
+          3
+        ],
+        [
+          "GCP / Vertex AI",
+          2
+        ],
+        [
+          "Kubernetes / Docker",
+          2
+        ],
+        [
+          "Databricks",
+          2
+        ],
+        [
+          "RAG / Vector Search",
+          1
+        ]
+      ],
+      "top_legacy_systems": [
+        [
+          "SharePoint / M365",
+          2
+        ]
+      ],
+      "top_compliance_mandates": [
+        [
+          "SOC 2 / ISO 27001",
+          1
+        ],
+        [
+          "NIST AI RMF",
+          1
+        ],
+        [
+          "GDPR / CCPA / Privacy",
+          1
+        ]
+      ]
     },
     "Wholesalers": {
       "total_f1000_companies": 44,
       "public_ats_verified_companies": 44,
-      "ai_postings": 31,
+      "ai_postings": 33,
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          17
+          18
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
-          7
+          8
         ],
         [
           "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM",
@@ -1568,15 +1776,15 @@
       "top_cloud_ai_stacks": [
         [
           "Azure / Azure OpenAI",
-          14
+          15
         ],
         [
           "RAG / Vector Search",
-          12
+          14
         ],
         [
           "GCP / Vertex AI",
-          10
+          11
         ],
         [
           "Databricks",
@@ -1584,11 +1792,11 @@
         ],
         [
           "AWS / Bedrock",
-          7
+          8
         ],
         [
           "LangChain / LangGraph / MCP",
-          7
+          8
         ]
       ],
       "top_legacy_systems": [
@@ -1626,7 +1834,7 @@
     }
   },
   "reference_integrity": {
-    "expansion_sqlite_sha256": "8a7f48965217673224aeae78ccdd8fce76746f4a915d877748116c3655bc095b",
-    "expansion_sqlite_unmodified": true
+    "expansion_sqlite_sha256": "",
+    "expansion_sqlite_unmodified": false
   }
 }

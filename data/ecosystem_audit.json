@@ -1,11 +1,11 @@
 {
   "schema": "fortune1000.ecosystem_audit.v1",
-  "generated_at_utc": "2026-12-30T00:14:39.121539+00:00",
+  "generated_at_utc": "2027-01-02T02:10:03.406223+00:00",
   "mode": "local_only",
   "overall_status": "pass",
-  "passed_checks": 6,
+  "passed_checks": 5,
   "failed_checks": 0,
-  "skipped_checks": 0,
+  "skipped_checks": 1,
   "checks": [
     {
       "id": "registry_1000_rows",
@@ -17,32 +17,31 @@
       "id": "analytics_1000_audited",
       "label": "Deterministic Analytics Coverage",
       "status": "pass",
-      "detail": "1,000 companies audited, 577 AI postings (fortune1000.analytics.v1)"
+      "detail": "1,000 companies audited, 1,203 AI postings (fortune1000.analytics.v1)"
     },
     {
       "id": "sqlite_corpus_receipts",
       "label": "SQLite Receipt & Posting Corpus",
       "status": "pass",
-      "detail": "1,000 company receipts, 577 job postings"
+      "detail": "1,000 company receipts, 1,203 job postings"
     },
     {
       "id": "trend_deltas_valid",
       "label": "Longitudinal Trend Deltas",
       "status": "pass",
-      "detail": "mode=week_over_week, snapshots=2, latest=2026-12-28"
+      "detail": "mode=week_over_week, snapshots=4, latest=2027-01-02"
     },
     {
       "id": "dashboard_zero_cdn",
       "label": "Static Dashboard Zero-CDN & Style Gate",
       "status": "pass",
-      "detail": "Zero external CDNs, 0 banned terms (464,293 bytes)"
+      "detail": "Zero external CDNs, 0 banned terms (929,929 bytes)"
     },
     {
       "id": "expansion_sqlite_integrity",
       "label": "Reference expansion.sqlite SHA-256 (Read-Only)",
-      "status": "pass",
-      "detail": "SHA-256 8A7F489652176732... matches canonical baseline",
-      "sha256": "8A7F48965217673224AEAE78CCDD8FCE76746F4A915D877748116C3655BC095B"
+      "status": "skipped",
+      "detail": "Sibling expansion.sqlite not present in this environment"
     }
   ]
 }

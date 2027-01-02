@@ -46,6 +46,12 @@ def main(argv: list[str] | None = None) -> int:
         default="",
         help="Optional comma-separated receipt statuses to re-run (e.g. workday_maintenance,http_error).",
     )
+    parser.add_argument(
+        "--exclude-provider",
+        type=str,
+        default="",
+        help="Optional comma-separated ats_provider values to skip during --no-resume refresh (e.g. linkedin_scrapecreators).",
+    )
     args = parser.parse_args(argv)
 
     registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
@@ -57,14 +63,20 @@ def main(argv: list[str] | None = None) -> int:
     db = FortuneJobsDB(DB_PATH)
     t0 = time.perf_counter()
     try:
+        excluded_slugs: set[str] = set()
+        if args.exclude_provider:
+            excl_providers = {p.strip() for p in args.exclude_provider.split(",") if p.strip()}
+            rows = db.conn.execute("SELECT company_slug, ats_provider FROM company_receipts").fetchall()
+            excluded_slugs = {str(r["company_slug"]) for r in rows if str(r["ats_provider"]) in excl_providers}
+
         if args.retry_status:
             targets = {s.strip() for s in args.retry_status.split(",") if s.strip()}
             rows = db.conn.execute("SELECT company_slug, status FROM company_receipts").fetchall()
             retry_slugs = {str(r["company_slug"]) for r in rows if str(r["status"]) in targets}
-            todo = [c for c in companies if c["slug"] in retry_slugs]
+            todo = [c for c in companies if c["slug"] in retry_slugs and c["slug"] not in excluded_slugs]
         else:
             done_slugs = db.get_completed_slugs() if args.resume else set()
-            todo = [c for c in companies if c["slug"] not in done_slugs]
+            todo = [c for c in companies if c["slug"] not in done_slugs and c["slug"] not in excluded_slugs]
         print(
             f"Sweep ranks {args.start_rank}..{args.end_rank}: "
             f"total={len(companies)} already_done={len(companies) - len(todo)} todo={len(todo)} workers={args.workers}",

@@ -1,7 +1,7 @@
 {
   "schema": "fortune1000.sector_scorecard.v1",
-  "generated_at_utc": "2026-12-31T16:32:30.775148+00:00",
-  "source_analytics_generated_at_utc": "2026-12-31T16:32:28.629673+00:00",
+  "generated_at_utc": "2027-01-02T02:10:03.792621+00:00",
+  "source_analytics_generated_at_utc": "2027-01-02T02:10:02.602179+00:00",
   "total_sectors": 21,
   "tier_counts": {
     "High Signal": 17,
@@ -9,11 +9,11 @@
     "Opaque / Low Public ATS": 0
   },
   "flagship_proof_counts": {
-    "vericite-rag": 2,
+    "vericite-rag": 1,
     "inferlens-bench": 1,
     "dataforge-align": 2,
     "trustplane-firewall": 2,
-    "clinical-audit-workbench": 4,
+    "clinical-audit-workbench": 5,
     "ai-platform-mesh": 10
   },
   "sectors": [
@@ -22,12 +22,12 @@
       "total_f1000_companies": 92,
       "public_ats_verified_companies": 92,
       "ats_openness_pct": 100.0,
-      "ai_postings": 338,
-      "postings_per_verified_company": 3.67,
+      "ai_postings": 382,
+      "postings_per_verified_company": 4.15,
       "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
       "top_cloud_stacks": [
-        "AWS / Bedrock",
         "PyTorch",
+        "AWS / Bedrock",
         "Azure / Azure OpenAI"
       ],
       "top_legacy_systems": [
@@ -36,9 +36,9 @@
         "SharePoint / M365"
       ],
       "top_compliance": [
+        "GDPR / CCPA / Privacy",
         "FedRAMP / Clearance / CMMC",
-        "SOC 2 / ISO 27001",
-        "GDPR / CCPA / Privacy"
+        "SOC 2 / ISO 27001"
       ],
       "recommended_flagship_proof": "dataforge-align",
       "opportunity_tier": "High Signal"
@@ -48,8 +48,8 @@
       "total_f1000_companies": 137,
       "public_ats_verified_companies": 137,
       "ats_openness_pct": 100.0,
-      "ai_postings": 189,
-      "postings_per_verified_company": 1.38,
+      "ai_postings": 230,
+      "postings_per_verified_company": 1.68,
       "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
       "top_cloud_stacks": [
         "AWS / Bedrock",
@@ -57,8 +57,8 @@
         "Azure / Azure OpenAI"
       ],
       "top_legacy_systems": [
-        "Epic / HL7 / FHIR",
         "Kafka / Spark / Airflow",
+        "Epic / HL7 / FHIR",
         "SharePoint / M365"
       ],
       "top_compliance": [
@@ -74,18 +74,18 @@
       "total_f1000_companies": 69,
       "public_ats_verified_companies": 69,
       "ats_openness_pct": 100.0,
-      "ai_postings": 115,
-      "postings_per_verified_company": 1.67,
+      "ai_postings": 123,
+      "postings_per_verified_company": 1.78,
       "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
       "top_cloud_stacks": [
-        "AWS / Bedrock",
         "RAG / Vector Search",
+        "AWS / Bedrock",
         "PyTorch"
       ],
       "top_legacy_systems": [
-        "SharePoint / M365",
         "Kafka / Spark / Airflow",
-        "Salesforce"
+        "Epic / HL7 / FHIR",
+        "SharePoint / M365"
       ],
       "top_compliance": [
         "GDPR / CCPA / Privacy",
@@ -100,13 +100,13 @@
       "total_f1000_companies": 46,
       "public_ats_verified_companies": 46,
       "ats_openness_pct": 100.0,
-      "ai_postings": 61,
-      "postings_per_verified_company": 1.33,
+      "ai_postings": 63,
+      "postings_per_verified_company": 1.37,
       "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
       "top_cloud_stacks": [
         "RAG / Vector Search",
         "Azure / Azure OpenAI",
-        "Kubernetes / Docker"
+        "AWS / Bedrock"
       ],
       "top_legacy_systems": [
         "SharePoint / M365",
@@ -126,19 +126,22 @@
       "total_f1000_companies": 83,
       "public_ats_verified_companies": 83,
       "ats_openness_pct": 100.0,
-      "ai_postings": 56,
-      "postings_per_verified_company": 0.67,
+      "ai_postings": 57,
+      "postings_per_verified_company": 0.69,
       "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
       "top_cloud_stacks": [
         "GCP / Vertex AI",
-        "PyTorch",
-        "AWS / Bedrock"
+        "TensorFlow / JAX",
+        "RAG / Vector Search"
       ],
-      "top_legacy_systems": [],
+      "top_legacy_systems": [
+        "Epic / HL7 / FHIR",
+        "Kafka / Spark / Airflow"
+      ],
       "top_compliance": [
         "GDPR / CCPA / Privacy"
       ],
-      "recommended_flagship_proof": "vericite-rag",
+      "recommended_flagship_proof": "clinical-audit-workbench",
       "opportunity_tier": "High Signal"
     },
     {
@@ -146,17 +149,18 @@
       "total_f1000_companies": 48,
       "public_ats_verified_companies": 48,
       "ats_openness_pct": 100.0,
-      "ai_postings": 48,
-      "postings_per_verified_company": 1.0,
+      "ai_postings": 54,
+      "postings_per_verified_company": 1.12,
       "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
       "top_cloud_stacks": [
         "RAG / Vector Search",
         "Databricks",
-        "LangChain / LangGraph / MCP"
+        "Azure / Azure OpenAI"
       ],
       "top_legacy_systems": [
         "Kafka / Spark / Airflow",
-        "Epic / HL7 / FHIR"
+        "Epic / HL7 / FHIR",
+        "SharePoint / M365"
       ],
       "top_compliance": [
         "GDPR / CCPA / Privacy",
@@ -171,8 +175,8 @@
       "total_f1000_companies": 47,
       "public_ats_verified_companies": 47,
       "ats_openness_pct": 100.0,
-      "ai_postings": 41,
-      "postings_per_verified_company": 0.87,
+      "ai_postings": 52,
+      "postings_per_verified_company": 1.11,
       "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
       "top_cloud_stacks": [
         "GCP / Vertex AI",
@@ -185,7 +189,8 @@
         "SharePoint / M365"
       ],
       "top_compliance": [
-        "GDPR / CCPA / Privacy"
+        "GDPR / CCPA / Privacy",
+        "FedRAMP / Clearance / CMMC"
       ],
       "recommended_flagship_proof": "ai-platform-mesh",
       "opportunity_tier": "High Signal"
@@ -195,12 +200,12 @@
       "total_f1000_companies": 22,
       "public_ats_verified_companies": 22,
       "ats_openness_pct": 100.0,
-      "ai_postings": 33,
-      "postings_per_verified_company": 1.5,
+      "ai_postings": 40,
+      "postings_per_verified_company": 1.82,
       "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
       "top_cloud_stacks": [
-        "PyTorch",
         "AWS / Bedrock",
+        "Kubernetes / Docker",
         "Azure / Azure OpenAI"
       ],
       "top_legacy_systems": [
@@ -221,8 +226,8 @@
       "total_f1000_companies": 44,
       "public_ats_verified_companies": 44,
       "ats_openness_pct": 100.0,
-      "ai_postings": 31,
-      "postings_per_verified_company": 0.7,
+      "ai_postings": 33,
+      "postings_per_verified_company": 0.75,
       "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
       "top_cloud_stacks": [
         "Azure / Azure OpenAI",
@@ -246,19 +251,22 @@
       "total_f1000_companies": 25,
       "public_ats_verified_companies": 25,
       "ats_openness_pct": 100.0,
-      "ai_postings": 25,
-      "postings_per_verified_company": 1.0,
+      "ai_postings": 26,
+      "postings_per_verified_company": 1.04,
       "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
       "top_cloud_stacks": [
+        "PyTorch",
         "GCP / Vertex AI",
-        "AWS / Bedrock",
-        "LangChain / LangGraph / MCP"
+        "Hugging Face"
       ],
       "top_legacy_systems": [
         "SharePoint / M365",
+        "Kafka / Spark / Airflow",
         "SCADA / PLC / OT"
       ],
-      "top_compliance": [],
+      "top_compliance": [
+        "GDPR / CCPA / Privacy"
+      ],
       "recommended_flagship_proof": "ai-platform-mesh",
       "opportunity_tier": "High Signal"
     },
@@ -267,8 +275,8 @@
       "total_f1000_companies": 25,
       "public_ats_verified_companies": 25,
       "ats_openness_pct": 100.0,
-      "ai_postings": 18,
-      "postings_per_verified_company": 0.72,
+      "ai_postings": 25,
+      "postings_per_verified_company": 1.0,
       "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
       "top_cloud_stacks": [
         "AWS / Bedrock",
@@ -285,45 +293,50 @@
       "opportunity_tier": "High Signal"
     },
     {
-      "sector": "Telecommunications",
-      "total_f1000_companies": 17,
-      "public_ats_verified_companies": 17,
-      "ats_openness_pct": 100.0,
-      "ai_postings": 18,
-      "postings_per_verified_company": 1.06,
-      "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
-      "top_cloud_stacks": [
-        "GCP / Vertex AI",
-        "Kubernetes / Docker",
-        "PyTorch"
-      ],
-      "top_legacy_systems": [
-        "Salesforce"
-      ],
-      "top_compliance": [
-        "SOC 2 / ISO 27001",
-        "NIST AI RMF"
-      ],
-      "recommended_flagship_proof": "inferlens-bench",
-      "opportunity_tier": "High Signal"
-    },
-    {
       "sector": "Energy",
       "total_f1000_companies": 139,
       "public_ats_verified_companies": 139,
       "ats_openness_pct": 100.0,
-      "ai_postings": 17,
-      "postings_per_verified_company": 0.12,
+      "ai_postings": 23,
+      "postings_per_verified_company": 0.17,
       "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
       "top_cloud_stacks": [
-        "AWS / Bedrock",
-        "Azure / Azure OpenAI"
+        "Azure / Azure OpenAI",
+        "Databricks",
+        "RAG / Vector Search"
       ],
       "top_legacy_systems": [
         "SAP / S4HANA"
       ],
-      "top_compliance": [],
+      "top_compliance": [
+        "GDPR / CCPA / Privacy"
+      ],
       "recommended_flagship_proof": "ai-platform-mesh",
+      "opportunity_tier": "High Signal"
+    },
+    {
+      "sector": "Telecommunications",
+      "total_f1000_companies": 17,
+      "public_ats_verified_companies": 17,
+      "ats_openness_pct": 100.0,
+      "ai_postings": 20,
+      "postings_per_verified_company": 1.18,
+      "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
+      "top_cloud_stacks": [
+        "GCP / Vertex AI",
+        "LangChain / LangGraph / MCP",
+        "Kubernetes / Docker"
+      ],
+      "top_legacy_systems": [
+        "Kafka / Spark / Airflow",
+        "Salesforce"
+      ],
+      "top_compliance": [
+        "SOC 2 / ISO 27001",
+        "NIST AI RMF",
+        "GDPR / CCPA / Privacy"
+      ],
+      "recommended_flagship_proof": "inferlens-bench",
       "opportunity_tier": "High Signal"
     },
     {
@@ -331,8 +344,8 @@
       "total_f1000_companies": 34,
       "public_ats_verified_companies": 34,
       "ats_openness_pct": 100.0,
-      "ai_postings": 12,
-      "postings_per_verified_company": 0.35,
+      "ai_postings": 14,
+      "postings_per_verified_company": 0.41,
       "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
       "top_cloud_stacks": [
         "AWS / Bedrock",
@@ -356,8 +369,8 @@
       "total_f1000_companies": 15,
       "public_ats_verified_companies": 15,
       "ats_openness_pct": 100.0,
-      "ai_postings": 11,
-      "postings_per_verified_company": 0.73,
+      "ai_postings": 13,
+      "postings_per_verified_company": 0.87,
       "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
       "top_cloud_stacks": [
         "AWS / Bedrock",
@@ -367,7 +380,10 @@
       "top_legacy_systems": [
         "Kafka / Spark / Airflow"
       ],
-      "top_compliance": [],
+      "top_compliance": [
+        "SOC 2 / ISO 27001",
+        "NIST AI RMF"
+      ],
       "recommended_flagship_proof": "ai-platform-mesh",
       "opportunity_tier": "High Signal"
     },
@@ -379,9 +395,19 @@
       "ai_postings": 11,
       "postings_per_verified_company": 0.32,
       "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
-      "top_cloud_stacks": [],
-      "top_legacy_systems": [],
-      "top_compliance": [],
+      "top_cloud_stacks": [
+        "Azure / Azure OpenAI",
+        "AWS / Bedrock",
+        "GCP / Vertex AI"
+      ],
+      "top_legacy_systems": [
+        "SharePoint / M365"
+      ],
+      "top_compliance": [
+        "SOC 2 / ISO 27001",
+        "NIST AI RMF",
+        "GDPR / CCPA / Privacy"
+      ],
       "recommended_flagship_proof": "ai-platform-mesh",
       "opportunity_tier": "High Signal"
     },
@@ -407,7 +433,11 @@
       "ai_postings": 7,
       "postings_per_verified_company": 0.29,
       "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
-      "top_cloud_stacks": [],
+      "top_cloud_stacks": [
+        "Azure / Azure OpenAI",
+        "Databricks",
+        "Snowflake"
+      ],
       "top_legacy_systems": [],
       "top_compliance": [],
       "recommended_flagship_proof": "ai-platform-mesh",
@@ -421,10 +451,36 @@
       "ai_postings": 7,
       "postings_per_verified_company": 0.44,
       "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
-      "top_cloud_stacks": [],
+      "top_cloud_stacks": [
+        "RAG / Vector Search",
+        "Azure / Azure OpenAI",
+        "GCP / Vertex AI"
+      ],
+      "top_legacy_systems": [
+        "ServiceNow",
+        "Epic / HL7 / FHIR"
+      ],
+      "top_compliance": [
+        "GDPR / CCPA / Privacy"
+      ],
+      "recommended_flagship_proof": "clinical-audit-workbench",
+      "opportunity_tier": "Emerging"
+    },
+    {
+      "sector": "Media",
+      "total_f1000_companies": 20,
+      "public_ats_verified_companies": 20,
+      "ats_openness_pct": 100.0,
+      "ai_postings": 7,
+      "postings_per_verified_company": 0.35,
+      "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
+      "top_cloud_stacks": [
+        "Databricks",
+        "Snowflake"
+      ],
       "top_legacy_systems": [],
       "top_compliance": [],
-      "recommended_flagship_proof": "clinical-audit-workbench",
+      "recommended_flagship_proof": "dataforge-align",
       "opportunity_tier": "Emerging"
     },
     {
@@ -445,23 +501,6 @@
       ],
       "top_compliance": [],
       "recommended_flagship_proof": "ai-platform-mesh",
-      "opportunity_tier": "Emerging"
-    },
-    {
-      "sector": "Media",
-      "total_f1000_companies": 20,
-      "public_ats_verified_companies": 20,
-      "ats_openness_pct": 100.0,
-      "ai_postings": 4,
-      "postings_per_verified_company": 0.2,
-      "top_job_family": "JF03 \u00b7 Applied AI, RAG & Data Science",
-      "top_cloud_stacks": [
-        "Databricks",
-        "Snowflake"
-      ],
-      "top_legacy_systems": [],
-      "top_compliance": [],
-      "recommended_flagship_proof": "dataforge-align",
       "opportunity_tier": "Emerging"
     }
   ]
