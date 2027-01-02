@@ -1,7 +1,7 @@
 """Build the zero-CDN Signal Desk interactive Target Briefs page (docs/target-briefs.html).
 
 Reads live Fortune 1000 company receipts and open AI requisitions from
-data/fortune1000_jobs.sqlite for the 12 flagship target enterprises and renders
+data/fortune1000_jobs.sqlite for the 20 flagship target enterprises and renders
 a self-contained Ink-and-Paper HTML page with sector filters, live search,
 open-role previews, one-click Copy Outreach buttons, links to Markdown briefs
 and GitHub proof repos, and an explicit "What This Does Not Show" boundary.
@@ -93,7 +93,7 @@ FLAGSHIP_TARGETS: list[dict[str, Any]] = [
         "proof_repos": ["trustplane-firewall", "vericite-rag"],
         "outreach": (
             "Hi [Name] — I saw State Street is hiring across Agentic Workflows (JF04), AI Platform/Serving (JF05), "
-            "and AI Security/Model Risk (JF09) with 12 of 23 roles disclosing base compensation. I built "
+            "and AI Security/Model Risk (JF09) with 15 of 23 roles disclosing base compensation. I built "
             "trustplane-firewall (runtime prompt-injection shield with 64/64 passing tests and tamper-evident "
             "audit logs) and vericite-rag (citation-verified retrieval engineered to abstain and escalate to a "
             "human reviewer rather than hallucinate under SR 11-7 / Legal review). Happy to share a concise "
@@ -109,7 +109,7 @@ FLAGSHIP_TARGETS: list[dict[str, Any]] = [
         "proof_repos": ["dataforge-align", "ai-platform-mesh"],
         "outreach": (
             "Hi [Name] — I noticed Adobe is hiring across Applied AI (JF03), Frontier Research (JF01), "
-            "AI Safety/Security (JF09), and AI Product/Governance (JF12) across 23 live requisitions (8 disclosing "
+            "AI Safety/Security (JF09), and AI Product/Governance (JF12) across 23 live requisitions (11 disclosing "
             "base pay). I recently published dataforge-align (showing empirically how preference-data curation "
             "prevents alignment collapse under stronger optimization) and ai-platform-mesh (hard per-tenant FinOps "
             "spend caps via HTTP 429 plus 24/24 regression gates), backed by a live 23,893-role market census. "
@@ -125,8 +125,8 @@ FLAGSHIP_TARGETS: list[dict[str, Any]] = [
         "proof_repos": ["ai-platform-mesh", "trustplane-firewall", "vericite-rag"],
         "outreach": (
             "Hi [Name] — I saw MasterCard is expanding across Principal AI Platform Engineering (JF05) and "
-            "Applied ML/Graph Data Science (JF03) with 20 live requisitions (including Lead roles disclosing "
-            "$134k–$214k base bands). I built ai-platform-mesh (multi-tenant inference control plane with hard "
+            "Applied ML/Graph Data Science (JF03) with 20 live requisitions (6 roles disclosing base bands from "
+            "$134k to $266k). I built ai-platform-mesh (multi-tenant inference control plane with hard "
             "HTTP 429 spend caps and SHA-256 Proof Receipts), trustplane-firewall (runtime prompt-injection defense), "
             "and vericite-rag (citation-grounded abstention for regulated financial workflows). Happy to share a "
             "2-minute walkthrough of the control-plane architecture or live Fortune 1000 benchmark if relevant: "
@@ -226,6 +226,141 @@ FLAGSHIP_TARGETS: list[dict[str, Any]] = [
             "and vericite-rag (citation-checked retrieval that abstains rather than fabricates claims). Happy "
             "to send over a 2-minute walkthrough of the audit-receipt pipeline or live F1000 benchmark if helpful: "
             "https://mehtama1234.github.io/fortune-1000-ai-jobs/briefing.html."
+        ),
+    },
+    {
+        "company_slug": "general-mills",
+        "brief_file": "general-mills-brief.md",
+        "drill_pack": "JF05 / JF11",
+        "focus_tag": "Agentic Commerce, Supply-Chain ML & Model Inference",
+        "proof_repos": ["ai-platform-mesh", "inferlens-bench", "vericite-rag"],
+        "outreach": (
+            "Hi [Name] — I noticed General Mills is hiring across 16 live AI roles spanning Agentic Commerce "
+            "and Agentic AI (JF04), Model Inference/MLOps (JF05), and Supply Chain/Trade Optimization Data "
+            "Science (JF03, JF01), with 3 roles disclosing base ranges up to $215k. I built ai-platform-mesh "
+            "(deterministic multi-agent control plane with 41 ms p95 routing latency, per-tenant budget caps, "
+            "and 24/24 pre-release gates), inferlens-bench (serving-cost and latency sizing for production "
+            "inference), and vericite-rag (citation-checked retrieval for commercial and supply-chain knowledge "
+            "bases). Happy to share a 2-minute architecture walkthrough or our live Fortune 1000 AI hiring brief "
+            "if useful for your team: https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html."
+        ),
+    },
+    {
+        "company_slug": "hartford-financial-services-group",
+        "brief_file": "hartford-brief.md",
+        "drill_pack": "JF09 / JF05",
+        "focus_tag": "Model Risk Governance, Agentic Insurance & Applied AI",
+        "proof_repos": ["trustplane-firewall", "vericite-rag", "ai-platform-mesh"],
+        "outreach": (
+            "Hi [Name] — I saw The Hartford is hiring across 13 live AI requisitions spanning Model Risk & AI "
+            "Governance (JF09), Agentic Engineering (JF04), Applied AI Science (JF03, JF02), and AI Platform "
+            "(JF05), with 6 roles disclosing base ranges up to $166k. I built trustplane-firewall (runtime "
+            "prompt-injection shield with 64/64 passing tests and tamper-evident audit logs), vericite-rag "
+            "(abstention-first citation verification designed for insurance underwriting and SR 11-7 model risk "
+            "review), and ai-platform-mesh (24/24 deterministic pre-release gates with SHA-256 Proof Receipts). "
+            "Happy to share a concise 2-minute walkthrough of the governance and audit-receipt pipeline if "
+            "helpful: https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html."
+        ),
+    },
+    {
+        "company_slug": "chubb",
+        "brief_file": "chubb-brief.md",
+        "drill_pack": "JF09 / JF11",
+        "focus_tag": "Underwriting & Claims AI, Agentic Systems & AI Product",
+        "proof_repos": ["vericite-rag", "trustplane-firewall", "ai-platform-mesh"],
+        "outreach": (
+            "Hi [Name] — I noticed Chubb is expanding across 13 live AI requisitions covering Underwriting and "
+            "Claims Transformation AI (JF03), Agentic Systems (JF04), and AI Product Management (JF12). I built "
+            "vericite-rag (citation-grounded retrieval engineered to abstain and escalate to human reviewers "
+            "rather than fabricate policy or claims details), trustplane-firewall (deterministic runtime "
+            "prompt-injection defense with audit logs), and ai-platform-mesh (multi-tenant routing with hard "
+            "HTTP 429 spend caps and 24/24 pre-release gates). Would be glad to share a 2-minute walkthrough of "
+            "the abstention and audit architecture or our live Fortune 1000 benchmark if relevant: "
+            "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html."
+        ),
+    },
+    {
+        "company_slug": "visa",
+        "brief_file": "visa-brief.md",
+        "drill_pack": "JF11 / JF09",
+        "focus_tag": "Forward-Deployed AI, Fraud ML & Research",
+        "proof_repos": ["ai-platform-mesh", "trustplane-firewall", "inferlens-bench"],
+        "outreach": (
+            "Hi [Name] — I saw Visa is scaling across 13 live AI roles led by Director and Senior Director of "
+            "Forward Deployed Engineering (JF11), Director of AI Engineering and Featurespace Data Science "
+            "(JF03), and Staff Research Science (JF01). I built ai-platform-mesh (single-container pilot control "
+            "plane with 41 ms p95 routing latency, per-tenant budget enforcement, and downloadable SHA-256 Proof "
+            "Receipts), trustplane-firewall (runtime prompt-injection defense for regulated payments workflows), "
+            "and inferlens-bench (low-latency serving and failover sizing). Happy to send over a 2-minute "
+            "architecture walkthrough or our live Fortune 1000 AI hiring benchmark if useful for your "
+            "forward-deployed roadmap: https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html."
+        ),
+    },
+    {
+        "company_slug": "coca-cola",
+        "brief_file": "coca-cola-brief.md",
+        "drill_pack": "JF05 / JF11",
+        "focus_tag": "Supply-Chain Data Science, AI Solutions & Applied ML",
+        "proof_repos": ["ai-platform-mesh", "vericite-rag"],
+        "outreach": (
+            "Hi [Name] — I noticed Coca-Cola is hiring across 12 live AI requisitions spanning Supply Chain Lead "
+            "Data Science, AI/ML Solutions Engineering, and Application ML Engineering leadership (JF03). I built "
+            "ai-platform-mesh (multi-tenant AI control plane with hard per-tenant HTTP 429 FinOps spend caps, "
+            "41 ms p95 routing latency, and 24/24 deterministic pre-release gates) alongside vericite-rag "
+            "(citation-verified retrieval for global commercial and supply-chain knowledge bases). Happy to "
+            "share a 2-minute walkthrough of the control-plane architecture or our live Fortune 1000 AI hiring "
+            "benchmark if helpful: https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html."
+        ),
+    },
+    {
+        "company_slug": "pall",
+        "brief_file": "pall-brief.md",
+        "drill_pack": "JF10 / JF05",
+        "focus_tag": "AI Platform, Computational Bio/Protein Design & AI Security",
+        "proof_repos": ["clinical-audit-workbench", "ai-platform-mesh", "trustplane-firewall"],
+        "outreach": (
+            "Hi [Name] — I saw Pall is hiring across 12 live AI roles spanning AI Platform Architecture (JF05), "
+            "Computational Protein Design Bioinformatics (JF10), AI Security (JF09), and Forward-Deployed "
+            "Engineering (JF11), with 8 roles disclosing base ranges up to $260k. I built "
+            "clinical-audit-workbench (HIPAA Safe Harbor de-identification and 21 CFR Part 11 tamper-evident "
+            "audit exports for regulated life-sciences workflows), ai-platform-mesh (24/24 deterministic "
+            "pre-release gates and SHA-256 Proof Receipts), and trustplane-firewall (runtime prompt-injection "
+            "defense). Happy to share a 2-minute walkthrough of the audit-receipt and platform architecture if "
+            "relevant to your team: https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html."
+        ),
+    },
+    {
+        "company_slug": "equinix",
+        "brief_file": "equinix-brief.md",
+        "drill_pack": "JF05 / JF09",
+        "focus_tag": "AI Infrastructure, Trust & Eval, and AI Security",
+        "proof_repos": ["inferlens-bench", "trustplane-firewall", "ai-platform-mesh", "dataforge-align"],
+        "outreach": (
+            "Hi [Name] — I noticed Equinix is expanding across 12 live AI roles spanning AI Infrastructure and "
+            "Production Reliability (JF05), Principal AI Security (JF09), Trust & Evaluation (JF02), and Applied "
+            "ML leadership (JF03). I built inferlens-bench (hardware roofline, KV-cache, and multi-region "
+            "failover sizing for LLM serving economics), trustplane-firewall (runtime prompt-injection shield "
+            "blocking 41/42 adversarial probes with full audit logging), and ai-platform-mesh (41 ms p95 routing "
+            "with hard per-tenant budget caps) alongside dataforge-align for evaluation and alignment sweeps. "
+            "Happy to share a 2-minute technical walkthrough of the serving-roofline and trust stack if useful: "
+            "https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html."
+        ),
+    },
+    {
+        "company_slug": "honeywell-international",
+        "brief_file": "honeywell-brief.md",
+        "drill_pack": "JF05 / JF08",
+        "focus_tag": "Industrial Agentic AI Platform, Embedded ML & Ops",
+        "proof_repos": ["ai-platform-mesh", "physai-safety-sim", "inferlens-bench"],
+        "outreach": (
+            "Hi [Name] — I saw Honeywell International is hiring across 11 live AI requisitions spanning Senior "
+            "AI Platform Engineering for Agentic AI (JF05), AI Product Operations (JF04), and Lead/Senior AI "
+            "Software Engineering (JF03). I built ai-platform-mesh (deterministic multi-agent control plane with "
+            "24/24 pre-release gates, per-tenant spend caps, and SHA-256 Proof Receipts), physai-safety-sim "
+            "(deterministic safety-envelope verification for industrial and physical-AI control loops), and "
+            "inferlens-bench (latency and hardware roofline sizing for edge-to-cloud inference). Happy to share "
+            "a 2-minute architecture walkthrough or our live Fortune 1000 AI hiring brief if relevant to your "
+            "roadmap: https://mehtama1234.github.io/fortune-1000-ai-jobs/target-briefs.html."
         ),
     },
 ]
@@ -509,8 +644,8 @@ def render_html(data: dict[str, Any]) -> str:
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>12 Flagship Target-Company Briefs &amp; Outreach Desk — Signal Desk</title>
-<meta name="description" content="Zero-CDN Signal Desk interactive directory of 12 flagship Fortune 1000 AI hiring enterprises with live open requisitions, matched proof repos, and copyable 3-sentence outreach packets." />
+<title>{len(data['accounts'])} Flagship Target-Company Briefs &amp; Outreach Desk — Signal Desk</title>
+<meta name="description" content="Zero-CDN Signal Desk interactive directory of {len(data['accounts'])} flagship Fortune 1000 AI hiring enterprises with live open requisitions, matched proof repos, and copyable 3-sentence outreach packets." />
 <style>
   :root {{
     --paper: #f3ede2;
@@ -1114,10 +1249,10 @@ def render_html(data: dict[str, Any]) -> str:
   <header class="masthead">
     <div>
       <div class="eyebrow">Signal Desk · Fortune 1000 AI Hiring Audit · {_esc(data['snapshot_date'])}</div>
-      <h1>12 Flagship Target-Company Briefs &amp; Outreach Desk</h1>
+      <h1>{len(data['accounts'])} Flagship Target-Company Briefs &amp; Outreach Desk</h1>
       <p class="subtitle">
         Live SQLite-backed requisitions, matched CI-verified proof repositories, and ready-to-send
-        3-sentence hiring-manager outreach packets across 12 flagship Fortune 1000 AI hirers.
+        3-sentence hiring-manager outreach packets across {len(data['accounts'])} flagship Fortune 1000 AI hirers.
       </p>
     </div>
     <nav class="nav-links" aria-label="Desk navigation">

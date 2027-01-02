@@ -100,8 +100,8 @@ def test_target_briefs_and_outreach_packets_exist_without_banned_cliches() -> No
     assert BRIEFS_DIR.is_dir(), f"Missing directory: {BRIEFS_DIR}"
 
     brief_files = sorted(BRIEFS_DIR.glob("*-brief.md"))
-    assert len(brief_files) == 12, (
-        f"Expected 12 target brief files in {BRIEFS_DIR}, found {len(brief_files)}"
+    assert len(brief_files) == 20, (
+        f"Expected 20 target brief files in {BRIEFS_DIR}, found {len(brief_files)}"
     )
 
     outreach_path = BRIEFS_DIR / "OUTREACH_PACKETS.md"
