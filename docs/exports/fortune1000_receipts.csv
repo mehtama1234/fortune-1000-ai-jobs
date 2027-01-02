@@ -104,7 +104,7 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 103,TJX,Retailing,Specialty Retailers: Apparel,tjx.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:28:17.176068+00:00
 104,Time Warner,Media,Entertainment,timewarner.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:28:17.882033+00:00
 105,Macy's,Retailing,General Merchandisers,macysinc.com,linkedin_scrapecreators,indexed,200,1,1,2027-01-02T02:05:48.776711+00:00
-106,Nike,Apparel,Apparel,nike.com,linkedin_scrapecreators,indexed,200,2,8,2027-01-02T02:05:48.793393+00:00
+106,Nike,Apparel,Apparel,nike.com,linkedin_scrapecreators,indexed,200,2,9,2027-01-02T02:05:48.793393+00:00
 107,Tech Data,Wholesalers,Wholesalers: Electronics and Office Equipment,techdata.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:28:17.929143+00:00
 108,Avnet,Wholesalers,Wholesalers: Electronics and Office Equipment,avnet.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2027-01-02T02:05:48.820816+00:00
 109,Northwestern Mutual,Financials,"Insurance: Life, Health (Mutual)",northwesternmutual.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:28:18.009776+00:00
@@ -306,7 +306,7 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 305,Eastman Chemical,Chemicals,Chemicals,eastman.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:28:57.116737+00:00
 306,Dean Foods,"Food, Beverages & Tobacco",Food Consumer Products,deanfoods.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:28:57.158758+00:00
 307,AutoZone,Retailing,Specialty Retailers: Other,autozone.com,linkedin_scrapecreators,indexed,200,2,2,2026-12-31T16:28:57.843495+00:00
-308,MasterCard,Business Services,Financial Data Services,mastercard.com,linkedin_scrapecreators,indexed,200,4,15,2027-01-02T02:05:59.937479+00:00
+308,MasterCard,Business Services,Financial Data Services,mastercard.com,linkedin_scrapecreators,indexed,200,4,16,2027-01-02T02:05:59.937479+00:00
 309,Owens & Minor,Wholesalers,Wholesalers: Health Care,owens-minor.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:28:57.896068+00:00
 310,Hormel Foods,"Food, Beverages & Tobacco",Food Consumer Products,hormelfoods.com,oracle_orc,indexed,200,2,0,2027-01-02T02:03:52.109634+00:00
 311,GameStop,Retailing,Specialty Retailers: Other,gamestopcorp.com,linkedin_scrapecreators,indexed,200,2,2,2026-12-31T16:28:57.947584+00:00
@@ -333,7 +333,7 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 332,Ball,Materials,"Packaging, Containers",ball.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:29:00.906211+00:00
 333,Thrivent Financial for Lutherans,Financials,"Insurance: Life, Health (Mutual)",thrivent.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:29:00.950223+00:00
 334,Masco,Household Products,"Home Equipment, Furnishings",masco.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:29:01.029417+00:00
-335,Franklin Resources,Financials,Securities,franklinresources.com,linkedin_scrapecreators,indexed,200,1,0,2026-12-31T16:29:01.075370+00:00
+335,Franklin Resources,Financials,Securities,franklinresources.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:29:01.075370+00:00
 336,Avis Budget Group,Retailing,"Automotive Retailing, Services",avisbudgetgroup.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:29:01.160840+00:00
 337,Reynolds American,"Food, Beverages & Tobacco",Tobacco,reynoldsamerican.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:29:01.205496+00:00
 338,Becton Dickinson,Health Care,Medical Products and Equipment,bd.com,linkedin_scrapecreators,zero_ai_roles,200,0,4,2027-01-02T02:06:00.616311+00:00
@@ -371,7 +371,7 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 370,Williams,Energy,Energy,williams.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2027-01-02T02:06:00.633072+00:00
 371,Ashland,Chemicals,Chemicals,ashland.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:29:08.131284+00:00
 372,Interpublic Group,Business Services,"Advertising, marketing",interpublic.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:29:08.195191+00:00
-373,Blackstone Group,Financials,Diversified Financials,blackstone.com,linkedin_scrapecreators,indexed,200,5,4,2026-12-31T16:29:08.379245+00:00
+373,Blackstone Group,Financials,Diversified Financials,blackstone.com,linkedin_scrapecreators,indexed,200,5,5,2026-12-31T16:29:08.379245+00:00
 374,Ralph Lauren,Apparel,Apparel,ralphlauren.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:29:08.883341+00:00
 375,Quest Diagnostics,Health Care,Health Care: Pharmacy and Other Services,questdiagnostics.com,oracle_orc,zero_ai_roles,200,0,0,2027-01-02T02:03:56.496475+00:00
 376,Hershey,"Food, Beverages & Tobacco",Food Consumer Products,thehersheycompany.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:29:09.034551+00:00
@@ -420,7 +420,7 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 419,Cablevision Systems,Telecommunications,Telecommunications,cablevision.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:29:16.057420+00:00
 420,Anixter International,Wholesalers,Wholesalers: Diversified,anixter.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:29:16.102017+00:00
 421,EMCOR Group,Engineering & Construction,"Engineering, Construction",emcorgroup.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:29:16.170562+00:00
-422,Fidelity National Information Services,Business Services,Financial Data Services,fisglobal.com,linkedin_scrapecreators,indexed,200,3,2,2026-12-31T16:29:16.900132+00:00
+422,Fidelity National Information Services,Business Services,Financial Data Services,fisglobal.com,linkedin_scrapecreators,indexed,200,3,3,2026-12-31T16:29:16.900132+00:00
 423,Barnes & Noble,Retailing,Specialty Retailers: Other,barnesandnobleinc.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:29:16.966821+00:00
 424,KBR,Engineering & Construction,"Engineering, Construction",kbr.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:29:17.029062+00:00
 425,Auto-Owners Insurance,Financials,Insurance: Property and Casualty (Mutual),auto-owners.com,linkedin_scrapecreators,indexed,200,2,4,2027-01-02T02:06:01.616324+00:00
@@ -504,7 +504,7 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 503,Hexion,Chemicals,Chemicals,hexion.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:29:29.930856+00:00
 504,Markel,Financials,Insurance: Property and Casualty (Stock),markelcorp.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:29:30.034764+00:00
 505,Noble Energy,Energy,"Mining, Crude-Oil Production",nobleenergyinc.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:29:30.203430+00:00
-506,Leidos Holdings,Technology,Information Technology Services,leidos.com,linkedin_scrapecreators,indexed,200,6,5,2026-12-31T16:29:30.786460+00:00
+506,Leidos Holdings,Technology,Information Technology Services,leidos.com,linkedin_scrapecreators,indexed,200,6,6,2026-12-31T16:29:30.786460+00:00
 507,Rockwell Collins,Aerospace & Defense,Aerospace and Defense,rockwellcollins.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:29:30.902276+00:00
 508,Airgas,Wholesalers,Wholesalers: Diversified,airgas.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:29:30.943121+00:00
 509,Sprague Resources,Wholesalers,Wholesalers: Diversified,spragueenergy.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:29:31.219005+00:00
@@ -680,9 +680,9 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 679,Fossil Group,Apparel,Apparel,fossilgroup.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:04.054858+00:00
 680,Nasdaq OMX Group,Financials,Securities,nasdaqomx.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:04.927837+00:00
 681,Country Financial,Financials,Insurance: Property and Casualty (Mutual),countryfinancial.com,linkedin_scrapecreators,zero_ai_roles,200,0,1,2027-01-02T02:06:08.955894+00:00
-682,Snap-on,Industrials,Industrial Machinery,snapon.com,linkedin_scrapecreators,indexed,200,7,5,2026-12-31T16:30:04.998628+00:00
+682,Snap-on,Industrials,Industrial Machinery,snapon.com,linkedin_scrapecreators,indexed,200,7,7,2026-12-31T16:30:04.998628+00:00
 683,Pinnacle West Capital,Energy,Utilities: Gas and Electric,pinnaclewest.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:05.042377+00:00
-684,EchoStar,Technology,Network and Other Communications Equipment,echostar.com,linkedin_scrapecreators,indexed,200,5,1,2026-12-31T16:30:05.099370+00:00
+684,EchoStar,Technology,Network and Other Communications Equipment,echostar.com,linkedin_scrapecreators,indexed,200,5,5,2026-12-31T16:30:05.099370+00:00
 685,Systemax,Retailing,Specialty Retailers: Other,systemax.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:05.148952+00:00
 686,WhiteWave Foods,"Food, Beverages & Tobacco",Food Consumer Products,whitewave.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:05.237524+00:00
 687,CUNA Mutual Group,Financials,"Insurance: Life, Health (stock)",cunamutual.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2027-01-02T02:06:08.957163+00:00
@@ -694,20 +694,20 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 693,Lennox International,Industrials,Industrial Machinery,lennoxinternational.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:05.964847+00:00
 694,Enable Midstream Partners,Energy,Pipelines,enablemidstream.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:06.061392+00:00
 695,Hubbell,Industrials,"Electronics, Electrical Equip.",hubbell.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:06.104642+00:00
-696,Unisys,Technology,Information Technology Services,unisys.com,linkedin_scrapecreators,indexed,200,2,2,2027-01-02T02:06:09.774649+00:00
+696,Unisys,Technology,Information Technology Services,unisys.com,linkedin_scrapecreators,indexed,200,2,4,2027-01-02T02:06:09.774649+00:00
 697,Alliant Energy,Energy,Utilities: Gas and Electric,alliantenergy.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:06.152175+00:00
-698,Welltower,Financials,Real estate,welltower.com,linkedin_scrapecreators,indexed,200,1,0,2026-12-31T16:30:06.832299+00:00
-699,Moody's,Financials,Diversified Financials,moodys.com,linkedin_scrapecreators,indexed,200,1,0,2026-12-31T16:30:06.940258+00:00
+698,Welltower,Financials,Real estate,welltower.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:30:06.832299+00:00
+699,Moody's,Financials,Diversified Financials,moodys.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:30:06.940258+00:00
 700,C.R. Bard,Health Care,Medical Products and Equipment,crbard.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:07.032182+00:00
 701,Urban Outfitters,Retailing,Specialty Retailers: Apparel,urbanoutfittersinc.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:07.075187+00:00
-702,Church & Dwight,Household Products,Household and Personal Products,churchdwight.com,linkedin_scrapecreators,indexed,200,3,3,2027-01-02T02:06:09.823377+00:00
+702,Church & Dwight,Household Products,Household and Personal Products,churchdwight.com,linkedin_scrapecreators,indexed,200,3,6,2027-01-02T02:06:09.823377+00:00
 703,American Eagle Outfitters,Retailing,Specialty Retailers: Apparel,ae.com,oracle_orc,zero_ai_roles,200,0,0,2027-01-02T02:04:41.322715+00:00
 704,Oaktree Capital Group,Financials,Securities,oaktreecapital.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2027-01-02T02:06:10.008660+00:00
-705,Regal Beloit,Industrials,"Electronics, Electrical Equip.",regalbeloit.com,linkedin_scrapecreators,indexed,200,1,0,2026-12-31T16:30:07.120919+00:00
+705,Regal Beloit,Industrials,"Electronics, Electrical Equip.",regalbeloit.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:30:07.120919+00:00
 706,Tailored Brands,Retailing,Specialty Retailers: Apparel,menswearhouse.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:07.883665+00:00
 707,Cooper-Standard Holdings,Motor Vehicles & Parts,Motor Vehicles and Parts,cooperstandard.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:07.953062+00:00
 708,W.R. Grace,Chemicals,Chemicals,grace.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:08.007698+00:00
-709,Ulta Salon Cosmetics & Fragrance,Retailing,Specialty Retailers: Other,ulta.com,linkedin_scrapecreators,indexed,200,1,0,2026-12-31T16:30:08.007698+00:00
+709,Ulta Salon Cosmetics & Fragrance,Retailing,Specialty Retailers: Other,ulta.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:30:08.007698+00:00
 710,Hawaiian Electric Industries,Energy,Utilities: Gas and Electric,hei.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:08.109520+00:00
 711,SkyWest,Transportation,Airlines,skywest.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:08.166584+00:00
 712,Green Plains,Energy,Energy,gpreinc.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:08.882193+00:00
@@ -715,7 +715,7 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 714,NBTY,Health Care,Pharmaceuticals,nbty.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:08.957785+00:00
 715,Carlisle,Materials,"Building Materials, Glass",carlisle.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:09.021825+00:00
 716,United Refining,Energy,Petroleum Refining,urc.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:09.065322+00:00
-717,Tesla Motors,Motor Vehicles & Parts,Motor Vehicles and Parts,teslamotors.com,linkedin_scrapecreators,indexed,200,1,0,2026-12-31T16:30:09.153228+00:00
+717,Tesla Motors,Motor Vehicles & Parts,Motor Vehicles and Parts,teslamotors.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:30:09.153228+00:00
 718,Groupon,Technology,Internet Services and Retailing,groupon.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:09.154227+00:00
 719,Landstar System,Transportation,"Trucking, Truck Leasing",landstar.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:09.155229+00:00
 720,Patterson-UTI Energy,Energy,"Oil and Gas Equipment, Services",patenergy.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:09.923830+00:00
@@ -747,7 +747,7 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 746,Apollo Education Group,Business Services,Education,apollogrp.edu,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:13.129843+00:00
 747,Westinghouse Air Brake Technologies,Industrials,Industrial Machinery,wabtec.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:13.930698+00:00
 748,SunPower,Energy,Energy,sunpower.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:14.130075+00:00
-749,Warner Music Group,Media,Entertainment,wmg.com,linkedin_scrapecreators,indexed,200,2,1,2027-01-02T02:06:12.061307+00:00
+749,Warner Music Group,Media,Entertainment,wmg.com,linkedin_scrapecreators,indexed,200,2,3,2027-01-02T02:06:12.061307+00:00
 750,American Water Works,Energy,zMiscellaneous,amwater.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:14.177152+00:00
 751,H&R Block,Financials,Diversified Financials,hrblock.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:14.915823+00:00
 752,Mercury General,Financials,Insurance: Property and Casualty (Stock),mercuryinsurance.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:15.224935+00:00
@@ -755,7 +755,7 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 754,Service Corp. International,Business Services,zMiscellaneous,sci-corp.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:16.191058+00:00
 755,Vulcan Materials,Materials,"Building Materials, Glass",vulcanmaterials.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:16.223560+00:00
 756,Brown-Forman,"Food, Beverages & Tobacco",Beverages,brown-forman.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2027-01-02T02:06:12.069398+00:00
-757,Regal Entertainment Group,Media,Entertainment,regmovies.com,linkedin_scrapecreators,indexed,200,1,0,2026-12-31T16:30:16.957443+00:00
+757,Regal Entertainment Group,Media,Entertainment,regmovies.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:30:16.957443+00:00
 758,Tempur Sealy International,Household Products,"Home Equipment, Furnishings",tempursealy.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2027-01-02T02:06:13.230517+00:00
 759,Steelcase,Household Products,"Home Equipment, Furnishings",steelcase.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:17.046858+00:00
 760,MWI Veterinary Supply,Wholesalers,Wholesalers: Diversified,mwivet.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:17.086553+00:00
@@ -763,14 +763,14 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 762,Sprouts Farmers Market,Food & Drug Stores,Food and Drug Stores,sprouts.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:17.129998+00:00
 763,Sabre,Technology,Internet Services and Retailing,sabre.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:17.934248+00:00
 764,Martin Marietta Materials,Materials,"Building Materials, Glass",martinmarietta.com,linkedin_scrapecreators,zero_ai_roles,200,0,1,2027-01-02T02:06:13.636888+00:00
-765,Huntington Bancshares,Financials,Commercial Banks,huntington.com,linkedin_scrapecreators,indexed,200,1,0,2026-12-31T16:30:18.006613+00:00
+765,Huntington Bancshares,Financials,Commercial Banks,huntington.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:30:18.006613+00:00
 766,Alere,Health Care,Medical Products and Equipment,alere.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:18.094527+00:00
 767,TreeHouse Foods,"Food, Beverages & Tobacco",Food Consumer Products,treehousefoods.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2027-01-02T02:06:13.864118+00:00
 768,Arch Coal,Energy,"Mining, Crude-Oil Production",archcoal.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:18.176854+00:00
-769,KLA-Tencor,Technology,Semiconductors and Other Electronic Components,kla-tencor.com,linkedin_scrapecreators,indexed,200,3,0,2026-12-31T16:30:18.897466+00:00
+769,KLA-Tencor,Technology,Semiconductors and Other Electronic Components,kla-tencor.com,linkedin_scrapecreators,indexed,200,3,3,2026-12-31T16:30:18.897466+00:00
 770,Crane,Industrials,Industrial Machinery,craneco.com,smartrecruiters,zero_ai_roles,200,0,0,2027-01-02T02:04:48.811689+00:00
 771,Iasis Healthcare,Health Care,Health Care: Medical Facilities,iasishealthcare.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:19.008306+00:00
-772,BWX Technologies,Industrials,Industrial Machinery,bwxt.com,linkedin_scrapecreators,indexed,200,1,0,2026-12-31T16:30:19.047415+00:00
+772,BWX Technologies,Industrials,Industrial Machinery,bwxt.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:30:19.047415+00:00
 773,Dentsply Sirona,Health Care,Medical Products and Equipment,dentsplysirona.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:19.047415+00:00
 774,Tribune Media,Media,Entertainment,tribunemedia.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:19.161916+00:00
 775,ScanSource,Wholesalers,Wholesalers: Electronics and Office Equipment,scansource.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:19.643389+00:00
@@ -807,7 +807,7 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 806,Wolverine World Wide,Apparel,Apparel,wolverineworldwide.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2027-01-02T02:06:15.934280+00:00
 807,DST Systems,Business Services,Financial Data Services,dstsystems.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:24.322749+00:00
 808,Legg Mason,Financials,Securities,leggmason.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:24.963447+00:00
-809,Teradata,Technology,Computer Software,teradata.com,linkedin_scrapecreators,indexed,200,5,1,2026-12-31T16:30:25.024059+00:00
+809,Teradata,Technology,Computer Software,teradata.com,linkedin_scrapecreators,indexed,200,5,5,2026-12-31T16:30:25.024059+00:00
 810,Aaron's,Retailing,Specialty Retailers: Other,aarons.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:25.319952+00:00
 811,Antero Resources,Energy,"Mining, Crude-Oil Production",anteroresources.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:25.591384+00:00
 812,Metaldyne Performance Group,Motor Vehicles & Parts,Motor Vehicles and Parts,mpgdriven.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:25.882810+00:00
@@ -815,7 +815,7 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 814,Vornado Realty Trust,Financials,Real estate,vno.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:26.021493+00:00
 815,Boyd Gaming,"Hotels, Resturants & Leisure","Hotels, Casinos, Resorts",boydgaming.com,smartrecruiters,zero_ai_roles,200,0,0,2027-01-02T02:04:55.562391+00:00
 816,Covance,Health Care,Health Care: Pharmacy and Other Services,labcorp.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:26.122952+00:00
-817,Armstrong World Industries,Materials,"Building Materials, Glass",armstrong.com,linkedin_scrapecreators,indexed,200,1,0,2026-12-31T16:30:26.960818+00:00
+817,Armstrong World Industries,Materials,"Building Materials, Glass",armstrong.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:30:26.960818+00:00
 818,Cracker Barrel Old Country Store,"Hotels, Resturants & Leisure",Food Services,crackerbarrel.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:27.005497+00:00
 819,Chico's FAS,Retailing,Specialty Retailers: Apparel,chicosfas.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:27.047733+00:00
 820,Scripps Networks Interactive,Media,Entertainment,scrippsnetworksinteractive.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:27.047733+00:00
@@ -823,7 +823,7 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 822,Concho Resources,Energy,"Mining, Crude-Oil Production",concho.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:27.135044+00:00
 823,ITT,Industrials,Industrial Machinery,itt.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:28.019835+00:00
 824,HCC Insurance Holdings,Financials,Insurance: Property and Casualty (Stock),hcc.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:28.062244+00:00
-825,Moog,Aerospace & Defense,Aerospace and Defense,moog.com,linkedin_scrapecreators,indexed,200,2,3,2027-01-02T02:06:15.943823+00:00
+825,Moog,Aerospace & Defense,Aerospace and Defense,moog.com,linkedin_scrapecreators,indexed,200,2,4,2027-01-02T02:06:15.943823+00:00
 826,IMS Health Holdings,Health Care,Health Care: Pharmacy and Other Services,imshealth.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:28.095394+00:00
 827,Cinemark Holdings,Media,Entertainment,cinemark.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:28.111893+00:00
 828,Comerica,Financials,Commercial Banks,comerica.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:28.201882+00:00
@@ -854,13 +854,13 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 853,Schnitzer Steel Industries,Materials,Metals,schnitzersteel.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:34.961173+00:00
 854,Universal,"Food, Beverages & Tobacco",Tobacco,universalcorp.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:34.997273+00:00
 855,ANN,Retailing,Specialty Retailers: Apparel,anninc.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:35.870130+00:00
-856,Hologic,Health Care,Medical Products and Equipment,hologic.com,linkedin_scrapecreators,indexed,200,2,0,2026-12-31T16:30:36.030508+00:00
+856,Hologic,Health Care,Medical Products and Equipment,hologic.com,linkedin_scrapecreators,indexed,200,2,2,2026-12-31T16:30:36.030508+00:00
 857,Panera Bread,"Hotels, Resturants & Leisure",Food Services,panerabread.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:36.985755+00:00
 858,AOL,Technology,Internet Services and Retailing,corp.aol.com,greenhouse,zero_ai_roles,200,0,0,2027-01-02T02:04:58.259046+00:00
-859,SM Energy,Energy,"Mining, Crude-Oil Production",sm-energy.com,linkedin_scrapecreators,indexed,200,1,0,2026-12-31T16:30:37.988596+00:00
+859,SM Energy,Energy,"Mining, Crude-Oil Production",sm-energy.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:30:37.988596+00:00
 860,Paychex,Business Services,Diversified Outsourcing Services,paychex.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:38.030983+00:00
 861,PriceSmart,Retailing,Specialty Retailers: Other,pricesmart.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:38.336849+00:00
-862,Autodesk,Technology,Computer Software,autodesk.com,linkedin_scrapecreators,indexed,200,4,1,2026-12-31T16:30:38.902107+00:00
+862,Autodesk,Technology,Computer Software,autodesk.com,linkedin_scrapecreators,indexed,200,4,4,2026-12-31T16:30:38.902107+00:00
 863,Affiliated Managers Group,Financials,Securities,amg.com,greenhouse,zero_ai_roles,200,0,0,2027-01-02T02:04:58.856612+00:00
 864,Tops Holding,Food & Drug Stores,Food and Drug Stores,topsmarkets.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:39.010860+00:00
 865,Dynegy,Energy,Energy,dynegy.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:39.959046+00:00
@@ -872,19 +872,19 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 871,Momentive Performance Materials,Chemicals,Chemicals,momentive.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:43.121772+00:00
 872,EnerSys,Industrials,"Electronics, Electrical Equip.",enersys.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:43.200283+00:00
 873,Donaldson,Industrials,Industrial Machinery,donaldson.com,linkedin_scrapecreators,zero_ai_roles,200,0,2,2027-01-02T02:06:17.011250+00:00
-874,EQT,Energy,Energy,eqt.com,linkedin_scrapecreators,indexed,200,1,0,2026-12-31T16:30:43.200820+00:00
-875,Monster Beverage,"Food, Beverages & Tobacco",Beverages,monsterbevcorp.com,linkedin_scrapecreators,indexed,200,1,0,2026-12-31T16:30:43.337390+00:00
+874,EQT,Energy,Energy,eqt.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:30:43.200820+00:00
+875,Monster Beverage,"Food, Beverages & Tobacco",Beverages,monsterbevcorp.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:30:43.337390+00:00
 876,PC Connection,Retailing,Specialty Retailers: Other,pcconnection.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:43.913646+00:00
 877,Total System Services,Business Services,Financial Data Services,tsys.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:30:44.195422+00:00
 878,ServiceMaster Global Holdings,Business Services,Diversified Outsourcing Services,servicemaster.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:44.290451+00:00
-879,Medical Mutual of Ohio,Financials,"Insurance: Life, Health (Mutual)",medmutual.com,linkedin_scrapecreators,indexed,200,2,0,2026-12-31T16:30:44.987883+00:00
+879,Medical Mutual of Ohio,Financials,"Insurance: Life, Health (Mutual)",medmutual.com,linkedin_scrapecreators,indexed,200,2,2,2026-12-31T16:30:44.987883+00:00
 880,Applied Industrial Technologies,Wholesalers,Wholesalers: Diversified,applied.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:45.054104+00:00
 881,Maxim Integrated Products,Technology,Semiconductors and Other Electronic Components,maximintegrated.com,smartrecruiters,zero_ai_roles,200,0,0,2027-01-02T02:05:00.047459+00:00
 882,OGE Energy,Energy,Utilities: Gas and Electric,oge.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:45.138960+00:00
 883,A. Schulman,Chemicals,Chemicals,aschulman.com,smartrecruiters,zero_ai_roles,200,0,0,2027-01-02T02:05:00.131801+00:00
-884,Equinix,Telecommunications,Telecommunications,equinix.com,linkedin_scrapecreators,indexed,200,2,10,2027-01-02T02:06:17.696656+00:00
+884,Equinix,Telecommunications,Telecommunications,equinix.com,linkedin_scrapecreators,indexed,200,2,12,2027-01-02T02:06:17.696656+00:00
 885,Mednax,Health Care,Health Care: Pharmacy and Other Services,mednax.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:45.219507+00:00
-886,Equifax,Business Services,Financial Data Services,equifax.com,linkedin_scrapecreators,indexed,200,1,7,2026-12-31T16:30:45.924710+00:00
+886,Equifax,Business Services,Financial Data Services,equifax.com,linkedin_scrapecreators,indexed,200,1,8,2026-12-31T16:30:45.924710+00:00
 887,CalAtlantic Group,Engineering & Construction,Homebuilders,calatlantichomes.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:45.998034+00:00
 888,Denbury Resources,Energy,"Mining, Crude-Oil Production",denbury.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:46.124677+00:00
 889,Cimarex Energy,Energy,"Mining, Crude-Oil Production",cimarex.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:46.194041+00:00
@@ -898,25 +898,25 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 897,Trimble Navigation,Technology,"Scientific,Photographic and Control Equipment",trimble.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:48.156793+00:00
 898,Teledyne Technologies,Technology,"Scientific,Photographic and Control Equipment",teledyne.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:48.231835+00:00
 899,Acuity Brands,Industrials,"Electronics, Electrical Equip.",acuitybrands.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:48.261670+00:00
-900,Skechers U.S.A.,Apparel,Apparel,skx.com,linkedin_scrapecreators,indexed,200,2,0,2026-12-31T16:30:48.339537+00:00
+900,Skechers U.S.A.,Apparel,Apparel,skx.com,linkedin_scrapecreators,indexed,200,2,2,2026-12-31T16:30:48.339537+00:00
 901,Xilinx,Technology,Semiconductors and Other Electronic Components,xilinx.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:48.898119+00:00
-902,Plexus,Technology,Semiconductors and Other Electronic Components,plexus.com,linkedin_scrapecreators,indexed,200,1,0,2026-12-31T16:30:49.903028+00:00
+902,Plexus,Technology,Semiconductors and Other Electronic Components,plexus.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:30:49.903028+00:00
 903,Newfield Exploration,Energy,"Mining, Crude-Oil Production",newfield.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:49.963569+00:00
 904,TransDigm Group,Aerospace & Defense,Aerospace and Defense,transdigm.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:50.060024+00:00
 905,Kar Auction Services,Wholesalers,Wholesalers: Diversified,karauctionservices.com,linkedin_scrapecreators,zero_ai_roles,200,0,1,2027-01-02T02:06:17.879873+00:00
 906,Mueller Industries,Industrials,Industrial Machinery,muellerindustries.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:50.135364+00:00
 907,Zions Bancorp.,Financials,Commercial Banks,zionsbancorporation.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:50.203657+00:00
-908,Insperity,Business Services,Diversified Outsourcing Services,insperity.com,linkedin_scrapecreators,indexed,200,1,0,2026-12-31T16:30:50.843408+00:00
+908,Insperity,Business Services,Diversified Outsourcing Services,insperity.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:30:50.843408+00:00
 909,XPO Logistics,Transportation,Transportation and Logistics,xpo.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:50.981005+00:00
 910,Sears Hometown & Outlet Stores,Retailing,Specialty Retailers: Other,shos.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:51.030695+00:00
 911,A.O. Smith,Industrials,"Electronics, Electrical Equip.",aosmith.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:51.077707+00:00
 912,Alliance One International,"Food, Beverages & Tobacco",Tobacco,aointl.com,oracle_orc,zero_ai_roles,200,0,0,2027-01-02T02:05:01.544511+00:00
-913,Take-Two Interactive Software,Technology,Computer Software,take2games.com,linkedin_scrapecreators,indexed,200,1,0,2026-12-31T16:30:51.138043+00:00
+913,Take-Two Interactive Software,Technology,Computer Software,take2games.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:30:51.138043+00:00
 914,hhgregg,Retailing,Specialty Retailers: Other,hhgregg.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:51.514236+00:00
 915,RPC,Energy,"Oil and Gas Equipment, Services",rpc.net,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:51.982742+00:00
 916,NewMarket,Chemicals,Chemicals,newmarket.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:52.051949+00:00
 917,Beacon Roofing Supply,Wholesalers,Wholesalers: Diversified,becn.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:52.118213+00:00
-918,Edwards Lifesciences,Health Care,Medical Products and Equipment,edwards.com,linkedin_scrapecreators,indexed,200,2,3,2027-01-02T02:06:18.028736+00:00
+918,Edwards Lifesciences,Health Care,Medical Products and Equipment,edwards.com,linkedin_scrapecreators,indexed,200,2,5,2027-01-02T02:06:18.028736+00:00
 919,Triple-S Management,Health Care,Health Care: Insurance and Managed Care,triplesmanagement.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:52.166370+00:00
 920,Hawaiian Holdings,Transportation,Airlines,hawaiianairlines.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:53.099890+00:00
 921,Heartland Payment Systems,Business Services,Financial Data Services,heartlandpaymentsystems.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:53.174857+00:00
@@ -924,8 +924,8 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 923,Magellan Midstream Partners,Energy,Pipelines,magellanlp.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2027-01-02T02:06:18.108625+00:00
 924,Outerwall,Retailing,Specialty Retailers: Other,outerwall.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:53.287658+00:00
 925,KapStone Paper & Packaging,Materials,"Packaging, Containers",kapstonepaper.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:53.318551+00:00
-926,Alliance Holdings,Energy,"Mining, Crude-Oil Production",ahgp.com,linkedin_scrapecreators,indexed,200,1,0,2026-12-31T16:30:53.695690+00:00
-927,Skyworks Solutions,Technology,Semiconductors and Other Electronic Components,skyworksinc.com,linkedin_scrapecreators,indexed,200,2,0,2026-12-31T16:30:54.132553+00:00
+926,Alliance Holdings,Energy,"Mining, Crude-Oil Production",ahgp.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:30:53.695690+00:00
+927,Skyworks Solutions,Technology,Semiconductors and Other Electronic Components,skyworksinc.com,linkedin_scrapecreators,indexed,200,2,2,2026-12-31T16:30:54.132553+00:00
 928,Ciena,Technology,Network and Other Communications Equipment,ciena.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:54.297986+00:00
 929,Granite Construction,Engineering & Construction,"Engineering, Construction",graniteconstruction.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2027-01-02T02:06:18.693909+00:00
 930,Education Management,Business Services,Education,edmc.edu,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:54.973735+00:00
@@ -948,7 +948,7 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 947,Brocade Communications Systems,Technology,Network and Other Communications Equipment,brocade.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:59.171558+00:00
 948,Greenbrier Cos.,Transportation,Transportation Equipment,gbrx.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:59.301277+00:00
 949,AMC Networks,Media,Entertainment,amcnetworks.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2027-01-02T02:06:18.997361+00:00
-950,Kemper,Financials,Insurance: Property and Casualty (Stock),kemper.com,linkedin_scrapecreators,indexed,200,1,1,2027-01-02T02:06:19.110146+00:00
+950,Kemper,Financials,Insurance: Property and Casualty (Stock),kemper.com,linkedin_scrapecreators,indexed,200,1,2,2027-01-02T02:06:19.110146+00:00
 951,Ocwen Financial,Financials,Diversified Financials,ocwen.com,oracle_orc,indexed,200,1,0,2027-01-02T02:05:07.445202+00:00
 952,Public Storage,Business Services,zMiscellaneous,publicstorage.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:30:59.301828+00:00
 953,TriNet Group,Business Services,Diversified Outsourcing Services,trinet.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:31:00.024862+00:00
@@ -957,7 +957,7 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 956,Tower International,Motor Vehicles & Parts,Motor Vehicles and Parts,towerinternational.com,smartrecruiters,zero_ai_roles,200,0,0,2027-01-02T02:05:07.698539+00:00
 957,Meritage Homes,Engineering & Construction,Homebuilders,meritagehomes.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:31:00.253440+00:00
 958,MarkWest Energy Partners,Energy,Pipelines,markwest.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:31:00.968737+00:00
-959,Bio-Rad Laboratories,Health Care,Medical Products and Equipment,bio-rad.com,linkedin_scrapecreators,indexed,200,3,0,2026-12-31T16:31:01.053182+00:00
+959,Bio-Rad Laboratories,Health Care,Medical Products and Equipment,bio-rad.com,linkedin_scrapecreators,indexed,200,3,3,2026-12-31T16:31:01.053182+00:00
 960,TrueBlue,Business Services,Temporary Help,trueblue.com,oracle_orc,zero_ai_roles,200,0,0,2027-01-02T02:05:07.703219+00:00
 961,Cabot Oil & Gas,Energy,"Mining, Crude-Oil Production",cabotog.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:31:01.053748+00:00
 962,Carpenter Technology,Materials,Metals,cartech.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2027-01-02T02:06:19.757323+00:00
@@ -971,7 +971,7 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 970,Popular,Financials,Commercial Banks,popular.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:31:03.073912+00:00
 971,Werner Enterprises,Transportation,"Trucking, Truck Leasing",werner.com,workday,zero_ai_roles,200,0,0,2027-01-02T02:05:09.982987+00:00
 972,Esterline Technologies,Aerospace & Defense,Aerospace and Defense,esterline.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:31:03.153643+00:00
-973,Intuitive Surgical,Health Care,Medical Products and Equipment,intuitivesurgical.com,linkedin_scrapecreators,indexed,200,4,0,2026-12-31T16:31:03.224179+00:00
+973,Intuitive Surgical,Health Care,Medical Products and Equipment,intuitivesurgical.com,linkedin_scrapecreators,indexed,200,4,4,2026-12-31T16:31:03.224179+00:00
 974,Allison Transmission Holdings,Motor Vehicles & Parts,Motor Vehicles and Parts,allisontransmission.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2027-01-02T02:06:20.146294+00:00
 975,SemGroup,Energy,Pipelines,semgroupcorp.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:31:03.931089+00:00
 976,Southwest Gas,Energy,Utilities: Gas and Electric,swgas.com,oracle_orc,zero_ai_roles,200,0,0,2027-01-02T02:05:10.176046+00:00
@@ -992,10 +992,10 @@ rank,company_name,sector,industry,domain,ats_provider,status,http_status,ai_jobs
 991,Hovnanian Enterprises,Engineering & Construction,Homebuilders,khov.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:31:06.229633+00:00
 992,Willbros Group,Energy,"Oil and Gas Equipment, Services",willbros.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:31:06.912368+00:00
 993,Wendy's,"Hotels, Resturants & Leisure",Food Services,aboutwendys.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:31:07.104732+00:00
-994,International Game Technology,Industrials,Industrial Machinery,igt.com,linkedin_scrapecreators,indexed,200,3,0,2026-12-31T16:31:07.188913+00:00
-995,Synopsys,Technology,Computer Software,synopsys.com,linkedin_scrapecreators,indexed,200,3,1,2026-12-31T16:31:07.273113+00:00
-996,Universal American,Health Care,Health Care: Insurance and Managed Care,universalamerican.com,linkedin_scrapecreators,indexed,200,1,0,2026-12-31T16:31:07.932427+00:00
+994,International Game Technology,Industrials,Industrial Machinery,igt.com,linkedin_scrapecreators,indexed,200,3,3,2026-12-31T16:31:07.188913+00:00
+995,Synopsys,Technology,Computer Software,synopsys.com,linkedin_scrapecreators,indexed,200,3,3,2026-12-31T16:31:07.273113+00:00
+996,Universal American,Health Care,Health Care: Insurance and Managed Care,universalamerican.com,linkedin_scrapecreators,indexed,200,1,1,2026-12-31T16:31:07.932427+00:00
 997,AAR,Aerospace & Defense,Aerospace and Defense,aarcorp.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:31:08.118299+00:00
 998,Selective Insurance Group,Financials,Insurance: Property and Casualty (Stock),selective.com,workday,zero_ai_roles,200,0,0,2027-01-02T02:05:11.819909+00:00
-999,Gartner,Technology,Information Technology Services,gartner.com,linkedin_scrapecreators,indexed,200,5,0,2026-12-31T16:31:08.215157+00:00
+999,Gartner,Technology,Information Technology Services,gartner.com,linkedin_scrapecreators,indexed,200,5,5,2026-12-31T16:31:08.215157+00:00
 1000,E*Trade Financial,Financials,Securities,etrade.com,linkedin_scrapecreators,zero_ai_roles,200,0,0,2026-12-31T16:31:08.231553+00:00

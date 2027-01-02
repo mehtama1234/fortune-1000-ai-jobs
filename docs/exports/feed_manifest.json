@@ -1,7 +1,7 @@
 {
   "schema": "fortune1000.feeds.v1",
-  "generated_at_utc": "2027-01-02T02:40:34.567364+00:00",
-  "source_analytics_generated_at_utc": "2027-01-02T02:40:33.343052+00:00",
+  "generated_at_utc": "2027-01-02T02:48:32.241043+00:00",
+  "source_analytics_generated_at_utc": "2027-01-02T02:48:31.024198+00:00",
   "files": [
     {
       "filename": "fortune1000_receipts.csv",
@@ -10,7 +10,7 @@
       "description": "All 1,000 Fortune 1000 company ATS discovery and audit receipts.",
       "row_count": 1000,
       "bytes": 147929,
-      "sha256": "0e1ac95e53566ce8d1d0402cb497e7f5eb0bf52cb5301d620400502a81fa884c"
+      "sha256": "f5a24f7ccd827da688e63a7fa2f39a777c06ff2f915258e4d5283ab78140646a"
     },
     {
       "filename": "fortune1000_ai_postings.csv",
@@ -18,8 +18,8 @@
       "format": "csv",
       "description": "Deduplicated live Fortune 1000 AI job postings from verified public JSON ATS feeds.",
       "row_count": 1203,
-      "bytes": 305797,
-      "sha256": "d605c81131b5ba4111e4cc4135b0775e9dd9af12dda4f477f5b18d2091842999"
+      "bytes": 306086,
+      "sha256": "d71ed321382e18071e2ce8fc8159a895431a50dce6990f110ba63e3c3d236162"
     },
     {
       "filename": "fortune1000_summary.json",
@@ -27,8 +27,8 @@
       "format": "json",
       "description": "API summary combining coverage, ATS topology, stacks, salaries, and 21-sector scorecard.",
       "row_count": 1,
-      "bytes": 26133,
-      "sha256": "b1528e354416e1ded95e833ea8e727cc713d39ba9925e9d73e3046ecfc34e58f"
+      "bytes": 26126,
+      "sha256": "de6d23d435d4e1a4f7f0bd789e504a5073fabe5594c05e1c77c3a0a66ab08b90"
     },
     {
       "filename": "fortune1000_ai_jobs_feed.xml",
@@ -36,8 +36,8 @@
       "format": "xml",
       "description": "Atom 1.0 syndication feed of all live Fortune 1000 AI job postings.",
       "row_count": 1203,
-      "bytes": 763170,
-      "sha256": "7b082b68f5dc3b61acd6aea29256aea70e9aebc964e2ea0de0d74188e6560d42"
+      "bytes": 764501,
+      "sha256": "046265c1303ad0c6ecfaf92c52a3e0377e6c20a1884da89d1c4d98d34975a209"
     }
   ]
 }

@@ -1,15 +1,15 @@
 {
   "project": "fortune-1000-ai-jobs",
-  "updated_at_utc": "2027-01-02T02:40:14.738915+00:00",
-  "linkedin_jd_enrichment_attempted": 300,
-  "linkedin_jd_enriched": 294,
-  "linkedin_salaries_extracted": 104,
-  "linkedin_reclassified": 42,
-  "elapsed_seconds": 94.8,
+  "updated_at_utc": "2027-01-02T02:48:10.737896+00:00",
+  "linkedin_jd_enrichment_attempted": 78,
+  "linkedin_jd_enriched": 78,
+  "linkedin_salaries_extracted": 30,
+  "linkedin_reclassified": 7,
+  "elapsed_seconds": 33.4,
   "companies_checked": 1000,
   "companies_with_ai_jobs": 264,
   "total_ai_postings": 1203,
-  "postings_with_full_jd": 965,
+  "postings_with_full_jd": 1043,
   "by_status": {
     "indexed": 236,
     "zero_ai_roles": 764

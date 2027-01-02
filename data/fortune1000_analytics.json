@@ -1,6 +1,6 @@
 {
   "schema": "fortune1000.analytics.v1",
-  "generated_at_utc": "2027-01-02T02:40:33.343052+00:00",
+  "generated_at_utc": "2027-01-02T02:48:31.024198+00:00",
   "coverage": {
     "total_companies_audited": 1000,
     "companies_with_verified_public_ats": 1000,
@@ -12,7 +12,7 @@
     "companies_no_public_ats_found": 0,
     "companies_http_error": 0,
     "total_ai_postings": 1203,
-    "postings_with_full_jd": 965
+    "postings_with_full_jd": 1043
   },
   "by_ats_provider": {
     "linkedin_scrapecreators": 913,
@@ -22,11 +22,11 @@
     "greenhouse": 8
   },
   "by_job_family": {
-    "JF03 \u00b7 Applied AI, RAG & Data Science": 739,
-    "JF04 \u00b7 Agents & Autonomous Coding": 158,
-    "JF05 \u00b7 Inference, Serving & AI Platform": 76,
+    "JF03 \u00b7 Applied AI, RAG & Data Science": 732,
+    "JF04 \u00b7 Agents & Autonomous Coding": 163,
+    "JF05 \u00b7 Inference, Serving & AI Platform": 77,
     "JF01 \u00b7 Frontier Research & Pre-Training": 72,
-    "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM": 48,
+    "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM": 49,
     "JF12 \u00b7 AI Product, Design & Governance Ops": 30,
     "JF09 \u00b7 Security, Safety & Model Risk": 30,
     "JF08 \u00b7 Robotics & Physical AI": 24,
@@ -43,64 +43,64 @@
     "Intern / Entry": 47
   },
   "by_work_mode": {
-    "Unspecified": 1120,
-    "Hybrid": 50,
-    "Remote": 26,
-    "Onsite": 7
+    "Unspecified": 1112,
+    "Hybrid": 55,
+    "Remote": 28,
+    "Onsite": 8
   },
   "cloud_ai_stack_mentions": {
-    "AWS / Bedrock": 363,
-    "RAG / Vector Search": 358,
-    "Azure / Azure OpenAI": 319,
-    "GCP / Vertex AI": 278,
-    "LangChain / LangGraph / MCP": 272,
-    "PyTorch": 239,
-    "Kubernetes / Docker": 202,
-    "TensorFlow / JAX": 181,
-    "Databricks": 177,
-    "OpenAI / GPT": 101,
-    "Hugging Face": 98,
-    "Anthropic / Claude": 94,
-    "Snowflake": 56,
-    "vLLM / SGLang / TensorRT": 49,
-    "Fine-Tuning / LoRA / RLHF": 47,
-    "CUDA / Triton Kernels": 39
+    "AWS / Bedrock": 390,
+    "RAG / Vector Search": 387,
+    "Azure / Azure OpenAI": 341,
+    "GCP / Vertex AI": 293,
+    "LangChain / LangGraph / MCP": 292,
+    "PyTorch": 259,
+    "Kubernetes / Docker": 216,
+    "TensorFlow / JAX": 196,
+    "Databricks": 188,
+    "OpenAI / GPT": 110,
+    "Anthropic / Claude": 109,
+    "Hugging Face": 108,
+    "Snowflake": 60,
+    "vLLM / SGLang / TensorRT": 51,
+    "Fine-Tuning / LoRA / RLHF": 50,
+    "CUDA / Triton Kernels": 42
   },
   "legacy_enterprise_mentions": {
-    "Kafka / Spark / Airflow": 100,
-    "SharePoint / M365": 58,
+    "Kafka / Spark / Airflow": 105,
+    "SharePoint / M365": 61,
     "Epic / HL7 / FHIR": 29,
-    "SAP / S4HANA": 26,
-    "Salesforce": 24,
+    "Salesforce": 28,
+    "SAP / S4HANA": 27,
     "ServiceNow": 16,
-    "SCADA / PLC / OT": 9,
+    "SCADA / PLC / OT": 11,
     "Oracle ERP / DB": 6,
     "Mainframe / COBOL": 2
   },
   "compliance_mandate_mentions": {
-    "GDPR / CCPA / Privacy": 102,
-    "FedRAMP / Clearance / CMMC": 43,
-    "SR 11-7 / Model Risk": 32,
-    "NIST AI RMF": 21,
+    "GDPR / CCPA / Privacy": 106,
+    "FedRAMP / Clearance / CMMC": 44,
+    "SR 11-7 / Model Risk": 34,
+    "NIST AI RMF": 22,
     "FDA / 21 CFR Part 11 / GxP": 20,
     "HIPAA / PHI": 15,
     "SOC 2 / ISO 27001": 15,
-    "EU AI Act": 8,
+    "EU AI Act": 10,
     "PCI-DSS / SOX": 3
   },
   "salary_summary": {
-    "postings_with_salary": 277,
+    "postings_with_salary": 307,
     "median_midpoint_usd": 173200,
     "p25_midpoint_usd": 140000,
-    "p75_midpoint_usd": 208800,
+    "p75_midpoint_usd": 209167,
     "by_job_family_median_usd": {
       "JF03 \u00b7 Applied AI, RAG & Data Science": {
-        "count": 158,
-        "median_usd": 174800
+        "count": 182,
+        "median_usd": 174300
       },
       "JF04 \u00b7 Agents & Autonomous Coding": {
-        "count": 36,
-        "median_usd": 147812
+        "count": 41,
+        "median_usd": 148500
       },
       "JF05 \u00b7 Inference, Serving & AI Platform": {
         "count": 23,
@@ -111,7 +111,7 @@
         "median_usd": 183300
       },
       "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM": {
-        "count": 12,
+        "count": 13,
         "median_usd": 172825
       },
       "JF12 \u00b7 AI Product, Design & Governance Ops": {
@@ -409,7 +409,7 @@
       "top_cloud_ai_stacks": [
         [
           "Kubernetes / Docker",
-          19
+          20
         ],
         [
           "AWS / Bedrock",
@@ -417,7 +417,7 @@
         ],
         [
           "Azure / Azure OpenAI",
-          12
+          13
         ],
         [
           "PyTorch",
@@ -425,11 +425,11 @@
         ],
         [
           "LangChain / LangGraph / MCP",
-          11
+          12
         ],
         [
-          "GCP / Vertex AI",
-          9
+          "OpenAI / GPT",
+          10
         ]
       ],
       "top_legacy_systems": [
@@ -442,11 +442,11 @@
           4
         ],
         [
-          "SharePoint / M365",
-          2
+          "SCADA / PLC / OT",
+          3
         ],
         [
-          "SCADA / PLC / OT",
+          "SharePoint / M365",
           2
         ],
         [
@@ -490,15 +490,19 @@
       "top_cloud_ai_stacks": [
         [
           "AWS / Bedrock",
-          3
+          5
         ],
         [
           "Databricks",
-          3
+          4
         ],
         [
           "Kubernetes / Docker",
-          2
+          4
+        ],
+        [
+          "Anthropic / Claude",
+          3
         ],
         [
           "Azure / Azure OpenAI",
@@ -507,10 +511,6 @@
         [
           "GCP / Vertex AI",
           2
-        ],
-        [
-          "PyTorch",
-          1
         ]
       ],
       "top_legacy_systems": [
@@ -533,6 +533,10 @@
       ],
       "top_compliance_mandates": [
         [
+          "GDPR / CCPA / Privacy",
+          3
+        ],
+        [
           "SOC 2 / ISO 27001",
           1
         ],
@@ -541,7 +545,7 @@
           1
         ],
         [
-          "GDPR / CCPA / Privacy",
+          "EU AI Act",
           1
         ]
       ]
@@ -553,19 +557,19 @@
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          39
+          38
         ],
         [
           "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM",
           5
         ],
         [
-          "JF04 \u00b7 Agents & Autonomous Coding",
+          "JF05 \u00b7 Inference, Serving & AI Platform",
           3
         ],
         [
-          "JF05 \u00b7 Inference, Serving & AI Platform",
-          2
+          "JF04 \u00b7 Agents & Autonomous Coding",
+          3
         ],
         [
           "JF12 \u00b7 AI Product, Design & Governance Ops",
@@ -575,33 +579,33 @@
       "top_cloud_ai_stacks": [
         [
           "RAG / Vector Search",
-          13
-        ],
-        [
-          "Azure / Azure OpenAI",
-          13
+          15
         ],
         [
           "AWS / Bedrock",
-          12
+          14
+        ],
+        [
+          "Azure / Azure OpenAI",
+          14
         ],
         [
           "LangChain / LangGraph / MCP",
-          12
-        ],
-        [
-          "Databricks",
-          10
+          14
         ],
         [
           "GCP / Vertex AI",
+          11
+        ],
+        [
+          "Databricks",
           10
         ]
       ],
       "top_legacy_systems": [
         [
           "Kafka / Spark / Airflow",
-          10
+          11
         ],
         [
           "Epic / HL7 / FHIR",
@@ -619,7 +623,7 @@
         ],
         [
           "SR 11-7 / Model Risk",
-          4
+          6
         ],
         [
           "NIST AI RMF",
@@ -707,11 +711,11 @@
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          13
+          12
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
-          6
+          7
         ],
         [
           "JF05 \u00b7 Inference, Serving & AI Platform",
@@ -721,19 +725,19 @@
       "top_cloud_ai_stacks": [
         [
           "RAG / Vector Search",
-          10
+          12
         ],
         [
           "Azure / Azure OpenAI",
-          8
+          10
         ],
         [
           "LangChain / LangGraph / MCP",
-          8
+          10
         ],
         [
           "Databricks",
-          7
+          8
         ],
         [
           "AWS / Bedrock",
@@ -752,12 +756,16 @@
         [
           "SAP / S4HANA",
           1
+        ],
+        [
+          "Salesforce",
+          1
         ]
       ],
       "top_compliance_mandates": [
         [
           "GDPR / CCPA / Privacy",
-          1
+          2
         ]
       ]
     },
@@ -824,7 +832,7 @@
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          137
+          136
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
@@ -846,33 +854,33 @@
       "top_cloud_ai_stacks": [
         [
           "AWS / Bedrock",
-          118
+          123
         ],
         [
           "RAG / Vector Search",
-          112
+          117
         ],
         [
           "GCP / Vertex AI",
-          79
+          82
         ],
         [
           "Azure / Azure OpenAI",
-          74
+          79
         ],
         [
           "LangChain / LangGraph / MCP",
-          62
+          65
         ],
         [
           "Kubernetes / Docker",
-          47
+          49
         ]
       ],
       "top_legacy_systems": [
         [
           "Kafka / Spark / Airflow",
-          24
+          25
         ],
         [
           "Epic / HL7 / FHIR",
@@ -883,12 +891,12 @@
           8
         ],
         [
-          "SCADA / PLC / OT",
+          "Salesforce",
           3
         ],
         [
-          "Salesforce",
-          2
+          "SCADA / PLC / OT",
+          3
         ]
       ],
       "top_compliance_mandates": [
@@ -986,11 +994,11 @@
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          37
+          36
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
-          5
+          6
         ],
         [
           "JF11 \u00b7 Forward-Deployed & AI Solutions/GTM",
@@ -1008,15 +1016,15 @@
       "top_cloud_ai_stacks": [
         [
           "Azure / Azure OpenAI",
-          23
+          24
         ],
         [
           "GCP / Vertex AI",
-          22
+          23
         ],
         [
           "LangChain / LangGraph / MCP",
-          17
+          18
         ],
         [
           "AWS / Bedrock",
@@ -1024,7 +1032,7 @@
         ],
         [
           "RAG / Vector Search",
-          15
+          16
         ],
         [
           "Databricks",
@@ -1034,22 +1042,22 @@
       "top_legacy_systems": [
         [
           "SAP / S4HANA",
-          5
+          6
+        ],
+        [
+          "SharePoint / M365",
+          6
         ],
         [
           "Kafka / Spark / Airflow",
           5
         ],
         [
-          "SharePoint / M365",
-          5
+          "Salesforce",
+          2
         ],
         [
           "Oracle ERP / DB",
-          1
-        ],
-        [
-          "Salesforce",
           1
         ]
       ],
@@ -1059,19 +1067,19 @@
           11
         ],
         [
+          "NIST AI RMF",
+          2
+        ],
+        [
+          "EU AI Act",
+          2
+        ],
+        [
           "FedRAMP / Clearance / CMMC",
           1
         ],
         [
           "SR 11-7 / Model Risk",
-          1
-        ],
-        [
-          "NIST AI RMF",
-          1
-        ],
-        [
-          "EU AI Act",
           1
         ]
       ]
@@ -1105,27 +1113,27 @@
       "top_cloud_ai_stacks": [
         [
           "RAG / Vector Search",
-          55
+          59
         ],
         [
           "AWS / Bedrock",
-          52
-        ],
-        [
-          "Azure / Azure OpenAI",
-          38
+          56
         ],
         [
           "PyTorch",
-          36
+          41
+        ],
+        [
+          "Azure / Azure OpenAI",
+          41
         ],
         [
           "LangChain / LangGraph / MCP",
-          33
+          36
         ],
         [
-          "Databricks",
-          29
+          "TensorFlow / JAX",
+          31
         ]
       ],
       "top_legacy_systems": [
@@ -1153,7 +1161,7 @@
       "top_compliance_mandates": [
         [
           "GDPR / CCPA / Privacy",
-          32
+          33
         ],
         [
           "FDA / 21 CFR Part 11 / GxP",
@@ -1270,11 +1278,11 @@
           9
         ],
         [
-          "AWS / Bedrock",
-          6
+          "RAG / Vector Search",
+          7
         ],
         [
-          "RAG / Vector Search",
+          "AWS / Bedrock",
           6
         ],
         [
@@ -1293,7 +1301,7 @@
       "top_legacy_systems": [
         [
           "SharePoint / M365",
-          3
+          4
         ],
         [
           "SAP / S4HANA",
@@ -1318,7 +1326,7 @@
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          47
+          46
         ],
         [
           "JF05 \u00b7 Inference, Serving & AI Platform",
@@ -1326,7 +1334,7 @@
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
-          3
+          4
         ],
         [
           "JF12 \u00b7 AI Product, Design & Governance Ops",
@@ -1343,16 +1351,16 @@
           14
         ],
         [
+          "PyTorch",
+          14
+        ],
+        [
           "Azure / Azure OpenAI",
           12
         ],
         [
-          "PyTorch",
-          11
-        ],
-        [
           "TensorFlow / JAX",
-          10
+          12
         ],
         [
           "AWS / Bedrock",
@@ -1420,11 +1428,15 @@
       ],
       "top_cloud_ai_stacks": [
         [
-          "OpenAI / GPT",
+          "LangChain / LangGraph / MCP",
+          4
+        ],
+        [
+          "AWS / Bedrock",
           3
         ],
         [
-          "LangChain / LangGraph / MCP",
+          "OpenAI / GPT",
           3
         ],
         [
@@ -1432,16 +1444,12 @@
           3
         ],
         [
-          "AWS / Bedrock",
-          2
-        ],
-        [
-          "Anthropic / Claude",
-          2
-        ],
-        [
           "Azure / Azure OpenAI",
-          2
+          3
+        ],
+        [
+          "Kubernetes / Docker",
+          3
         ]
       ],
       "top_legacy_systems": [
@@ -1484,11 +1492,11 @@
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          5
+          4
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
-          1
+          2
         ],
         [
           "JF12 \u00b7 AI Product, Design & Governance Ops",
@@ -1498,27 +1506,27 @@
       "top_cloud_ai_stacks": [
         [
           "Databricks",
-          2
+          4
         ],
         [
           "PyTorch",
-          1
+          2
         ],
         [
           "Kubernetes / Docker",
-          1
+          2
         ],
         [
           "AWS / Bedrock",
-          1
-        ],
-        [
-          "LangChain / LangGraph / MCP",
-          1
+          2
         ],
         [
           "RAG / Vector Search",
-          1
+          2
+        ],
+        [
+          "Snowflake",
+          2
         ]
       ],
       "top_legacy_systems": [],
@@ -1656,7 +1664,7 @@
         ],
         [
           "SharePoint / M365",
-          2
+          3
         ]
       ],
       "top_compliance_mandates": [
@@ -1673,11 +1681,11 @@
       "top_job_families": [
         [
           "JF03 \u00b7 Applied AI, RAG & Data Science",
-          188
+          187
         ],
         [
           "JF04 \u00b7 Agents & Autonomous Coding",
-          67
+          68
         ],
         [
           "JF01 \u00b7 Frontier Research & Pre-Training",
@@ -1695,33 +1703,33 @@
       "top_cloud_ai_stacks": [
         [
           "PyTorch",
-          91
+          97
         ],
         [
           "AWS / Bedrock",
-          79
+          90
         ],
         [
           "RAG / Vector Search",
-          77
+          87
         ],
         [
           "Azure / Azure OpenAI",
-          75
+          81
         ],
         [
           "LangChain / LangGraph / MCP",
-          72
+          77
         ],
         [
           "TensorFlow / JAX",
-          64
+          70
         ]
       ],
       "top_legacy_systems": [
         [
           "Kafka / Spark / Airflow",
-          34
+          37
         ],
         [
           "SharePoint / M365",
@@ -1743,7 +1751,7 @@
       "top_compliance_mandates": [
         [
           "FedRAMP / Clearance / CMMC",
-          17
+          18
         ],
         [
           "GDPR / CCPA / Privacy",
@@ -1792,36 +1800,36 @@
       "top_cloud_ai_stacks": [
         [
           "GCP / Vertex AI",
-          12
+          14
         ],
         [
           "LangChain / LangGraph / MCP",
-          9
+          10
         ],
         [
           "Kubernetes / Docker",
-          8
+          9
         ],
         [
           "AWS / Bedrock",
-          7
+          8
         ],
         [
           "Azure / Azure OpenAI",
-          6
+          7
         ],
         [
           "RAG / Vector Search",
-          6
+          7
         ]
       ],
       "top_legacy_systems": [
         [
-          "Kafka / Spark / Airflow",
-          2
+          "Salesforce",
+          3
         ],
         [
-          "Salesforce",
+          "Kafka / Spark / Airflow",
           2
         ]
       ],
