@@ -2160,6 +2160,7 @@ def build_dashboard(
         <a class="btn" href="target-briefs.html">Target Briefs</a>
         <a class="btn" href="sectors.html">Sector Matrix</a>
         <a class="btn" href="company-lookup.html">1,000-Company Lookup</a>
+        <a class="btn" href="trends.html">Trends</a>
         <button class="btn" id="themeToggle" type="button" aria-label="Toggle light or dark theme">Dark Mode</button>
       </div>
     </header>
