@@ -860,7 +860,9 @@ def render_html(data: dict[str, Any]) -> str:
   }}
 
   .search-input {{
-    flex: 1 1 320px;
+    flex: 1 1 240px;
+    min-width: 0;
+    max-width: 100%;
     font-family: var(--font-sans);
     font-size: 0.92rem;
     padding: 8px 12px;
@@ -914,6 +916,7 @@ def render_html(data: dict[str, Any]) -> str:
     display: flex;
     flex-direction: column;
     gap: 18px;
+    min-width: 0;
   }}
 
   .account-card {{
@@ -923,6 +926,8 @@ def render_html(data: dict[str, Any]) -> str:
     border-radius: 6px;
     padding: 18px 20px;
     box-shadow: var(--shadow);
+    min-width: 0;
+    max-width: 100%;
   }}
 
   .account-card.hidden {{
@@ -1065,6 +1070,8 @@ def render_html(data: dict[str, Any]) -> str:
   .roles-section {{
     padding: 14px 0 12px;
     border-bottom: 1px solid var(--rule);
+    min-width: 0;
+    max-width: 100%;
   }}
 
   .section-bar {{
@@ -1089,10 +1096,13 @@ def render_html(data: dict[str, Any]) -> str:
     font-family: var(--font-mono);
     font-size: 11px;
     color: var(--ink-faint);
+    overflow-wrap: anywhere;
   }}
 
   .table-wrap {{
     overflow-x: auto;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
   }}
 
   .role-table {{
@@ -1169,6 +1179,8 @@ def render_html(data: dict[str, Any]) -> str:
 
   .outreach-box {{
     padding-top: 14px;
+    min-width: 0;
+    max-width: 100%;
   }}
 
   .action-row {{
@@ -1188,6 +1200,9 @@ def render_html(data: dict[str, Any]) -> str:
     font-size: 0.94rem;
     line-height: 1.56;
     color: var(--ink);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    max-width: 100%;
   }}
 
   .empty-state {{
